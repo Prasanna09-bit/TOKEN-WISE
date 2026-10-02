@@ -1,0 +1,302 @@
+#!/usr/bin/env bash
+#
+# TokenWise Skill Validator
+# =========================
+# Validates a SKILL.md file against the TokenWise Skill Format v1.0 specification.
+#
+# Usage:
+#   bash tools/validate-skill <path-to-SKILL.md>
+#   bash tools/validate-skill SKILL.md
+#   bash tools/validate-skill my-skill/SKILL.md
+#
+# Exit codes:
+#   0 - All checks passed (VALID)
+#   1 - One or more checks failed (INVALID)
+#
+# Requirements:
+#   - bash (version 4+)
+#   - Standard Unix tools: grep, sed, awk
+#   - No external dependencies required
+#
+
+set -euo pipefail
+
+# ─── Configuration ────────────────────────────────────────────────────────────
+
+VALIDATOR_VERSION="1.0.0"
+SPEC_VERSION="1.0"
+
+# Patterns that should never appear in a skill file
+SECRET_PATTERNS=(
+    "api_key"
+    "API_KEY"
+    "secret_key"
+    "SECRET_KEY"
+    "password"
+    "PASSWORD"
+    "token ="
+    "TOKEN ="
+    "sk-[a-zA-Z0-9]"
+    "Bearer [a-zA-Z0-9]"
+    "-----BEGIN"
+    "PRIVATE KEY"
+    "aws_access_key"
+    "AWS_ACCESS_KEY"
+)
+
+# Required metadata fields
+REQUIRED_FIELDS=("format_version" "name" "version" "description" "author" "license")
+
+# ─── Color output (disable if not a TTY) ─────────────────────────────────────
+
+if [ -t 1 ]; then
+    RED='\033[0;31m'
+    GREEN='\033[0;32m'
+    YELLOW='\033[1;33m'
+    BLUE='\033[0;34m'
+    NC='\033[0m' # No Color
+else
+    RED=''
+    GREEN=''
+    YELLOW=''
+    BLUE=''
+    NC=''
+fi
+
+# ─── Helpers ──────────────────────────────────────────────────────────────────
+
+PASS_COUNT=0
+FAIL_COUNT=0
+WARN_COUNT=0
+
+pass() {
+    echo -e "  ${GREEN}[PASS]${NC} $1"
+    ((PASS_COUNT++)) || true
+}
+
+fail() {
+    echo -e "  ${RED}[FAIL]${NC} $1"
+    ((FAIL_COUNT++)) || true
+}
+
+warn() {
+    echo -e "  ${YELLOW}[WARN]${NC} $1"
+    ((WARN_COUNT++)) || true
+}
+
+info() {
+    echo -e "  ${BLUE}[INFO]${NC} $1"
+}
+
+# ─── Argument check ───────────────────────────────────────────────────────────
+
+if [ $# -eq 0 ]; then
+    echo "TokenWise Skill Validator v${VALIDATOR_VERSION}"
+    echo ""
+    echo "Usage: bash tools/validate-skill <path-to-SKILL.md>"
+    echo ""
+    echo "Example:"
+    echo "  bash tools/validate-skill SKILL.md"
+    echo "  bash tools/validate-skill my-skill/SKILL.md"
+    exit 1
+fi
+
+SKILL_FILE="$1"
+
+echo ""
+echo "TokenWise Skill Validator v${VALIDATOR_VERSION}"
+echo "=================================="
+echo "Spec: TokenWise Skill Format v${SPEC_VERSION}"
+echo "Checking: ${SKILL_FILE}"
+echo ""
+
+# ─── Check 1: File exists ─────────────────────────────────────────────────────
+
+if [ -f "${SKILL_FILE}" ]; then
+    pass "File exists: ${SKILL_FILE}"
+else
+    fail "File not found: ${SKILL_FILE}"
+    echo ""
+    echo -e "${RED}Result: INVALID${NC} — File not found. Cannot continue."
+    exit 1
+fi
+
+# ─── Read file content ────────────────────────────────────────────────────────
+
+FILE_CONTENT=$(cat "${SKILL_FILE}")
+
+# ─── Check 2: YAML frontmatter present ───────────────────────────────────────
+
+if echo "${FILE_CONTENT}" | grep -q "^---$"; then
+    # Count occurrences of ---
+    DELIMITER_COUNT=$(echo "${FILE_CONTENT}" | grep -c "^---$" || true)
+    if [ "${DELIMITER_COUNT}" -ge 2 ]; then
+        pass "YAML frontmatter delimiters present (---)"
+    else
+        fail "YAML frontmatter: only one --- delimiter found (need at least 2)"
+    fi
+else
+    fail "YAML frontmatter: no --- delimiters found"
+fi
+
+# ─── Extract frontmatter ──────────────────────────────────────────────────────
+
+# Extract content between first and second ---
+FRONTMATTER=$(echo "${FILE_CONTENT}" | awk '/^---$/{if(++c==1){found=1; next} if(c==2){exit}} found{print}')
+
+if [ -z "${FRONTMATTER}" ]; then
+    fail "Could not extract YAML frontmatter content"
+    echo ""
+    echo -e "${RED}Result: INVALID${NC} — Cannot parse frontmatter."
+    exit 1
+fi
+
+# ─── Check 3–8: Required metadata fields ─────────────────────────────────────
+
+for field in "${REQUIRED_FIELDS[@]}"; do
+    if echo "${FRONTMATTER}" | grep -q "^${field}:"; then
+        VALUE=$(echo "${FRONTMATTER}" | grep "^${field}:" | head -1 | sed "s/^${field}:[[:space:]]*//" | tr -d '"' | tr -d "'" | xargs)
+        if [ -n "${VALUE}" ] && [ "${VALUE}" != ">" ] && [ "${VALUE}" != "|" ]; then
+            pass "Required field '${field}' present: ${VALUE}"
+        else
+            # Check if it's a multi-line value (YAML block scalar)
+            NEXT_LINE=$(echo "${FRONTMATTER}" | grep -A1 "^${field}:" | tail -1)
+            if [ -n "${NEXT_LINE}" ]; then
+                pass "Required field '${field}' present (multi-line value)"
+            else
+                fail "Required field '${field}' is empty"
+            fi
+        fi
+    else
+        fail "Required field '${field}' is missing from frontmatter"
+    fi
+done
+
+# ─── Check 9: Semantic version format ────────────────────────────────────────
+
+VERSION=$(echo "${FRONTMATTER}" | grep "^version:" | head -1 | sed 's/^version:[[:space:]]*//' | tr -d '"' | tr -d "'" | xargs)
+
+if [ -n "${VERSION}" ]; then
+    if echo "${VERSION}" | grep -qE "^[0-9]+\.[0-9]+\.[0-9]+$"; then
+        pass "Semantic version format valid: ${VERSION}"
+    else
+        fail "Version '${VERSION}' does not follow MAJOR.MINOR.PATCH format"
+    fi
+else
+    info "Version field not found (covered by required field check above)"
+fi
+
+# ─── Check 10: format_version is known ───────────────────────────────────────
+
+FORMAT_VER=$(echo "${FRONTMATTER}" | grep "^format_version:" | head -1 | sed 's/^format_version:[[:space:]]*//' | tr -d '"' | tr -d "'" | xargs)
+
+if [ "${FORMAT_VER}" = "${SPEC_VERSION}" ]; then
+    pass "format_version matches known spec: ${FORMAT_VER}"
+elif [ -n "${FORMAT_VER}" ]; then
+    warn "format_version '${FORMAT_VER}' is not '${SPEC_VERSION}' — may be a future version"
+fi
+
+# ─── Check 11: No secrets or API keys ────────────────────────────────────────
+
+SECRET_FOUND=false
+for pattern in "${SECRET_PATTERNS[@]}"; do
+    if echo "${FILE_CONTENT}" | grep -qi "${pattern}"; then
+        # Check it's not in a comment or example context
+        MATCHING_LINE=$(echo "${FILE_CONTENT}" | grep -i "${pattern}" | head -1)
+        # Skip if it's clearly in a code example block or comment
+        if ! echo "${MATCHING_LINE}" | grep -q "^#"; then
+            fail "Potential secret detected matching pattern: '${pattern}'"
+            fail "  Line: ${MATCHING_LINE}"
+            SECRET_FOUND=true
+        fi
+    fi
+done
+
+if [ "${SECRET_FOUND}" = false ]; then
+    pass "No secrets or API keys detected"
+fi
+
+# ─── Check 12: Markdown structure — top-level heading ────────────────────────
+
+if echo "${FILE_CONTENT}" | grep -q "^# "; then
+    HEADING=$(echo "${FILE_CONTENT}" | grep "^# " | head -1)
+    pass "Top-level heading present: ${HEADING}"
+else
+    fail "No top-level heading (# Heading) found in skill body"
+fi
+
+# ─── Check 13: Has meaningful body content ────────────────────────────────────
+
+BODY=$(echo "${FILE_CONTENT}" | awk '/^---$/{if(++c==2){found=1; next}} found{print}')
+BODY_LENGTH=${#BODY}
+
+if [ "${BODY_LENGTH}" -gt 200 ]; then
+    pass "Skill body has content (${BODY_LENGTH} characters)"
+else
+    warn "Skill body is very short (${BODY_LENGTH} characters) — may be incomplete"
+fi
+
+# ─── Check 14: No obvious contradictory rules (basic heuristic) ──────────────
+
+# Check for "always" and "never" applied to the same subject in close proximity
+# This is a heuristic — a full contradiction check requires semantic understanding
+
+CONTRADICTIONS=0
+
+# Look for "always use" and "never use" for the same keyword
+for keyword in "tool" "context" "cache" "summary" "search"; do
+    if echo "${FILE_CONTENT}" | grep -qi "always.*${keyword}" && \
+       echo "${FILE_CONTENT}" | grep -qi "never.*${keyword}"; then
+        # Only flag if they appear to conflict (same keyword, opposite directives)
+        warn "Possible contradiction: both 'always' and 'never' found near '${keyword}' — review manually"
+        ((CONTRADICTIONS++)) || true
+    fi
+done
+
+if [ "${CONTRADICTIONS}" -eq 0 ]; then
+    pass "No obvious contradictory rules detected"
+fi
+
+# ─── Check 15: License field is a valid common license ───────────────────────
+
+LICENSE=$(echo "${FRONTMATTER}" | grep "^license:" | head -1 | sed 's/^license:[[:space:]]*//' | tr -d '"' | tr -d "'" | xargs)
+KNOWN_LICENSES=("MIT" "Apache-2.0" "GPL-3.0" "BSD-2-Clause" "BSD-3-Clause" "ISC" "CC0-1.0" "CC-BY-4.0" "Proprietary")
+
+LICENSE_KNOWN=false
+for known in "${KNOWN_LICENSES[@]}"; do
+    if [ "${LICENSE}" = "${known}" ]; then
+        LICENSE_KNOWN=true
+        break
+    fi
+done
+
+if [ "${LICENSE_KNOWN}" = true ]; then
+    pass "License is a known SPDX identifier: ${LICENSE}"
+elif [ -n "${LICENSE}" ]; then
+    warn "License '${LICENSE}' is not a recognized SPDX identifier — verify it is correct"
+fi
+
+# ─── Summary ──────────────────────────────────────────────────────────────────
+
+TOTAL=$((PASS_COUNT + FAIL_COUNT + WARN_COUNT))
+
+echo ""
+echo "──────────────────────────────────"
+echo "Results: ${PASS_COUNT} passed, ${FAIL_COUNT} failed, ${WARN_COUNT} warnings (${TOTAL} checks)"
+echo ""
+
+if [ "${FAIL_COUNT}" -eq 0 ]; then
+    if [ "${WARN_COUNT}" -gt 0 ]; then
+        echo -e "${YELLOW}Result: VALID with warnings${NC} (${PASS_COUNT}/${TOTAL} checks passed)"
+        echo ""
+        echo "Review the warnings above before publishing this skill."
+    else
+        echo -e "${GREEN}Result: VALID${NC} (${PASS_COUNT}/${TOTAL} checks passed)"
+    fi
+    exit 0
+else
+    echo -e "${RED}Result: INVALID${NC} (${FAIL_COUNT} checks failed)"
+    echo ""
+    echo "Fix the failing checks above before using or publishing this skill."
+    exit 1
+fi
