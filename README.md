@@ -142,17 +142,22 @@ UNDERSTAND → CLASSIFY → MINIMUM REQUIREMENTS
 ## Features
 
 - **Adaptive complexity levels** — Simple, Moderate, Complex, Deep/Research
+- **Progressive rule loading** — loads `SKILL.md` core first, pulling domain rules on demand
+- **Lite & compiled profiles** — [`profiles/tokenwise-lite.md`](profiles/tokenwise-lite.md) or `pack --profile <name>` single-file bundles
 - **Context optimization rules** — avoid loading unnecessary files, filter results
 - **Tool optimization rules** — avoid redundant calls, narrow queries, filter outputs
 - **Coding agent rules** — targeted file reading, minimal diffs, no unnecessary refactoring
 - **Research rules** — stop conditions, targeted queries, evidence filtering
+- **Multi-agent delegation rules** — scoped briefs, structured handoffs, disjoint workers
+- **Error recovery rules** — two-strike pivot, noisy log filtering, narrow reproduction
+- **Prefix & cache hygiene rules** — static prefix, mutable tail, immediate invalidation
 - **Output rules** — no repetition, match length to task, concise formatting
 - **Memory/conversation rules** — compact history, preserve important decisions
 - **MCP compatibility** — works with any MCP-based agent
 - **Model/provider agnostic** — works with any LLM
 - **Quality safeguard** — correctness always beats brevity
 - **Skill format specification** — create your own skills using the same format
-- **Skill validator** — validate skill files before publishing
+- **Cross-platform CLI toolkit** — validate, footprint audit, profile packing, log comparison (`tools/tokenwise.mjs`)
 - **Benchmark structure** — measure token efficiency and task quality
 
 ---
@@ -162,12 +167,15 @@ UNDERSTAND → CLASSIFY → MINIMUM REQUIREMENTS
 ```
 tokenwise/
 │
-├── SKILL.md                    ← The skill itself (load this into your agent)
+├── SKILL.md                    ← The skill itself (progressive core)
 ├── README.md
 ├── LICENSE
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── .gitignore
+│
+├── profiles/
+│   └── tokenwise-lite.md       ← Ultra-compact single-file profile
 │
 ├── rules/
 │   ├── context.md              ← Context management rules
@@ -176,19 +184,24 @@ tokenwise/
 │   ├── research.md             ← Research optimization rules
 │   ├── output.md               ← Output generation rules
 │   ├── memory.md               ← Conversation memory rules
-│   └── stop-conditions.md      ← When to stop processing
+│   ├── stop-conditions.md      ← When to stop processing
+│   ├── delegation.md           ← Multi-agent & subagent handoff rules
+│   ├── error-recovery.md       ← Retry pivot & log filtering rules
+│   └── caching.md              ← Prefix stability & cache invalidation
 │
 ├── examples/
 │   ├── coding.md
 │   ├── research.md
 │   ├── tool-use.md
 │   ├── repository-analysis.md
-│   └── before-after.md
+│   ├── before-after.md
+│   └── delegation-and-recovery.md
 │
 ├── docs/
 │   ├── architecture.md
 │   ├── installation.md
 │   ├── configuration.md
+│   ├── integrations.md         ← Integration & profile bundling patterns
 │   ├── benchmarking.md
 │   └── skill-format.md         ← Skill file format specification
 │
@@ -200,8 +213,12 @@ tokenwise/
 │   ├── tasks/
 │   └── results/
 │
+├── tests/
+│   └── tokenwise.test.mjs      ← Zero-dependency unit tests
+│
 └── tools/
-    └── validate-skill          ← Skill validator script
+    ├── tokenwise.mjs           ← Cross-platform CLI (validate, audit, pack, eval-log)
+    └── validate-skill          ← Bash skill validator script
 ```
 
 ---
@@ -222,8 +239,23 @@ tokenwise/
 
 3. Enable the skill in your agent's configuration (method varies by agent).
 
-See [`docs/installation.md`](docs/installation.md) for full instructions including
-agent-specific setup.
+### CLI Toolkit (No Dependencies, Node.js 18+)
+
+```bash
+# Validate SKILL.md, links, rule IDs, and secrets
+node tools/tokenwise.mjs validate . --repo
+
+# Measure footprint of skills or any repo
+node tools/tokenwise.mjs audit .
+
+# Compile a tailored single-file skill bundle
+node tools/tokenwise.mjs pack --profile coding --compact --out dist/SKILL.md
+
+# Compare baseline vs TokenWise API usage JSON logs
+node tools/tokenwise.mjs eval-log --baseline base.json --tokenwise tw.json
+```
+
+See [`docs/installation.md`](docs/installation.md) and [`docs/integrations.md`](docs/integrations.md) for full instructions.
 
 ---
 

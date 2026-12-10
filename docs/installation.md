@@ -99,8 +99,21 @@ No configuration is required to use the default behavior.
 If your agent supports skill files, validate the SKILL.md before use:
 
 ```bash
+# Cross-platform (Node.js 18+)
+node tokenwise/tools/tokenwise.mjs validate tokenwise --repo
+
+# Or on Unix / macOS with Bash
 bash tokenwise/tools/validate-skill tokenwise/SKILL.md
 ```
+
+You can also inspect TokenWise's footprint or compile a single-file tailored profile:
+
+```bash
+node tokenwise/tools/tokenwise.mjs audit tokenwise
+node tokenwise/tools/tokenwise.mjs pack --profile coding --compact --out my-tokenwise.md
+```
+
+For lightweight environments, drop in [`profiles/tokenwise-lite.md`](../profiles/tokenwise-lite.md) directly.
 
 Expected output:
 ```

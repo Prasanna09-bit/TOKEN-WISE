@@ -38,7 +38,8 @@ benchmarks/
 │   ├── task-002-code-bug-fix.md
 │   ├── task-003-repository-analysis.md
 │   ├── task-004-web-research.md
-│   └── task-005-tool-usage.md
+│   ├── task-005-tool-usage.md
+│   └── task-006-error-recovery-and-delegation.md
 └── results/           ← Measured results
     ├── TEMPLATE.md    ← Copy this to record your results
     └── [your results files here]

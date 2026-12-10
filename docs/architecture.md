@@ -222,13 +222,16 @@ TokenWise extends its core rules into domain-specific modules:
 
 | Domain | Rule File | Key Optimization |
 |--------|-----------|-----------------|
-| Context | `rules/context.md` | Load minimum, cache, filter |
-| Tools | `rules/tools.md` | Narrow, filter, no duplicates |
-| Coding | `rules/coding.md` | Symbol search, minimal diffs |
-| Research | `rules/research.md` | Targeted queries, stop on sufficiency |
-| Output | `rules/output.md` | Match length to task, no repetition |
-| Memory | `rules/memory.md` | Compact history, preserve decisions |
-| Stop conditions | `rules/stop-conditions.md` | Right time to stop |
+| Context | [`rules/context.md`](../rules/context.md) | Load minimum, cache, filter |
+| Tools | [`rules/tools.md`](../rules/tools.md) | Narrow, filter, no duplicates |
+| Coding | [`rules/coding.md`](../rules/coding.md) | Symbol search, minimal diffs |
+| Research | [`rules/research.md`](../rules/research.md) | Targeted queries, stop on sufficiency |
+| Output | [`rules/output.md`](../rules/output.md) | Match length to task, no repetition |
+| Memory | [`rules/memory.md`](../rules/memory.md) | Compact history, preserve decisions |
+| Stop conditions | [`rules/stop-conditions.md`](../rules/stop-conditions.md) | Right time to stop |
+| Delegation | [`rules/delegation.md`](../rules/delegation.md) | Scoped briefs, handoffs, disjoint workers |
+| Error recovery | [`rules/error-recovery.md`](../rules/error-recovery.md) | Two-strike pivot, log filtering |
+| Caching | [`rules/caching.md`](../rules/caching.md) | Static prefix, mutable tail, invalidation |
 
 ---
 
@@ -238,10 +241,11 @@ These are guidance areas that can be implemented by the agent or its infrastruct
 
 | Component | Description | Location |
 |-----------|-------------|----------|
-| Caching | Stable information reuse | Covered in `rules/context.md` and `rules/tools.md` |
-| RAG optimization | Chunk retrieval vs. full docs | Covered in `rules/context.md` |
-| Model routing | Task-to-model matching | Covered in `docs/configuration.md` |
-| MCP optimization | MCP-specific tool rules | Covered in `rules/tools.md` |
+| Prefix & state caching | Prefix stability and stable-fact reuse | [`rules/caching.md`](../rules/caching.md), [`rules/context.md`](../rules/context.md) |
+| RAG optimization | Chunk retrieval vs. full docs | [`rules/context.md`](../rules/context.md) |
+| Model routing | Task-to-model matching | [`docs/configuration.md`](configuration.md) |
+| MCP optimization | MCP-specific tool rules | [`rules/tools.md`](../rules/tools.md) |
+| Profile compilation & audit | Single-file bundling, link/ID validation, footprint audit | [`tools/tokenwise.mjs`](../tools/tokenwise.mjs) |
 
 ---
 

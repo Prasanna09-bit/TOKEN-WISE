@@ -1,11 +1,11 @@
 ---
 format_version: "1.0"
 name: tokenwise
-version: "1.0.0"
+version: "1.1.0"
 description: >
   Adaptive token-efficiency skill for AI agents. Minimizes unnecessary input/output tokens,
-  tool calls, context duplication, and model invocations while preserving correctness,
-  completeness, reasoning, evidence, security, and user requirements.
+  tool calls, retry churn, delegation overhead, and context duplication while preserving
+  correctness, completeness, reasoning, evidence, security, and user requirements.
 author: TokenWise Contributors
 license: MIT
 category: optimization
@@ -196,20 +196,24 @@ FINAL RESPONSE
 
 ---
 
-## Rules
+## Rules (Progressive Loading)
 
-The following rule files extend this skill. An agent should load and apply all applicable
-rules when this skill is active.
+TokenWise applies its own efficiency principle to itself: **do not load every rule file upfront**.
+Load `SKILL.md` as the core behavioral kernel, then load only the module(s) triggered by the active task.
+For ultra-tight context budgets, use [`profiles/tokenwise-lite.md`](profiles/tokenwise-lite.md) or compile a tailored bundle with `tools/tokenwise.mjs pack`.
 
-| Rule File                      | Scope                             |
-|-------------------------------|-----------------------------------|
-| `rules/context.md`            | Context loading and management    |
-| `rules/tools.md`              | Tool selection and execution      |
-| `rules/coding.md`             | Coding and repository tasks       |
-| `rules/research.md`           | Research and information retrieval|
-| `rules/output.md`             | Output generation                 |
-| `rules/memory.md`             | Conversation memory management    |
-| `rules/stop-conditions.md`    | When to stop processing           |
+| Rule File | Load When (Trigger) | Scope |
+|---|---|---|
+| [`rules/context.md`](rules/context.md) | Reading files, repos, docs, or RAG sources | Context loading and management |
+| [`rules/tools.md`](rules/tools.md) | Invoking CLI, API, search, or MCP tools | Tool selection and execution |
+| [`rules/coding.md`](rules/coding.md) | Editing code, debugging, or running tests | Coding and repository tasks |
+| [`rules/research.md`](rules/research.md) | Web search, doc lookup, or synthesis | Research and information retrieval |
+| [`rules/output.md`](rules/output.md) | Generating medium/long responses or diffs | Output generation |
+| [`rules/memory.md`](rules/memory.md) | Long or multi-turn conversations | Conversation memory management |
+| [`rules/stop-conditions.md`](rules/stop-conditions.md) | Complex multi-step loops or validation | When to stop processing |
+| [`rules/delegation.md`](rules/delegation.md) | Spawning subagents or swarm workers | Multi-agent delegation and handoffs |
+| [`rules/error-recovery.md`](rules/error-recovery.md) | Command, build, test, or tool failures | Retry limits, log filtering, triage |
+| [`rules/caching.md`](rules/caching.md) | Multi-turn sessions with static prefixes | Prefix stability and cache hygiene |
 
 ---
 
@@ -288,6 +292,7 @@ Concrete worked examples are in the [`examples/`](examples/) directory:
 | [`examples/tool-use.md`](examples/tool-use.md)                | Tool call optimization    |
 | [`examples/repository-analysis.md`](examples/repository-analysis.md)    | Repository analysis       |
 | [`examples/before-after.md`](examples/before-after.md)           | Before/After comparisons  |
+| [`examples/delegation-and-recovery.md`](examples/delegation-and-recovery.md) | Multi-agent, error recovery & caching |
 
 ---
 

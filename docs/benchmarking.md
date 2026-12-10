@@ -76,7 +76,12 @@ Capture the same metrics.
 
 ### Step 4: Compare
 
-Calculate the difference between baseline and TokenWise runs.
+Calculate the difference between baseline and TokenWise runs manually or via the CLI
+log comparator:
+
+```bash
+node tools/tokenwise.mjs eval-log --baseline baseline.json --tokenwise tokenwise.json
+```
 
 ```
 Baseline input tokens: X
