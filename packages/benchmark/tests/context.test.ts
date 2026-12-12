@@ -78,3 +78,19 @@ test("compact artifact validates source and preserves evidence inside enclosing 
     assert.throws(() => validateCompact(output.pack, { root, repository: indexRepository(root) }), /generation/);
   } finally { cleanupIsolatedWorkspace(root); cleanupIsolatedWorkspace(other); }
 });
+
+test("oversized documentation retrieves a full qualified prose line", async () => {
+  const { compactPack, validateCompact } = await import("../src/context/compact.js");
+  const root = createIsolatedWorkspace();
+  try {
+    const padding = "The operator dashboard displays background service activity.";
+    const expected = "Read-only mode permits viewing but never configuration changes.";
+    fs.writeFileSync(path.join(root, "guide.md"), [...Array.from({ length: 45 }, () => padding), expected].join("\n"));
+    const index = indexRepository(root);
+    const result = compactPack(root, index, "read-only configuration", 500);
+    assert.equal(result.status, "ok");
+    if (result.status !== "ok") return;
+    assert.equal(result.pack.delivered.snippets[0]?.text, expected);
+    assert.equal(validateCompact(result.pack, { root, repository: index }).source, "passed");
+  } finally { cleanupIsolatedWorkspace(root); }
+});

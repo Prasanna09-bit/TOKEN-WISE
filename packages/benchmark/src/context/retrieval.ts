@@ -89,10 +89,20 @@ export function rank(root: string, index: RepositoryIndex, query: string, pins: 
         let paragraph = 0;
         for (const match of content.matchAll(blocks)) {
           const start = match.index;
-          if (match[0].length <= 2048 && [...words].some(word => terms(match[0]).has(word))) {
+          if (match[0].length <= 512 && [...words].some(word => terms(match[0]).has(word))) {
             pool.push({ resource: item.resource, start, end: start + match[0].length,
               pinned: false, score: 12 + pathHits * 4, reasons: ["complete matching documentation paragraph"] });
             if (++paragraph >= 12) break;
+          } else if (match[0].length > 512 && !/[`~]{3}/.test(match[0])) {
+            for (const line of match[0].matchAll(/[^\r\n]+/g)) {
+              if (!/^[A-Z].*[.!?]$/.test(line[0]) || line[0].length > 512 ||
+                  ![...words].some(word => terms(line[0]).has(word))) continue;
+              const offset = start + line.index;
+              pool.push({ resource: item.resource, start: offset, end: offset + line[0].length,
+                pinned: false, score: 10 + pathHits * 4, reasons: ["complete prose line in oversized paragraph; recover surrounding context if needed"] });
+              if (++paragraph >= 12) break;
+            }
+            if (paragraph >= 12) break;
           }
         }
         if (paragraph) continue;
