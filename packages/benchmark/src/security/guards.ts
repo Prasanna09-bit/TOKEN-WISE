@@ -74,10 +74,13 @@ export function resolveSafeSubpath(baseDir: string, relativeTarget: string): str
   let cursor = canonicalBase;
   for (const seg of segments) {
     cursor = path.join(cursor, seg);
-    if (!fs.existsSync(cursor)) {
-      break;
+    let lst: fs.Stats;
+    try {
+      lst = fs.lstatSync(cursor);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") break;
+      throw error;
     }
-    const lst = fs.lstatSync(cursor);
     if (lst.isSymbolicLink()) {
       throw new SecurityError(`Symbolic link rejected inside benchmark path: ${relativeTarget}`);
     }

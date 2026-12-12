@@ -1,0 +1,339 @@
+{
+  "schema_version": "context.corpus.v1",
+  "budgets": [
+    400,
+    900,
+    1800
+  ],
+  "repositories": [
+    {
+      "id": "access",
+      "files": {
+        "src/session.ts": "export interface Session { active: boolean; tenant: string }\nexport function requireSession(s: Session) { if (!s.active) throw Error(\"inactive session\"); return s; }",
+        "src/routes.ts": "import { requireSession } from \"./session.js\";\nexport function readInvoice(s, tenant) { requireSession(s); if (s.tenant !== tenant) throw Error(\"tenant mismatch\"); return \"invoice\"; }",
+        "src/index.ts": "export { readInvoice } from \"./routes.js\";",
+        "docs/access.md": "# Access\n\nInvoice access requires an active session. A valid session never grants cross-tenant access.\n\nPublic status needs no session.",
+        "test/mock.ts": "export function requireSession(fake) { return fake; }"
+      },
+      "tasks": [
+        {
+          "id": "access-1",
+          "split": "development",
+          "query": "requireSession",
+          "evidence": [
+            {
+              "file": "src/session.ts",
+              "literal": "if (!s.active)"
+            }
+          ]
+        },
+        {
+          "id": "access-2",
+          "split": "development",
+          "query": "readInvoice tenant",
+          "evidence": [
+            {
+              "file": "src/routes.ts",
+              "literal": "if (s.tenant !== tenant)"
+            }
+          ]
+        },
+        {
+          "id": "access-3",
+          "split": "development",
+          "query": "Session active",
+          "evidence": [
+            {
+              "file": "src/session.ts",
+              "literal": "tenant: string"
+            }
+          ]
+        },
+        {
+          "id": "access-4",
+          "split": "held_out",
+          "query": "cross-tenant access",
+          "evidence": [
+            {
+              "file": "docs/access.md",
+              "literal": "never grants cross-tenant access"
+            }
+          ]
+        },
+        {
+          "id": "access-5",
+          "split": "held_out",
+          "query": "readInvoice re-export",
+          "evidence": [
+            {
+              "file": "src/index.ts",
+              "literal": "export { readInvoice }"
+            },
+            {
+              "file": "src/routes.ts",
+              "literal": "function readInvoice"
+            }
+          ]
+        },
+        {
+          "id": "access-6",
+          "split": "held_out",
+          "query": "inactive session invoice",
+          "evidence": [
+            {
+              "file": "src/session.ts",
+              "literal": "throw Error(\"inactive session\")"
+            },
+            {
+              "file": "src/routes.ts",
+              "literal": "requireSession(s)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "files": {
+        "src/api.ts": "import { parseLimit } from \"./query.js\";\nexport function listRecords(request) { const limit = parseLimit(request.limit); return request.rows.slice(0, limit); }",
+        "src/query.ts": "export const DEFAULT_LIMIT = 25;\nexport function parseLimit(n) { if (n === undefined) return DEFAULT_LIMIT; if (!Number.isInteger(n) || n < 1 || n > 100) throw Error(\"invalid limit\"); return n; }",
+        "src/errors.ts": "export class ServiceError extends Error { constructor(message, status) { super(message); this.status = status; } }",
+        "src/internal.ts": "export function parseLimit(n) { return n ?? 1000; }",
+        "docs/contract.md": "# API contract\n\nList endpoints accept limits from 1 through 100. Missing limits default to 25.\n\nInvalid limits return a client error."
+      },
+      "tasks": [
+        {
+          "id": "service-1",
+          "split": "development",
+          "query": "listRecords limit",
+          "evidence": [
+            {
+              "file": "src/api.ts",
+              "literal": "request.rows.slice(0, limit)"
+            },
+            {
+              "file": "src/query.ts",
+              "literal": "n > 100"
+            }
+          ]
+        },
+        {
+          "id": "service-2",
+          "split": "development",
+          "query": "DEFAULT_LIMIT",
+          "evidence": [
+            {
+              "file": "src/query.ts",
+              "literal": "DEFAULT_LIMIT = 25"
+            }
+          ]
+        },
+        {
+          "id": "service-3",
+          "split": "development",
+          "query": "ServiceError status",
+          "evidence": [
+            {
+              "file": "src/errors.ts",
+              "literal": "this.status = status"
+            }
+          ]
+        },
+        {
+          "id": "service-4",
+          "split": "held_out",
+          "query": "invalid limit integer",
+          "evidence": [
+            {
+              "file": "src/query.ts",
+              "literal": "!Number.isInteger(n)"
+            }
+          ]
+        },
+        {
+          "id": "service-5",
+          "split": "held_out",
+          "query": "Missing limits default",
+          "evidence": [
+            {
+              "file": "docs/contract.md",
+              "literal": "Missing limits default to 25"
+            }
+          ]
+        },
+        {
+          "id": "service-6",
+          "split": "held_out",
+          "query": "parseLimit undefined",
+          "evidence": [
+            {
+              "file": "src/query.ts",
+              "literal": "if (n === undefined) return DEFAULT_LIMIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "files": {
+        "jobs/queue.ts": "import { retryDelay } from \"./retry.js\";\nexport function schedule(job) { if (job.cancelled) return null; return retryDelay(job.attempt); }",
+        "jobs/retry.ts": "import type { Job } from \"./types.js\";\nexport function retryDelay(attempt: Job[\"attempt\"]) { return Math.min(30_000, 500 * 2 ** attempt); }",
+        "jobs/types.ts": "export interface Job { attempt: number; cancelled: boolean; key: string }",
+        "jobs/dead.ts": "export function sendToDeadLetter(error, attempts) { return attempts >= 5 ? { error } : null; }",
+        "docs/ops.md": "# Queue runbook\n\nAn interrupted lease can reappear. Do not retry jobs that were explicitly cancelled.\n\nInspect dead-letter entries before replaying."
+      },
+      "tasks": [
+        {
+          "id": "worker-1",
+          "split": "development",
+          "query": "schedule cancelled",
+          "evidence": [
+            {
+              "file": "jobs/queue.ts",
+              "literal": "if (job.cancelled) return null"
+            }
+          ]
+        },
+        {
+          "id": "worker-2",
+          "split": "development",
+          "query": "retryDelay attempt ceiling",
+          "evidence": [
+            {
+              "file": "jobs/retry.ts",
+              "literal": "Math.min(30_000, 500 * 2 ** attempt)"
+            }
+          ]
+        },
+        {
+          "id": "worker-3",
+          "split": "development",
+          "query": "Job key",
+          "evidence": [
+            {
+              "file": "jobs/types.ts",
+              "literal": "key: string"
+            }
+          ]
+        },
+        {
+          "id": "worker-4",
+          "split": "held_out",
+          "query": "dead letter attempts",
+          "evidence": [
+            {
+              "file": "jobs/dead.ts",
+              "literal": "attempts >= 5"
+            }
+          ]
+        },
+        {
+          "id": "worker-5",
+          "split": "held_out",
+          "query": "interrupted lease cancelled",
+          "evidence": [
+            {
+              "file": "docs/ops.md",
+              "literal": "Do not retry jobs that were explicitly cancelled"
+            }
+          ]
+        },
+        {
+          "id": "worker-6",
+          "split": "held_out",
+          "query": "schedule retryDelay Job",
+          "evidence": [
+            {
+              "file": "jobs/queue.ts",
+              "literal": "return retryDelay(job.attempt)"
+            },
+            {
+              "file": "jobs/retry.ts",
+              "literal": "function retryDelay"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "files": {
+        "config/app.ts": "import { defaults } from \"./defaults.js\";\nexport function loadConfig(raw) { if (raw.debug && raw.production) throw Error(\"debug forbidden\"); return { ...defaults, ...raw }; }",
+        "config/defaults.ts": "export const defaults = { port: 8080, debug: false };",
+        "config/environment.json": "{\"region\":\"local\",\"timeoutMs\":1500}",
+        "lib/format.ts": "export function formatName(value) { return value.trim().toLowerCase(); }",
+        "lib/legacy.ts": "export function formatName(value) { return value.trim().toUpperCase(); }",
+        "docs/operator.md": "# Operator handbook\n\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nRead-only mode permits viewing but never configuration changes.\n\nOperator keyboard shortcuts are disabled while editing settings."
+      },
+      "tasks": [
+        {
+          "id": "configuration-1",
+          "split": "development",
+          "query": "loadConfig debug production",
+          "evidence": [
+            {
+              "file": "config/app.ts",
+              "literal": "raw.debug && raw.production"
+            }
+          ]
+        },
+        {
+          "id": "configuration-2",
+          "split": "development",
+          "query": "defaults port",
+          "evidence": [
+            {
+              "file": "config/defaults.ts",
+              "literal": "port: 8080"
+            }
+          ]
+        },
+        {
+          "id": "configuration-3",
+          "split": "development",
+          "query": "region timeoutMs",
+          "evidence": [
+            {
+              "file": "config/environment.json",
+              "literal": "\"timeoutMs\":1500"
+            }
+          ]
+        },
+        {
+          "id": "configuration-4",
+          "split": "held_out",
+          "query": "formatName toLowerCase",
+          "evidence": [
+            {
+              "file": "lib/format.ts",
+              "literal": "return value.trim().toLowerCase()"
+            }
+          ]
+        },
+        {
+          "id": "configuration-5",
+          "split": "held_out",
+          "query": "read-only viewing configuration",
+          "evidence": [
+            {
+              "file": "docs/operator.md",
+              "literal": "never configuration changes"
+            }
+          ]
+        },
+        {
+          "id": "configuration-6",
+          "split": "held_out",
+          "query": "keyboard shortcuts editing",
+          "evidence": [
+            {
+              "file": "docs/operator.md",
+              "literal": "disabled while editing settings"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

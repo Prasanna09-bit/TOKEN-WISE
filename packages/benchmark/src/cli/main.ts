@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { runContextCorpus } from "../runners/contextCorpus.js";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -70,6 +71,7 @@ function printHelp(): void {
   console.log(`TokenWise Benchmark CLI (Phase 1 — Offline Fixture Infrastructure)
 
 Usage:
+  tokenwise benchmark context [--json]
   tokenwise benchmark list [--json]
   tokenwise benchmark validate [--experiment <relpath>] [--json]
   tokenwise benchmark run --mode fixture [--task <task-id>] [--experiment <relpath>] [--out-dir <dir>] [--json]
@@ -101,7 +103,7 @@ export async function runCli(argv: string[], cwd: string = process.cwd()): Promi
   }
 
   const commandFlags: Record<string, string[]> = {
-    list: ["json"], validate: ["experiment", "json"], run: ["mode", "task", "experiment", "out-dir", "json"],
+    context: ["json"], list: ["json"], validate: ["experiment", "json"], run: ["mode", "task", "experiment", "out-dir", "json"],
     compare: ["report", "json"], report: ["report", "out"],
   };
   for (const [flag, value] of Object.entries(flags)) {
@@ -116,6 +118,11 @@ export async function runCli(argv: string[], cwd: string = process.cwd()): Promi
 
   const repoRoot = findRepoRoot(typeof flags.root === "string" ? flags.root : cwd);
   const defaultExpRel = "benchmarks/experiments/offline-baseline-vs-lite-and-full.json";
+
+  if (cmd === "context") {
+    console.log(JSON.stringify(runContextCorpus(repoRoot), null, 2));
+    return 0;
+  }
 
   if (cmd === "list") {
     const registry = loadTaskRegistry(repoRoot);

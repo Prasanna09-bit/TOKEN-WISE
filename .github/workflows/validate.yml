@@ -45,6 +45,8 @@ jobs:
           version: 12.8.1
       - run: pnpm install --frozen-lockfile
       - run: pnpm run benchmark:typecheck
+      - run: node tools/tokenwise.mjs validate . --repo
+      - run: node --test tests/tokenwise.test.mjs
       - run: pnpm run benchmark:test
       - run: node tools/tokenwise.mjs benchmark validate
       - run: node tools/tokenwise.mjs benchmark run

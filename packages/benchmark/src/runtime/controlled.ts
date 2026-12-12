@@ -19,6 +19,7 @@ type Records = z.infer<typeof Output>;
 type Executor = (request: Request, read: () => Promise<string>, signal: AbortSignal) => Promise<Records>;
 type Strategy = (output: Records) => unknown;
 const MAX_BYTES = 4096;
+const MAX_ACTIVE_OPERATIONS = 32;
 
 const executeRead: Executor = async (request, read) => {
   const text = await read();
@@ -32,11 +33,12 @@ const executeRead: Executor = async (request, read) => {
 
 export class ControlledRuntime {
   private readonly runtime: ReferenceRuntime;
+  private active = 0;
   private operations = 0;
   private elapsed = 0;
   private failed = 0;
   private readonly failures = new Map<string, number>();
-  private readonly history: Array<{ decision_id: string; outcome: string; elapsed_ms: number }> = [];
+  private readonly history: Array<{ operation_id: string; decision_id: string; outcome: string; elapsed_ms: number }> = [];
 
   constructor(
     private readonly root: string,
@@ -85,13 +87,23 @@ export class ControlledRuntime {
     return { request, signal, check, read };
   }
 
+  private beginOperation() {
+    if (this.active >= MAX_ACTIVE_OPERATIONS) throw new Error("Controlled operation concurrency limit reached");
+    this.active++;
+  }
+
   async executeDirect(input: z.input<typeof ControlledRequest>, callerSignal?: AbortSignal) {
     const { request, signal, check, read } = this.prepare(input, callerSignal);
     check();
-    const output = Output.parse(await this.executor(request, read, signal));
-    check();
-    check();
-    return output;
+    this.beginOperation();
+    try {
+      const output = Output.parse(await this.executor(request, read, signal));
+      check();
+      check();
+      return output;
+    } finally {
+      this.active--;
+    }
   }
 
   async execute(input: z.input<typeof ControlledRequest>, callerSignal?: AbortSignal, timing?: {
@@ -102,6 +114,7 @@ export class ControlledRuntime {
     const key = JSON.stringify([request.operation, request.resource]);
     check();
     const operation_id = randomUUID();
+    this.beginOperation();
     this.operations++;
     try {
       let segment = timing ? performance.now() : 0;
@@ -146,6 +159,7 @@ export class ControlledRuntime {
       this.failures.set(key, Math.min(1000, (this.failures.get(key) ?? 0) + 1));
       throw error;
     } finally {
+      this.active--;
       this.elapsed += performance.now() - start;
     }
   }

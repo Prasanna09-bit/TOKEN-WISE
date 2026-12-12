@@ -492,6 +492,7 @@ Usage:
   node tools/tokenwise.mjs inspect <trace> [--format json]
   node tools/tokenwise.mjs telemetry <import|sessions|export|delete> [value]
   node tools/tokenwise.mjs <stats|doctor>
+  node tools/tokenwise.mjs context <index|status|query|pack|recover> <project>
   node tools/tokenwise.mjs runtime <doctor|config|evaluate|simulate>
 
 Profiles for pack:
@@ -516,6 +517,20 @@ async function main() {
       process.exitCode = runTelemetry([cmd, ...rest], process.cwd());
     } catch (error) {
       console.error(`Telemetry error: ${error instanceof Error ? error.message : String(error)}`);
+      process.exitCode = 1;
+    }
+    return;
+  }
+
+  if (cmd === "context") {
+    try {
+      const cliRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+      const entry = path.join(cliRoot, "packages", "benchmark", "dist", "src", "context", "cli.js");
+      if (!fs.existsSync(entry)) throw new Error("Build context tooling with pnpm run benchmark:build");
+      const { runContext } = await import(pathToFileURL(entry).href);
+      await runContext(rest, process.cwd());
+    } catch (error) {
+      console.error(`Context error: ${error instanceof Error ? error.message : String(error)}`);
       process.exitCode = 1;
     }
     return;
