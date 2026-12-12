@@ -1,0 +1,15 @@
+{
+  "name": "tokenwise-workspace",
+  "version": "1.1.0",
+  "private": true,
+  "description": "TokenWise behavioral skill, CLI toolkit, and benchmark infrastructure",
+  "license": "MIT",
+  "scripts": {
+    "validate:repo": "node tools/tokenwise.mjs validate . --repo",
+    "test:cli": "node --test tests/tokenwise.test.mjs",
+    "benchmark:typecheck": "pnpm --filter @tokenwise/benchmark typecheck",
+    "benchmark:build": "pnpm --filter @tokenwise/benchmark build",
+    "benchmark:test": "pnpm --filter @tokenwise/benchmark test",
+    "benchmark": "node packages/benchmark/dist/src/cli/main.js"
+  }
+}

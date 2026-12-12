@@ -1,0 +1,45 @@
+{
+  "schema_version": "benchmark.task.v1",
+  "task_id": "task-001",
+  "name": "Simple Concept Question (Overhead Control)",
+  "description": "Control task preserving task-001-simple-question.md to test instruction overhead on trivial single-turn prompts.",
+  "category": "simple_understanding",
+  "complexity": "simple",
+  "risk_level": "low",
+  "instructions": "Explain the difference between `==` and `is` in Python with a short example.",
+  "fixture_ref": "benchmarks/fixtures/task-001",
+  "expected_outcomes": [
+    "Explains `==` checks value equality",
+    "Explains `is` checks object identity",
+    "Includes a concise example"
+  ],
+  "acceptance_criteria": [
+    { "id": "AC-EQ", "description": "Explains value equality (`==`)", "critical": true },
+    { "id": "AC-IS", "description": "Explains object identity (`is`)", "critical": true },
+    { "id": "AC-EX", "description": "Provides example or memory clarification", "critical": true }
+  ],
+  "validators": [
+    {
+      "id": "v-concepts",
+      "type": "normalized_text",
+      "criticality": "critical",
+      "required_substrings": ["value", "identity"],
+      "max_words": 120
+    },
+    {
+      "id": "v-criteria",
+      "type": "acceptance_criteria",
+      "criticality": "critical",
+      "required_ids": ["AC-EQ", "AC-IS", "AC-EX"]
+    }
+  ],
+  "execution_constraints": {
+    "timeout_ms": 5000,
+    "max_output_bytes": 16384,
+    "max_fixture_bytes": 1048576,
+    "allow_network": false
+  },
+  "supported_modes": ["offline_fixture"],
+  "revision": "1.0.0",
+  "control_task": true
+}

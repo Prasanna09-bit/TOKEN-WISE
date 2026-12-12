@@ -1,0 +1,28 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-001-baseline",
+  "outcome": "success",
+  "simulated_duration_ms": 12,
+  "output_text": "In Python, `==` compares whether two objects have equal values, while `is` compares whether both variables reference the exact same object in memory. For example, `a = [1, 2]; b = [1, 2]` gives `a == b` (`True`) and `a is b` (`False`).",
+  "exit_code": 0,
+  "file_edits": [],
+  "usage_events": [
+    {
+      "event_id": "t1-base-1",
+      "provider": "openai_chat",
+      "model_id": "synthetic-gpt-fixture",
+      "latency_ms": 620,
+      "payload": {
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 58,
+          "total_tokens": 100
+        }
+      }
+    }
+  ],
+  "included_in_provider_input": true,
+  "tool_calls": 0,
+  "retries": 0,
+  "satisfied_criteria_ids": ["AC-EQ", "AC-IS", "AC-EX"]
+}

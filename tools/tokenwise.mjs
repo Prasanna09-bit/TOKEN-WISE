@@ -7,11 +7,12 @@
  *   audit [path] [--top N] [--json]         Measure file sizes & approximate token footprint
  *   pack --profile <name> [--out <file>]    Compile a single-file tailored SKILL.md bundle
  *   eval-log --baseline <a> --tokenwise <b> Compare measured API usage logs cleanly
+ *   benchmark <subcommand> [options]        Run Phase 1 offline benchmark suite (requires workspace build)
  */
 
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const CLI_VERSION = "1.1.0";
 const SPEC_VERSION = "1.0";
@@ -487,6 +488,7 @@ Usage:
   node tools/tokenwise.mjs audit [path] [--top N] [--json]
   node tools/tokenwise.mjs pack --profile <name> [--compact] [--out <file>]
   node tools/tokenwise.mjs eval-log --baseline <file.json> --tokenwise <file.json> [--out <file.md>]
+  node tools/tokenwise.mjs benchmark <list|validate|run|compare|report> [options]
 
 Profiles for pack:
 ${Object.entries(PROFILES)
@@ -494,11 +496,30 @@ ${Object.entries(PROFILES)
   .join("\n")}`);
 }
 
-function main() {
+async function main() {
   const [, , cmd, ...rest] = process.argv;
   if (!cmd || cmd === "-h" || cmd === "--help") {
     printHelp();
     process.exit(0);
+  }
+
+  if (cmd === "benchmark") {
+    const cliRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    const benchEntry = path.join(cliRoot, "packages", "benchmark", "dist", "src", "cli", "main.js");
+    if (!fs.existsSync(benchEntry)) {
+      console.error(
+        "Benchmark package is not built or installed. Run `pnpm.cmd install` (or `pnpm install`) and `pnpm run benchmark:build` first."
+      );
+      process.exit(1);
+    }
+    try {
+      const benchMod = await import(pathToFileURL(benchEntry).href);
+      const code = await benchMod.runCli(rest, process.cwd());
+      process.exit(code);
+    } catch (err) {
+      console.error(`Benchmark error: ${err instanceof Error ? err.message : String(err)}`);
+      process.exit(1);
+    }
   }
 
   const { flags, positionals } = parseFlags(rest);

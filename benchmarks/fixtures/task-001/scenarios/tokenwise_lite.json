@@ -1,0 +1,28 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-001-tokenwise-lite",
+  "outcome": "success",
+  "simulated_duration_ms": 14,
+  "output_text": "`==` checks value equality; `is` checks object identity in memory. Example: `a = [1, 2]; b = [1, 2]` -> `a == b` is `True`, `a is b` is `False`.",
+  "exit_code": 0,
+  "file_edits": [],
+  "usage_events": [
+    {
+      "event_id": "t1-lite-1",
+      "provider": "openai_chat",
+      "model_id": "synthetic-gpt-fixture",
+      "latency_ms": 540,
+      "payload": {
+        "usage": {
+          "prompt_tokens": 434,
+          "completion_tokens": 40,
+          "total_tokens": 474
+        }
+      }
+    }
+  ],
+  "included_in_provider_input": true,
+  "tool_calls": 0,
+  "retries": 0,
+  "satisfied_criteria_ids": ["AC-EQ", "AC-IS", "AC-EX"]
+}

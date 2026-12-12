@@ -1,0 +1,29 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-001-tokenwise-full",
+  "outcome": "success",
+  "simulated_duration_ms": 18,
+  "output_text": "`==` checks value equality; `is` checks object identity in memory. Example: `a = [1, 2]; b = [1, 2]` -> `a == b` is `True`, `a is b` is `False`.",
+  "exit_code": 0,
+  "file_edits": [],
+  "usage_events": [
+    {
+      "event_id": "t1-full-1",
+      "provider": "openai_chat",
+      "model_id": "synthetic-gpt-fixture",
+      "latency_ms": 780,
+      "payload": {
+        "usage": {
+          "prompt_tokens": 13294,
+          "completion_tokens": 40,
+          "total_tokens": 13334
+        }
+      }
+    }
+  ],
+  "included_in_provider_input": true,
+  "tool_calls": 0,
+  "retries": 0,
+  "satisfied_criteria_ids": ["AC-EQ", "AC-IS", "AC-EX"],
+  "warnings": ["Synthetic control scenario demonstrating instruction overhead exceeding simple-task savings."]
+}
