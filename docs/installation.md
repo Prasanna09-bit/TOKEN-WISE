@@ -23,7 +23,7 @@ There is no software to compile, no package to install, and no runtime dependenc
 ## Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tokenwise.git
+git clone https://github.com/Prasanna09-bit/TOKEN-WISE.git tokenwise
 ```
 
 Or download the ZIP archive from the GitHub releases page.
@@ -72,13 +72,16 @@ skill loader or copy relevant rules into your configuration.
 
 | Rule File | What it adds |
 |-----------|-------------|
-| `rules/context.md` | Context loading rules |
+| `rules/context.md` | Context loading and management rules |
 | `rules/tools.md` | Tool optimization rules |
 | `rules/coding.md` | Coding-specific rules |
 | `rules/research.md` | Research rules |
-| `rules/output.md` | Output rules |
+| `rules/output.md` | Output generation rules |
 | `rules/memory.md` | Memory management rules |
 | `rules/stop-conditions.md` | Stop condition rules |
+| `rules/delegation.md` | Multi-agent and subagent handoff rules |
+| `rules/error-recovery.md` | Two-strike retry pivot and log filtering rules |
+| `rules/caching.md` | Prefix stability and cache invalidation rules |
 
 ---
 
@@ -115,25 +118,29 @@ node tokenwise/tools/tokenwise.mjs pack --profile coding --compact --out my-toke
 
 For lightweight environments, drop in [`profiles/tokenwise-lite.md`](../profiles/tokenwise-lite.md) directly.
 
-Expected output:
+Expected output (from `node tokenwise/tools/tokenwise.mjs validate tokenwise --repo`):
 ```
-TokenWise Skill Validator
-=========================
-Checking: tokenwise/SKILL.md
+TokenWise Validator v1.1.0 (Spec v1.0)
 
-[PASS] File exists
-[PASS] YAML frontmatter present
-[PASS] format_version: 1.0
-[PASS] name: tokenwise
-[PASS] version: 1.0.0
-[PASS] description present
-[PASS] author present
-[PASS] license: MIT
-[PASS] Semantic version format valid
-[PASS] No secrets or API keys detected
-[PASS] No contradictory rules detected
+  [PASS] File exists: .../SKILL.md
+  [PASS] YAML frontmatter delimiters present (---)
+  [PASS] Required field 'format_version': 1.0
+  [PASS] Required field 'name': tokenwise
+  [PASS] Required field 'version': 1.1.0
+  [PASS] Required field 'description': Adaptive token-efficiency skill for AI agents. Minimizes ...
+  [PASS] Required field 'author': TokenWise Contributors
+  [PASS] Required field 'license': MIT
+  [PASS] Semantic version valid: 1.1.0
+  [PASS] format_version matches spec: 1.0
+  [PASS] License is a known SPDX identifier: MIT
+  [PASS] Top-level heading present: # TokenWise
+  [PASS] Skill body has content (8156 chars, ~2203 est. tokens)
+  [PASS] No secrets or API keys detected
+  [PASS] No obvious contradictory rules detected
+  [PASS] All relative Markdown links valid across 36 files
+  [PASS] Unique rule IDs verified (101 rules across 10 files)
 
-Result: VALID (11/11 checks passed)
+Result: VALID (17 passed, 0 failed, 0 warnings)
 ```
 
 ---
@@ -142,8 +149,9 @@ Result: VALID (11/11 checks passed)
 
 ### Antigravity / AGY
 
-Place `SKILL.md` in your workspace's `.antigravity/skills/tokenwise/` directory.
-The agent will load it automatically.
+Place `SKILL.md` (and optionally `rules/`) in your workspace's `.agents/skills/tokenwise/`
+directory (or `~/.gemini/config/skills/tokenwise/` for global discovery).
+The agent discovers the skill metadata automatically via progressive disclosure.
 
 ### Other Agents
 
@@ -182,7 +190,9 @@ Then reinstall using the same method as the initial installation.
 
 ---
 
-## Uninstalling
+## Uninstalling & Rollback
 
-Remove the `SKILL.md` file from your agent's skills directory, or remove the
-TokenWise content from your system prompt configuration.
+Remove the `SKILL.md` file (or `.agents/skills/tokenwise/` directory) from your agent's
+skills directory, remove any packed profile bundle (e.g., `dist/SKILL.md`), or remove the
+TokenWise section from your system prompt configuration. Because v1.1.0 does not install
+background daemons or hooks, removal is immediate and leaves no residual state.

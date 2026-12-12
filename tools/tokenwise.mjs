@@ -41,7 +41,7 @@ const SECRET_REGEXES = [
 
 const PROFILES = {
   lite: {
-    description: "Ultra-compact behavioral kernel (~300 est. tokens)",
+    description: "Ultra-compact behavioral kernel (~395 est. tokens)",
     source: "profiles/tokenwise-lite.md",
     rules: [],
   },
@@ -252,7 +252,7 @@ function walkFiles(rootDir, exts = null) {
   const results = [];
   const entries = fs.readdirSync(rootDir, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.isSymbolicLink()) continue;
     const full = path.join(rootDir, entry.name);
     if (entry.isDirectory()) {
       results.push(...walkFiles(full, exts));
@@ -403,7 +403,8 @@ export function compareUsageLogs(baselineRaw, tokenwiseRaw) {
       let total = 0;
       let present = false;
       for (const r of runs) {
-        const u = r.usage || r;
+        if (!r || typeof r !== "object") continue;
+        const u = r.usage && typeof r.usage === "object" ? r.usage : r;
         for (const k of keys) {
           if (typeof u[k] === "number") {
             total += u[k];
@@ -415,7 +416,10 @@ export function compareUsageLogs(baselineRaw, tokenwiseRaw) {
       return present ? total : null;
     };
 
-    const qualities = runs.map((r) => r.quality).filter(Boolean);
+    const qualities = runs
+      .filter((r) => r && typeof r === "object")
+      .map((r) => r.quality)
+      .filter(Boolean);
     return {
       runs: runs.length,
       input_tokens: sum(["prompt_tokens", "input_tokens"]),
@@ -529,7 +533,12 @@ function main() {
 
   if (cmd === "audit") {
     const target = positionals[0] || ".";
-    const topN = Number(flags.top || 15);
+    const rawTop = flags.top === undefined ? 15 : Number(flags.top);
+    if (!Number.isFinite(rawTop) || rawTop < 1) {
+      console.error("Error: --top must be a positive integer.");
+      process.exit(1);
+    }
+    const topN = Math.floor(rawTop);
     const res = auditFootprint(target);
     const sorted = [...res.items].sort((a, b) => b.estimated_tokens - a.estimated_tokens).slice(0, topN);
 
@@ -575,8 +584,15 @@ function main() {
       console.error("Error: --baseline <file.json> and --tokenwise <file.json> are required.");
       process.exit(1);
     }
-    const baseData = JSON.parse(fs.readFileSync(flags.baseline, "utf8"));
-    const twData = JSON.parse(fs.readFileSync(flags.tokenwise, "utf8"));
+    let baseData;
+    let twData;
+    try {
+      baseData = JSON.parse(fs.readFileSync(flags.baseline, "utf8"));
+      twData = JSON.parse(fs.readFileSync(flags.tokenwise, "utf8"));
+    } catch (err) {
+      console.error(`Error reading usage log JSON: ${err.message}`);
+      process.exit(1);
+    }
     const report = compareUsageLogs(baseData, twData);
     if (flags.out) {
       fs.writeFileSync(flags.out, `${report.markdown}\n`, "utf8");

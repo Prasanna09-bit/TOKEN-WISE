@@ -1,0 +1,62 @@
+# TokenWise — Development State
+
+**Last Updated:** 2026-12-12  
+**Current Phase:** Phase 0 — Repository Foundation & Technical Audit (**Complete — Awaiting Phase 1 Authorization**)  
+**Repository Revision Base:** `a104c48b610739420b811e75c4b31010793dc160` (`main`)
+
+---
+
+## 1. Completed Tasks (Phase 0)
+
+- **0.1 Workspace Safety:** Verified clean working tree on `main` (`a104c48`); attempted local branch creation (`phase-0/audit-and-foundation` and `phase0-audit`), blocked by sandbox `.git/refs/heads/*.lock` permission restriction (documented below).
+- **0.2 Repository Inspection:** Audited all 42 baseline files across `SKILL.md`, `profiles/`, `rules/`, `examples/`, `docs/`, `templates/`, `benchmarks/`, `tests/`, `tools/`, and `.github/workflows/`.
+- **0.3 Baseline Verification:** Verified Node `v24.19.0`, `npm.cmd` `11.17.0`, `pnpm.cmd` `12.8.1`; ran `node --test tests/tokenwise.test.mjs` (7/7 pass), `tokenwise.mjs validate . --repo` (17/17 pass), and `audit` (~44,736 est. tokens).
+- **0.4 Critical Weakness Audit:** Evaluated `W01`–`W13` against actual code and docs; recorded in [`docs/TRACEABILITY_MATRIX.md`](TRACEABILITY_MATRIX.md).
+- **0.5 Competitive Research:** Researched `rtk-ai/rtk`, `microsoft/LLMLingua`, `headroomlabs-ai/headroom`, `yvgude/lean-ctx`, `ooples/token-optimizer-mcp`, `fkiene/llmtrim`, and native extension surfaces of OpenCode, Claude Code, Codex CLI, and Antigravity; recorded in [`docs/COMPETITIVE_ANALYSIS.md`](COMPETITIVE_ANALYSIS.md).
+- **0.6 Architecture Decisions:** Defined 8-layer target architecture, Engines A–H contracts, L1–L4 capability levels, and agent capability matrix in [`docs/architecture.md`](architecture.md).
+- **0.7 Foundational Fixes:**
+  - Replaced `YOUR_USERNAME/tokenwise` placeholders in `README.md`, `docs/installation.md`, `templates/SKILL.template.md`.
+  - Fixed Antigravity skill path (`.agents/skills/tokenwise/`), added missing v1.1.0 rules, updated validator example output, and added rollback docs in `docs/installation.md`.
+  - Clarified progressive loading in `SKILL.md`, illustrative YAML hints in `docs/configuration.md`, and MCP skill status in `README.md`.
+  - Hardened `tools/tokenwise.mjs` (accurate `lite` estimate `~395`, symlink skip in `walkFiles`, `--top` validation, `eval-log` null-entry safety & JSON error handling) and added regression tests in `tests/tokenwise.test.mjs`.
+- **0.8–0.9 Protocol & Authoritative Docs:** Created `PROJECT_VISION.md`, `TECHNICAL_AUDIT.md`, `COMPETITIVE_ANALYSIS.md`, `ROADMAP.md`, `BENCHMARK_PROTOCOL.md`, `SECURITY_MODEL.md`, `TRACEABILITY_MATRIX.md`, `DEVELOPMENT_STATE.md`, and updated `architecture.md`.
+
+---
+
+## 2. Remaining Tasks
+
+- **Phase 1 (Next, Requires Authorization):** Benchmark schemas (`benchmark.task.v1`, `benchmark.run.v1`), offline task fixtures, baseline runner, usage normalizer (`measured`/`estimated`/`inferred`/`unavailable`), automated quality scorer, and report generator.
+- **Phases 2–10:** Detailed in [`docs/ROADMAP.md`](ROADMAP.md).
+
+---
+
+## 3. Verified Functionality & Test Status
+
+- `tools/tokenwise.mjs` (`validate`, `audit`, `pack`, `eval-log`): **Verified working** on Windows Node `v24.19.0`.
+- `tests/tokenwise.test.mjs`: Expanded from 7 to **9 tests** (pending final Phase 0 verification run).
+- `tools/validate-skill` (Bash): **Not executable** inside Windows sandbox (`bash.exe` unavailable); remains covered by Linux CI (`.github/workflows/validate.yml`).
+
+---
+
+## 4. Key Architectural Decisions (ADRs)
+
+- **ADR-001 (Reuse `docs/architecture.md`):** Preserved lowercase `docs/architecture.md` instead of creating `docs/ARCHITECTURE.md` to avoid Windows NTFS case collisions and preserve existing links on case-sensitive Linux CI.
+- **ADR-002 (Incremental TypeScript Migration in Phase 1+):** Keep `tools/tokenwise.mjs` zero-dependency for standalone skill users while introducing TypeScript + `pnpm` + `Zod` + `node:sqlite` for runtime engines starting in Phase 1–2.
+- **ADR-003 (Adapter Strategy Over Reinvention):** Integrate `RTK`, `LLMLingua`, etc. as optional adapters rather than duplicating 100+ CLI parsers or ML models; differentiate on adaptive bypass, quality-gated recovery, and provenance telemetry.
+- **ADR-004 (Primary Runtime Targets):** Prioritize **Claude Code** and **OpenCode** for Level 3–4 native hooks; support **Antigravity** via Level 1 skills + documented `hooks.json` (`PreToolUse`/`Stop`), recognizing Antigravity `PostToolUse` does not expose raw tool output in `stdin`.
+
+---
+
+## 5. Open Risks & Blockers
+
+- **Blocker (Sandbox Git Ref Lock):** Creating a local git branch (`git checkout -b`) fails inside the sandbox with `Permission denied` on `.git/refs/heads/*.lock`. Work remains safely uncommitted on `main` for user review/branching outside the sandbox.
+- **Blocker (Sandbox Bash & Windows Symlinks):** `bash.exe` cannot run inside this sandbox (`tools/validate-skill` unverified locally), and unprivileged Windows accounts cannot create symlinks (`symlinkSync` test skips gracefully on `EPERM`).
+- **Open Risk (PowerShell `.ps1` Execution Policy):** `npm` and `pnpm` `.ps1` shims are blocked by Windows execution policy; invoke `npm.cmd` / `pnpm.cmd` in automated scripts or CI.
+
+---
+
+## 6. Next Recommended Action
+
+1. Review Phase 0 changes (`git status` / `git diff`).
+2. Optionally create the local development branch outside the sandbox (`git checkout -b phase-1/benchmark-infrastructure`).
+3. Authorize **Phase 1 — Benchmark Infrastructure** to implement the schemas, offline fixtures, usage normalizer, quality scorer, and baseline runner defined in [`docs/BENCHMARK_PROTOCOL.md`](BENCHMARK_PROTOCOL.md).

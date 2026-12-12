@@ -39,8 +39,8 @@ research behavior, and conversation memory — while placing correctness and tas
 above all efficiency goals.
 
 TokenWise is designed to be loaded by an AI agent as an active behavioral skill. When active,
-the agent follows the TokenWise execution workflow and applies all optimization rules defined
-in the `rules/` directory.
+the agent follows the TokenWise execution workflow and progressively loads relevant optimization
+rules from the `rules/` directory as needed.
 
 ---
 

@@ -128,4 +128,4 @@ Describe correct, efficient behavior.
 
 ---
 
-*Created using the [TokenWise Skill Format v1.0](https://github.com/YOUR_USERNAME/tokenwise/blob/main/docs/skill-format.md)*
+*Created using the [TokenWise Skill Format v1.0](https://github.com/Prasanna09-bit/TOKEN-WISE/blob/main/docs/skill-format.md)*

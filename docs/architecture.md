@@ -1,262 +1,101 @@
 # TokenWise — Architecture
 
-## Overview
-
-TokenWise is a behavioral skill for AI agents. Its architecture is not a software
-architecture in the traditional sense — it is a **structured set of behavioral rules
-and a decision workflow** that an AI agent follows during task execution.
-
-The architecture has three control planes, an adaptive policy layer, and a quality safeguard.
+> **Scope Note:** This document serves as TokenWise's authoritative architecture specification (preserving the `docs/architecture.md` path for cross-platform link compatibility). Sections 1–2 describe the **Implemented v1.1.0** system; Sections 3–6 define the **Target v2.0** modular architecture designed in Phase 0.
 
 ---
 
-## Architecture Diagram
+## 1. Current Architecture (Implemented — v1.1.0)
 
-```
-                    AI AGENT
-                       │
-          ┌────────────┼────────────┐
-          ▼            ▼            ▼
-       Context        Tools        Output
-       Control        Control      Control
-          │            │            │
-          └────────────┼────────────┘
-                       ▼
-                Adaptive Policy
-                       │
-                       ▼
-                Quality Safeguard
-                       │
-                       ▼
-                Task Completion
+TokenWise v1.1.0 is a **behavioral skill** paired with a zero-dependency Node.js CLI toolkit (`tools/tokenwise.mjs`) and Bash validator (`tools/validate-skill`):
+
+```text
+SKILL.md (behavioral kernel, ~2.2k est. tokens)
+ ├── profiles/tokenwise-lite.md (~392 est. tokens)
+ ├── rules/*.md (10 progressive-loading modules, 101 unique rule IDs)
+ └── tools/tokenwise.mjs (validate, audit, pack, eval-log)
 ```
 
----
+### Behavioral Control Planes (Level 1)
 
-## Control Planes
+| Plane | Purpose | Rule Modules |
+|---|---|---|
+| Context Control | Hierarchical discovery, targeted reads, deduplication | `rules/context.md`, `rules/coding.md`, `rules/memory.md`, `rules/caching.md` |
+| Tools Control | Necessity checks, narrow queries, retry pivot, log filtering | `rules/tools.md`, `rules/error-recovery.md`, `rules/delegation.md` |
+| Output Control | Task-matched length, minimal diffs, stop-when-done | `rules/output.md`, `rules/research.md`, `rules/stop-conditions.md` |
 
-### Context Control
-
-Governs what information the agent loads into its working context.
-
-**Goal:** Load only the information required for the task.
-
-**Mechanisms:**
-- Hierarchical repository exploration (tree before files)
-- Symbol-level search before file-level reading
-- Section-level reads before file-level reads
-- Result filtering before context insertion
-- Result summarization when necessary
-- Session-level caching to avoid re-reads
-- Duplicate context detection
-
-**Rule file:** [`rules/context.md`](../rules/context.md)
+**Current limitation:** v1.1.0 has no runtime interception, no live telemetry collector, and no automated quality verification loop.
 
 ---
 
-### Tools Control
+## 2. Capability-Based Integration Levels (W08)
 
-Governs which tools are called, how, and how results are processed.
+TokenWise classifies every agent integration strictly by verified host capabilities:
 
-**Goal:** Use only necessary tools, with narrow arguments, filtering output before use.
-
-**Mechanisms:**
-- Pre-call necessity check
-- Information reuse from existing context
-- Query narrowing
-- Field selection
-- Result filtering
-- Result summarization
-- Redundancy detection
-- MCP-specific rules
-
-**Rule file:** [`rules/tools.md`](../rules/tools.md)
+| Level | Name | Capabilities | Enforcement |
+|---|---|---|---|
+| **Level 1** | Behavioral Guidance | `SKILL.md`, `tokenwise-lite.md`, compiled `pack` bundles | Advisory only (model adherence) |
+| **Level 2** | Observable Execution | Trace/usage normalization, `observe` mode, waste diagnostics | Read-only telemetry |
+| **Level 3** | Runtime Optimization | Deterministic tool filtering, read-only caching/dedup, scoped retrieval | Enforced via native hooks / MCP |
+| **Level 4** | Supported Verification & Recovery | Quality gates (`Stop` / test validators), recoverable context expansion | Enforced with fallback |
 
 ---
 
-### Output Control
+## 3. Target Modular Architecture (Planned — Phases 1–7)
 
-Governs how the agent generates its final response.
+TokenWise v2.0 will be organized as a **local-first TypeScript/Node.js LTS** system with unidirectional dependencies (no circular imports):
 
-**Goal:** Generate output that is complete and correct, but no longer than necessary.
-
-**Mechanisms:**
-- Task complexity-matched length
-- No question repetition
-- No information repetition
-- No unnecessary examples
-- No padding after completion
-- Structured formatting (tables, code blocks, bullets)
-- Minimal code diffs
-
-**Rule file:** [`rules/output.md`](../rules/output.md)
-
----
-
-## Adaptive Policy
-
-The adaptive policy ties the three control planes together by scaling behavior to task
-complexity. TokenWise uses four conceptual complexity levels:
-
-```
-Simple
-  ↓
-Moderate
-  ↓
-Complex
-  ↓
-Deep / Research
+```text
+Layer 1: Behavioral Skill Layer      (SKILL.md, profiles/, rules/)
+Layer 2: Agent Integration Layer     (OpenCode, Claude Code, Codex, Antigravity, MCP adapters)
+Layer 3: Adaptive Policy Engine      (Engine B: risk, uncertainty, budget, bypass)
+Layer 4: Optimization Runtime        (Engine C Context Intel, Engine D Compression, Engine E Tool Opt)
+Layer 5: Quality Verification Engine (Engine F: acceptance checks, regression gates, context recovery)
+Layer 6: Observability & Telemetry   (Engine A: trace normalizer, cost/token accounting, waste detector)
+Layer 7: Adaptive Learning & Bench   (Engine G local stats, Engine H reproducible benchmark harness)
+Layer 8: Local Storage & Config      (SQLite store, content-addressed cache, redacted JSONL logs, Zod config)
 ```
 
-| Level | Context | Tools | Output |
-|-------|---------|-------|--------|
-| Simple | Minimal | None or 1 | Short |
-| Moderate | Relevant files | Targeted | Moderate |
-| Complex | Sufficient | Required | Detailed enough |
-| Deep/Research | Broad, filtered | Iterative | Evidence-based |
+### Dependency Boundaries
 
-The agent classifies the task at the start and adjusts its behavior accordingly.
-The classification is not fixed — it can be revised mid-task if the task proves more
-or less complex than initially assessed.
+- **Storage & Telemetry** (`Layer 8`, `Layer 6`) depend only on core schemas/types and Node stdlib / SQLite.
+- **Optimization Runtime** (`Engines C, D, E`) depends on `Storage`, `Security` (redaction/path/symlink guards), and `Policy` decisions — never directly on specific agent SDKs.
+- **Quality Verification** (`Engine F`) validates outputs independently via workspace commands/tests and calls `Engine D` (`restore`) or `Engine C` (`expand`) on failure.
+- **Agent Adapters** (`Layer 2`) translate host-specific hook/plugin/MCP payloads into TokenWise's canonical event & tool contracts.
 
 ---
 
-## Quality Safeguard
+## 4. Planned Engine Contracts (Engines A–H)
 
-The quality safeguard is a mandatory constraint that overrides all efficiency decisions.
-
-```
-Correctness
-    ↓
-Task completion
-    ↓
-Required completeness
-    ↓
-Efficiency
-    ↓
-Brevity
-```
-
-Efficiency optimization is only applied when it does not compromise the layers above it.
-
-The quality safeguard prevents:
-- Skipping required reasoning.
-- Removing necessary context.
-- Truncating required output.
-- Skipping security checks.
-- Ignoring errors.
-- Producing incorrect answers for brevity.
+| Engine | Primary Inputs | Primary Outputs | Core Invariants |
+|---|---|---|---|
+| **A — Profiler & Telemetry** | Raw agent/provider traces | Normalized `SessionTrace` + JSON/MD report | Strict provenance (`measured` vs `estimated` vs `inferred` vs `unavailable`); zero double-counting |
+| **B — Adaptive Policy** | Task metadata, risk/uncertainty signals, context state | `PolicyDecision` (`mode`, `budget`, `strategy`, `bypass`, `reason`) | Deterministic & explainable; bypasses optimization when overhead > expected savings |
+| **C — Context Intelligence** | Workspace files, query/symbol | Ranked file/symbol slices + dependency graph | Bounded initial scope; explicit language coverage limits (no false completeness on dynamic imports) |
+| **D — Recoverable Compression** | Oversized tool/file payloads | Filtered output + `artifactRef` (`sha256`, byte/line range) | Never drops errors, security warnings, exit codes, or identifiers; permission-checked restoration |
+| **E — Tool Optimization** | `PreToolUse` / `PostToolUse` events | Cache hit (read-only), retry warning, filtered result | Never suppresses/caches state-changing calls; preserves exit codes |
+| **F — Quality Verification** | Acceptance criteria, workspace state | `VerificationReport` + recovery trigger | Independent verification (tests/linters/assertions); automatic conservative fallback |
+| **G — Adaptive Learning** | Historical `SessionTrace` + `PolicyDecision` outcomes | Statistical priors per task/agent/model | Transparent statistical aggregation only; flags harmful policies |
+| **H — Benchmarking** | Task fixtures + matrix config | Reproducible JSON/JSONL + summary stats | Multi-trial runs, uncertainty bounds, zero selective filtering |
 
 ---
 
-## Execution Flow
+## 5. Agent Capability Matrix (Verified Official Docs)
 
-```
-TASK
- │
- ▼
-UNDERSTAND TASK
- │
- ▼
-CLASSIFY COMPLEXITY
- │
- ▼
-DEFINE MINIMUM REQUIREMENTS
- │
- ▼
-CHECK EXISTING CONTEXT ──── Context sufficient ──→ Skip to EXECUTE
- │
- ▼ (context insufficient)
-RETRIEVE TARGETED CONTEXT
- │
- ▼
-EXECUTE REQUIRED TOOLS ──── Filter ──── Summarize
- │
- ▼
-FILTER / COMPRESS CONTEXT
- │
- ▼
-PERFORM TASK
- │
- ▼
-VALIDATE
- │
- ├── Complete ──→ STOP
- └── Incomplete ──→ Get only missing information ──→ VALIDATE
- │
- ▼
-GENERATE MINIMUM SUFFICIENT OUTPUT
- │
- ▼
-FINAL RESPONSE
-```
+| Agent / Runtime | Verified Native Extension Surface | Max Achievable Level | Key Constraints & Integration Notes |
+|---|---|---|---|
+| **OpenCode** | TypeScript/JS Plugins (`tool.execute.before`, `tool.execute.after`, `experimental.chat.messages.transform`, `experimental.chat.system.transform`, `message.updated` events) | **Level 3–4** | `tool.execute.after` mutations to `output.output` may not propagate to UI/session state; use `tool.execute.before` + `experimental.chat.messages.transform` and `message.updated` for usage tracking |
+| **Claude Code** | `.claude/settings.json` Hooks (`PreToolUse` with `updatedInput`, `PostToolUse` with `updatedMCPToolOutput` & `additionalContext`, `SessionStart`, `PreCompact`, `Stop`) + MCP | **Level 3–4** | Strong native hook support (`exit 2` / JSON block); `updatedInput` replaces entire input object; MCP tool outputs modifiable via `updatedMCPToolOutput` |
+| **OpenAI Codex CLI** | `.codex/hooks.json` / `config.toml` (`SessionStart`, `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `Stop`) + MCP (`codex mcp add`) | **Level 2–3** | Hooks enabled via `[features] hooks = true`; project-level configs limited to trusted workspaces |
+| **Antigravity (AGY)** | `.agents/skills/<name>/SKILL.md`, `hooks.json` (`SessionStart`, `PreToolUse` with `overwrite`, `PostToolUse` with `overwriteResult`, `PreInvocation`, `PostInvocation`, `Stop`), MCP | **Level 3–4** *(within documented hooks)* | `PostToolUse` does **not** receive the original tool output in `stdin` (`overwriteResult` is blind replacement, not filtering); user/workspace hooks fail open; no arbitrary token-usage hook API exposed |
+| **Generic MCP Clients** | Standard MCP tools (`stdio` / HTTP) | **Level 2–3** *(tool-scoped)* | Covers only explicit TokenWise MCP tools unless paired with host hooks |
+
+**Primary Runtime Target (Phase 7):** **Claude Code** and **OpenCode** (verified native hooks + MCP/plugin APIs), with **Antigravity** supported via Level 1 skills + documented `hooks.json` `PreToolUse`/`Stop` workflows (without inventing unsupported `PostToolUse` stdout-filtering hooks).
 
 ---
 
-## Skill Architecture
+## 6. Technology Stack Evaluation
 
-TokenWise is also a foundation for creating AI-agent skills.
-
-```
-                Skill Format (docs/skill-format.md)
-                         │
-          ┌──────────────┴──────────────┐
-          ▼                             ▼
-    TokenWise Skill               Future Skills
-    (SKILL.md)                    (using the same format)
-          │                             │
-          └──────────────┬──────────────┘
-                         ▼
-                    AI Agent loads
-                    and follows skill
-```
-
-The skill format is independent. TokenWise uses it, but does not own it.
-Any developer can create skills using the same format.
-
----
-
-## Domain-Specific Extensions
-
-TokenWise extends its core rules into domain-specific modules:
-
-| Domain | Rule File | Key Optimization |
-|--------|-----------|-----------------|
-| Context | [`rules/context.md`](../rules/context.md) | Load minimum, cache, filter |
-| Tools | [`rules/tools.md`](../rules/tools.md) | Narrow, filter, no duplicates |
-| Coding | [`rules/coding.md`](../rules/coding.md) | Symbol search, minimal diffs |
-| Research | [`rules/research.md`](../rules/research.md) | Targeted queries, stop on sufficiency |
-| Output | [`rules/output.md`](../rules/output.md) | Match length to task, no repetition |
-| Memory | [`rules/memory.md`](../rules/memory.md) | Compact history, preserve decisions |
-| Stop conditions | [`rules/stop-conditions.md`](../rules/stop-conditions.md) | Right time to stop |
-| Delegation | [`rules/delegation.md`](../rules/delegation.md) | Scoped briefs, handoffs, disjoint workers |
-| Error recovery | [`rules/error-recovery.md`](../rules/error-recovery.md) | Two-strike pivot, log filtering |
-| Caching | [`rules/caching.md`](../rules/caching.md) | Static prefix, mutable tail, invalidation |
-
----
-
-## Optional Components
-
-These are guidance areas that can be implemented by the agent or its infrastructure:
-
-| Component | Description | Location |
-|-----------|-------------|----------|
-| Prefix & state caching | Prefix stability and stable-fact reuse | [`rules/caching.md`](../rules/caching.md), [`rules/context.md`](../rules/context.md) |
-| RAG optimization | Chunk retrieval vs. full docs | [`rules/context.md`](../rules/context.md) |
-| Model routing | Task-to-model matching | [`docs/configuration.md`](configuration.md) |
-| MCP optimization | MCP-specific tool rules | [`rules/tools.md`](../rules/tools.md) |
-| Profile compilation & audit | Single-file bundling, link/ID validation, footprint audit | [`tools/tokenwise.mjs`](../tools/tokenwise.mjs) |
-
----
-
-## Provider and Model Independence
-
-TokenWise is designed to work with any AI agent and any LLM provider.
-
-- No OpenAI-specific APIs are referenced.
-- No Anthropic-specific APIs are referenced.
-- No Google-specific APIs are referenced.
-- No specific model names are hard-coded.
-- The core workflow is expressed in plain language that any agent can follow.
-
-Provider-specific adapters can be added as separate files without modifying the core skill.
+- **Keep now (Phase 0):** Zero-dependency ESM (`tools/tokenwise.mjs`) and `node:test` so existing users can install/validate `SKILL.md` with zero `npm install` friction.
+- **Introduce incrementally (Phases 1–3+):** TypeScript (strict mode) + `pnpm` workspace/build + `Zod` (for strict trace/benchmark/config schemas) + Node's built-in `node:sqlite` (available in Node 22.5+/24 LTS without native C++ build friction) or `better-sqlite3` only if needed.
+- **Defer until Phase 4:** `Tree-sitter` (start with TypeScript/JavaScript compiler/AST + Python parsing after validating scope).
+- **Defer CLI migration:** Keep `tools/tokenwise.mjs` working or wrap cleanly; adopt `Commander.js` only when subcommand complexity justifies it.

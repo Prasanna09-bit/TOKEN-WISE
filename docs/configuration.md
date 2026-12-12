@@ -8,10 +8,12 @@ optional configuration options for customizing behavior.
 ## Default Behavior
 
 When loaded without configuration, TokenWise:
-- Applies all rules from all rule files.
+- Uses `SKILL.md` as the behavioral core and loads individual `rules/*.md` files on demand when triggered (or uses a compiled profile via `tools/tokenwise.mjs pack`).
 - Automatically classifies task complexity.
 - Applies the adaptive policy based on classification.
 - Enforces the quality safeguard on all decisions.
+
+> **Note:** The YAML blocks below are illustrative prompt/agent configuration hints for agents that read custom rules. The current v1.1.0 CLI (`tools/tokenwise.mjs`) does not parse a `tokenwise.yaml` runtime config file.
 
 ---
 

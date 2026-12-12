@@ -112,3 +112,38 @@ test("compareUsageLogs compares metrics accurately without fabricating missing f
   assert.ok(out.markdown.includes("-700 (-50.0%)"));
   assert.ok(out.markdown.includes("| Duration (s) | N/A | N/A | N/A |"));
 });
+
+test("compareUsageLogs ignores null or non-object entries safely", () => {
+  const out = compareUsageLogs(
+    [null, { usage: { prompt_tokens: 100, completion_tokens: 50, total_tokens: 150 } }],
+    [undefined, { usage: { prompt_tokens: 80, completion_tokens: 40, total_tokens: 120 }, quality: "PASS" }]
+  );
+  assert.equal(out.baseline.total_tokens, 150);
+  assert.equal(out.tokenwise.total_tokens, 120);
+  assert.equal(out.tokenwise.quality, "PASS");
+});
+
+test("auditFootprint skips symlinks when present", (t) => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tw-symlink-"));
+  try {
+    const realFile = path.join(tmpDir, "real.md");
+    const linkFile = path.join(tmpDir, "link.md");
+    fs.writeFileSync(realFile, "# Real\n", "utf8");
+    try {
+      fs.symlinkSync(realFile, linkFile);
+    } catch (err) {
+      if (err && (err.code === "EPERM" || err.code === "EACCES")) {
+        t.skip("Symlink creation requires elevated privileges on this host");
+        return;
+      }
+      throw err;
+    }
+    const res = auditFootprint(tmpDir);
+    assert.deepEqual(
+      res.items.map((i) => i.path),
+      ["real.md"]
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

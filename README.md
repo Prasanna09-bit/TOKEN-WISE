@@ -153,7 +153,7 @@ UNDERSTAND → CLASSIFY → MINIMUM REQUIREMENTS
 - **Prefix & cache hygiene rules** — static prefix, mutable tail, immediate invalidation
 - **Output rules** — no repetition, match length to task, concise formatting
 - **Memory/conversation rules** — compact history, preserve important decisions
-- **MCP compatibility** — works with any MCP-based agent
+- **MCP-compatible skill** — works as a behavioral skill with MCP-compatible agents (native MCP server planned)
 - **Model/provider agnostic** — works with any LLM
 - **Quality safeguard** — correctness always beats brevity
 - **Skill format specification** — create your own skills using the same format
@@ -198,12 +198,20 @@ tokenwise/
 │   └── delegation-and-recovery.md
 │
 ├── docs/
-│   ├── architecture.md
+│   ├── architecture.md         ← Current & target v2.0 architecture
 │   ├── installation.md
 │   ├── configuration.md
 │   ├── integrations.md         ← Integration & profile bundling patterns
 │   ├── benchmarking.md
-│   └── skill-format.md         ← Skill file format specification
+│   ├── skill-format.md         ← Skill file format specification
+│   ├── PROJECT_VISION.md
+│   ├── TECHNICAL_AUDIT.md
+│   ├── COMPETITIVE_ANALYSIS.md
+│   ├── ROADMAP.md
+│   ├── BENCHMARK_PROTOCOL.md
+│   ├── SECURITY_MODEL.md
+│   ├── TRACEABILITY_MATRIX.md
+│   └── DEVELOPMENT_STATE.md
 │
 ├── templates/
 │   └── SKILL.template.md       ← Template for creating new skills
@@ -229,10 +237,10 @@ tokenwise/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/tokenwise.git
+   git clone https://github.com/Prasanna09-bit/TOKEN-WISE.git tokenwise
    ```
 
-2. Copy `SKILL.md` into your agent's skills directory:
+2. Copy `SKILL.md` into your agent's skills directory (for Antigravity, use `.agents/skills/tokenwise/SKILL.md`):
    ```bash
    cp tokenwise/SKILL.md ~/.your-agent/skills/tokenwise.md
    ```
