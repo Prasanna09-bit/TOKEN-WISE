@@ -1,0 +1,109 @@
+{
+  "schema_version": "runtime.experiment.v1",
+  "config": {
+    "schema_version": "policy.config.v1",
+    "mode": "balanced"
+  },
+  "cases": [
+    {
+      "operation": {
+        "schema_version": "runtime.operation.v1",
+        "tool": "fixture.snapshot",
+        "resource": "case-0",
+        "allow_filter": true,
+        "benefit_tokens": 0,
+        "overhead_tokens": 10
+      },
+      "output": [
+        {
+          "severity": "error",
+          "text": "Fixture error example"
+        },
+        {
+          "severity": "debug",
+          "text": "Synthetic debug row"
+        },
+        {
+          "severity": "data",
+          "text": "Fixture result"
+        }
+      ],
+      "repetitions": 2
+    },
+    {
+      "operation": {
+        "schema_version": "runtime.operation.v1",
+        "tool": "fixture.snapshot",
+        "resource": "case-1",
+        "allow_filter": true,
+        "benefit_tokens": 10,
+        "overhead_tokens": 10
+      },
+      "output": [
+        {
+          "severity": "error",
+          "text": "Fixture error example"
+        },
+        {
+          "severity": "debug",
+          "text": "Synthetic debug row"
+        },
+        {
+          "severity": "data",
+          "text": "Fixture result"
+        }
+      ],
+      "repetitions": 2
+    },
+    {
+      "operation": {
+        "schema_version": "runtime.operation.v1",
+        "tool": "fixture.snapshot",
+        "resource": "case-2",
+        "allow_filter": true,
+        "benefit_tokens": 20,
+        "overhead_tokens": 10
+      },
+      "output": [
+        {
+          "severity": "error",
+          "text": "Fixture error example"
+        },
+        {
+          "severity": "debug",
+          "text": "Synthetic debug row"
+        },
+        {
+          "severity": "data",
+          "text": "Fixture result"
+        }
+      ],
+      "repetitions": 2
+    },
+    {
+      "operation": {
+        "schema_version": "runtime.operation.v1",
+        "tool": "fixture.snapshot",
+        "resource": "cache",
+        "allow_filter": false,
+        "benefit_tokens": 20,
+        "overhead_tokens": 10
+      },
+      "output": [
+        {
+          "severity": "error",
+          "text": "Fixture error example"
+        },
+        {
+          "severity": "debug",
+          "text": "Synthetic debug row"
+        },
+        {
+          "severity": "data",
+          "text": "Fixture result"
+        }
+      ],
+      "repetitions": 2
+    }
+  ]
+}

@@ -350,3 +350,5 @@ mcp  coding-agents  rag  context-management  agent-skills
 ## Offline benchmarks
 
 See the [offline benchmark guide](benchmarks/README.md) for the reproducible fixture suite, report commands and evidence limits.
+
+The [Phase 2 telemetry guide](docs/PHASE_2_TELEMETRY.md) covers local trace inspection and persistence.

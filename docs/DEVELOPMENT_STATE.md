@@ -66,3 +66,9 @@
 The local benchmark workflow is implemented in packages/benchmark and documented in the [offline benchmarks guide](../benchmarks/README.md). The default experiment replays seven tasks across three groups with two repetitions. Remote CI and live performance remain unverified. Phase 2 requires separate authorization.
 
 See the [Phase 1 verification report](PHASE_1_REPORT.md) for acceptance status and the handoff.
+
+See the [Phase 2 telemetry handoff](PHASE_2_TELEMETRY.md) for supported local workflows and verification gaps.
+
+See the [Phase 3 controlled runtime](PHASE_3_RUNTIME.md) for reproduction and remaining work.
+
+See the [Phase 3.5 hardening report](PHASE_3_5_HARDENING.md) for the controlled executor and remaining acceptance gaps.

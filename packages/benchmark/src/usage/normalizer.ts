@@ -363,9 +363,8 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
 }
 
 function sumDefined(values: Array<number | undefined>): number | undefined {
-  const present = values.filter((v): v is number => v !== undefined);
-  if (present.length === 0) return undefined;
-  return present.reduce((a, b) => a + b, 0);
+  if (!values.length || values.some(value => value === undefined)) return undefined;
+  return values.reduce<number>((sum, value) => sum + value!, 0);
 }
 
 /**
