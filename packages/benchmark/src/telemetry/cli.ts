@@ -1,10 +1,11 @@
+import { importCodex } from "./codex.js";
 import fs from "node:fs";
 import path from "node:path";
 import { profile, renderProfile } from "./profile.js";
 import { loadTrace, reconstruct, TelemetrySession } from "./trace.js";
 import { readJsonFileSafely, resolveSafeSubpath } from "../security/guards.js";
 
-const usage = "Usage: tokenwise inspect FILE [--format json] | telemetry import FILE | telemetry sessions | telemetry export ID | telemetry delete ID | stats | doctor";
+const usage = "Usage: tokenwise inspect FILE [--format json] [--adapter codex [--synthetic]] | telemetry import FILE | telemetry sessions | telemetry export ID | telemetry delete ID | stats | doctor";
 export function runTelemetry(args: string[], root: string): number {
   const [command, action, arg, ...rest] = args;
   if (action === "--help" || (command === "telemetry" && !action)) {
@@ -16,9 +17,24 @@ export function runTelemetry(args: string[], root: string): number {
     console.log(arg ? JSON.stringify(reports, null, 2) : reports.map(renderProfile).join("\n\n"));
     return 0;
   }
+  if (command === "inspect" && action) {
+    const flags = args.slice(2).join(" ");
+    if (!["--adapter codex", "--adapter codex --format json", "--adapter codex --synthetic",
+        "--adapter codex --synthetic --format json"].includes(flags)) throw new Error(usage);
+    const imported = importCodex(path.resolve(root, action),
+      flags.includes("--synthetic") ? "synthetic_fixture" : "real_imported");
+    const { events, ...metadata } = imported;
+    const reports = reconstruct(events).map(profile);
+    const summary = { ...metadata, imported_events: events.length };
+    console.log(flags.endsWith("--format json")
+      ? JSON.stringify({ source: summary, reports }, null, 2)
+      : [`Source ${summary.format}: ${summary.imported_events} imported, ${summary.unsupported} unsupported, ${summary.duplicates} duplicates`,
+        ...reports.map(renderProfile)].join("\n\n"));
+    return 0;
+  }
   const store = resolveSafeSubpath(root, "tmp/tokenwise-telemetry");
   if (command === "doctor" && args.length === 1) {
-    console.log("Canonical JSON and JSONL import available. Native adapters and continuous observation unavailable.");
+    console.log("Canonical JSON and JSONL import available. Codex exec JSONL inspection available. Continuous observation unavailable.");
     return 0;
   }
   if ((command === "stats" && args.length === 1) || (command === "telemetry" && action === "sessions" && args.length === 2)) {

@@ -8,7 +8,7 @@ const count = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const origin = z.enum(["real_imported", "real_local", "synthetic_fixture", "manual"]);
 const eventType = z.enum([
   "session_started", "session_ended", "model_started", "model_completed", "usage",
-  "tool_started", "tool_completed", "tool_failed", "context", "retry", "error", "outcome", "overhead",
+  "tool_started", "tool_completed", "tool_failed", "turn_started", "turn_completed", "context", "retry", "error", "outcome", "overhead",
 ]);
 const tokenFields = z.object({
   input_tokens: count.optional(), output_tokens: count.optional(), total_tokens: count.optional(),
@@ -26,15 +26,16 @@ const payload = z.object({
 
 export const TelemetryEvent = z.object({
   schema_version: z.literal("telemetry.event.v1"), event_id: id, session_id: id,
-  type: eventType, timestamp: z.string().datetime(), sequence: count.optional(),
+  type: eventType, timestamp: z.string().datetime().nullable(), sequence: count.optional(),
   agent: id.optional(), agent_version: id.optional(), model: id.optional(),
   provider: SupportedProviderSchema.optional(), request_id: id.optional(), parent_id: id.optional(),
-  adapter: z.literal("canonical").default("canonical"),
+  adapter: z.enum(["canonical", "codex-exec-jsonl-v1"]).default("canonical"),
   origin, provenance: z.enum(["measured", "estimated", "inferred", "unavailable"]),
   payload,
 }).strict().superRefine((event, ctx) => {
   const data = event.payload;
-  if ((event.type === "usage" && (!event.request_id || !data.usage || !data.mode || event.provenance === "unavailable")) ||
+  if ((event.timestamp === null && event.adapter === "canonical") ||
+      (event.type === "context" && event.timestamp === null) || (event.type === "usage" && (!event.request_id || !data.usage || !data.mode || event.provenance === "unavailable")) ||
       (event.type === "context" && (data.tokens === undefined || (data.limit !== undefined && data.limit < data.tokens))) ||
       (event.type === "outcome" && !data.outcome)) {
     ctx.addIssue({ code: "custom", path: ["payload"], message: "Incomplete or contradictory event payload" });
@@ -49,12 +50,34 @@ export const TelemetrySession = z.object({
   events: z.array(TelemetryEvent).min(1).max(20_000),
 }).strict();
 
-export function loadTrace(file: string): Event[] {
+export function readTraceText(file: string): string {
+  const limit = 4 * 1024 * 1024;
   const info = fs.lstatSync(file);
-  if (!info.isFile() || info.isSymbolicLink() || info.size > 4 * 1024 * 1024) {
+  if (!info.isFile() || info.isSymbolicLink() || info.size > limit) {
     throw new Error("Trace must be a regular file of at most 4 MiB");
   }
-  const input = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+  const fd = fs.openSync(file, "r");
+  try {
+    const opened = fs.fstatSync(fd);
+    if (!opened.isFile() || opened.dev !== info.dev || opened.ino !== info.ino || opened.size > limit) {
+      throw new Error("Trace changed while opening");
+    }
+    const bytes = Buffer.alloc(limit + 1);
+    let offset = 0;
+    while (offset < bytes.length) {
+      const read = fs.readSync(fd, bytes, offset, bytes.length - offset, null);
+      if (!read) break;
+      offset += read;
+    }
+    if (offset > limit) throw new Error("Trace exceeds 4 MiB");
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, offset));
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+export function loadTrace(file: string): Event[] {
+  const input = readTraceText(file);
   const raw: unknown = file.toLowerCase().endsWith(".jsonl")
     ? { schema_version: "telemetry.import.v1", events: input.split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line)) }
     : JSON.parse(input);
@@ -73,7 +96,7 @@ export function reconstruct(events: Event[]) {
   }
   return [...sessions].map(([session_id, members]) => {
     const sorted = [...members.values()].sort((a,b) =>
-      Date.parse(a.timestamp) - Date.parse(b.timestamp) ||
+      (a.timestamp === null || b.timestamp === null ? 0 : Date.parse(a.timestamp) - Date.parse(b.timestamp)) ||
       (a.sequence ?? 0) - (b.sequence ?? 0) || a.event_id.localeCompare(b.event_id));
     const dataOrigin = sorted[0]!.origin;
     if (sorted.some(event => event.origin !== dataOrigin)) throw new Error("Mixed data origins in session");

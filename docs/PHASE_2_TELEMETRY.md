@@ -66,3 +66,5 @@ The Phase 1 baseline passed all 11 benchmark tests. Phase 2 acceptance is partia
 | AC24 | Blocked | Protected Git index |
 | AC25 | Blocked | GitHub DNS unavailable from this shell |
 | AC26 | Blocked | Requires published development branch and GitHub access |
+
+See the later [Codex trace adapter report](PHASE_3_5B_CODEX_IMPORT.md) for the supported inspection format and remaining real-trace verification.

@@ -1,0 +1,9 @@
+{"type":"thread.started","thread_id":"00000000-0000-4000-8000-000000000001"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","status":"in_progress","command":"SYNTHETIC_PRIVATE_COMMAND"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","status":"completed","exit_code":0,"aggregated_output":"SYNTHETIC_PRIVATE_OUTPUT"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"SYNTHETIC_PRIVATE_PROMPT"}}
+{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":45,"output_tokens":30,"reasoning_output_tokens":12}}
+{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":45,"output_tokens":30,"reasoning_output_tokens":12}}
+{"type":"turn.started"}
+{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":45,"output_tokens":30,"reasoning_output_tokens":12}}

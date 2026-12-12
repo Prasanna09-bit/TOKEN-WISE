@@ -15,6 +15,7 @@ const finding = z.object({
 export const ProfilerReport = z.object({
   schema_version: z.literal("profiler.report.v1"), session_id: z.string(), origin: z.string(),
   agents: z.array(z.string()), models: z.array(z.string()),
+  observed_turns: metric.optional(), incomplete_turns: z.array(z.string()).optional(),
   task_outcome: z.enum(["success", "failed", "cancelled", "unknown"]),
   complete: z.boolean(), incomplete_requests: z.array(z.string()),
   model_requests: metric, elapsed_ms: metric, input_tokens: metric, output_tokens: metric,
@@ -34,8 +35,9 @@ export function profile(session: z.infer<typeof TelemetrySession>) {
   const events = session.events;
   const byType = (type: Event["type"]) => events.filter(event => event.type === type);
   const usage = byType("usage");
-  const starts = byType("model_started");
-  const completions = byType("model_completed");
+  const native = events.every(event => event.adapter === "codex-exec-jsonl-v1");
+  const starts = byType(native ? "turn_started" : "model_started");
+  const completions = byType(native ? "turn_completed" : "model_completed");
   const requestIds = [...new Set([...starts, ...completions, ...usage].flatMap(event => event.request_id ? [event.request_id] : []))];
   const missing = requestIds.filter(id => !completions.some(event => event.request_id === id));
   const reports = requestIds.map(id => {
@@ -85,7 +87,7 @@ export function profile(session: z.infer<typeof TelemetrySession>) {
   }
   const start = byType("session_started")[0];
   const end = byType("session_ended").at(-1);
-  const elapsed = start && end ? Date.parse(end.timestamp) - Date.parse(start.timestamp) : -1;
+  const elapsed = start?.timestamp && end?.timestamp ? Date.parse(end.timestamp) - Date.parse(start.timestamp) : -1;
   const tools = byType("tool_started");
   const failure = [...byType("tool_failed"), ...byType("error")];
   const retries = byType("retry");
@@ -95,16 +97,17 @@ export function profile(session: z.infer<typeof TelemetrySession>) {
     agents: [...new Set(events.flatMap(event => event.agent ? [event.agent] : []))],
     models: [...new Set(events.flatMap(event => event.model ? [event.model] : []))],
     task_outcome: byType("outcome").at(-1)?.payload.outcome ?? "unknown",
-    complete: elapsed >= 0 && !missing.length, incomplete_requests: missing,
-    model_requests: measure(requestIds.length || null, [...starts, ...completions, ...usage]),
+    complete: elapsed >= 0 && !missing.length, incomplete_requests: native ? [] : missing,
+    ...(native ? { observed_turns: measure(starts.length || null, starts), incomplete_turns: missing } : {}),
+    model_requests: native ? measure(null, []) : measure(requestIds.length || null, [...starts, ...completions, ...usage]),
     elapsed_ms: measure(elapsed >= 0 ? elapsed : null, start && end ? [start, end] : []),
     input_tokens: sum("input_tokens"), output_tokens: sum("output_tokens"), total_tokens: sum("total_tokens"),
     cached_tokens: sum("cached_read_tokens"), reasoning_tokens: sum("reasoning_tokens"), cost_usd: sum("provider_cost_usd"),
     tool_calls: measure(tools.length || null, tools), failures: measure(failure.length || null, failure),
     retries: measure(retries.length || null, retries),
     overhead_tokens: overhead.length === 1 ? measure(overhead[0]!.payload.tokens!, overhead, overhead[0]!.provenance) : measure(null, overhead),
-    context: byType("context").map(event => ({ event_id: event.event_id, timestamp: event.timestamp, tokens: event.payload.tokens!, limit: event.payload.limit ?? null })),
-    findings, limitations: ["Partial traces may omit requests. Context and tool sizes are separate from provider usage.",
+    context: byType("context").map(event => ({ event_id: event.event_id, timestamp: event.timestamp!, tokens: event.payload.tokens!, limit: event.payload.limit ?? null })),
+    findings, limitations: [...(native ? ["Codex exec JSONL reports turn summaries. Thread completion, timestamps and individual model requests are unavailable."] : []), "Partial traces may omit requests. Context and tool sizes are separate from provider usage.",
       "Findings are evidence for review. No quantitative savings are attributed."],
   });
 }
