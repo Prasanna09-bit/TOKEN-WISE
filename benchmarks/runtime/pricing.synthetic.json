@@ -1,0 +1,15 @@
+{
+  "billing": "api_equivalent",
+  "tariff": {
+    "schema_version": "runtime.pricing.v1",
+    "provider": "openai_chat",
+    "model": "synthetic-gpt-fixture",
+    "effective_date": "2025-01-01",
+    "source": "https://example.com/synthetic-tariff",
+    "currency": "USD",
+    "semantics": "cached_subset_of_input",
+    "input_per_million": "1",
+    "output_per_million": "2",
+    "cached_per_million": "0.5"
+  }
+}

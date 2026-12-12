@@ -1,3 +1,4 @@
+import { runAccountingBenchmark } from "../reporters/accounting.js";
 import { ControlledRequest, ControlledRuntime } from "./controlled.js";
 import { z } from "zod";
 import { readJsonFileSafely } from "../security/guards.js";
@@ -16,7 +17,11 @@ const experiment = z.object({
 export async function runRuntime(args: string[], root: string) {
   const [command, arg, ...rest] = args;
   if (!command || command === "--help") {
-    console.log("Usage: tokenwise runtime doctor | config show | config validate FILE | evaluate FILE | simulate FILE | benchmark-read FILE");
+    console.log("Usage: tokenwise runtime doctor | config show | config validate FILE | evaluate FILE | simulate FILE | benchmark-read FILE | accounting");
+    return;
+  }
+  if (command === "accounting" && args.length === 1) {
+    console.log(JSON.stringify(await runAccountingBenchmark(root), null, 2));
     return;
   }
   if (command === "doctor" && args.length === 1) {

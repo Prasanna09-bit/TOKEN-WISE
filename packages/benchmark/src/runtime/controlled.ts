@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
@@ -31,6 +32,9 @@ const executeRead: Executor = async (request, read) => {
 
 export class ControlledRuntime {
   private readonly runtime: ReferenceRuntime;
+  private operations = 0;
+  private elapsed = 0;
+  private failed = 0;
   private readonly failures = new Map<string, number>();
   private readonly history: Array<{ decision_id: string; outcome: string; elapsed_ms: number }> = [];
 
@@ -81,6 +85,8 @@ export class ControlledRuntime {
       }
     };
     check();
+    const operation_id = randomUUID();
+    this.operations++;
     try {
       const original = Output.parse(await this.executor(request, read, signal));
       check();
@@ -107,16 +113,24 @@ export class ControlledRuntime {
         }
       }
       check();
-      const observation = { decision_id: snapshot.decision.id, outcome, elapsed_ms: performance.now() - start };
+      const observation = { operation_id, prior_failures: previousFailures, decision_id: snapshot.decision.id, outcome, elapsed_ms: performance.now() - start };
       if (this.history.length >= 128) this.history.shift();
       this.history.push(observation);
       this.failures.delete(key);
       return { ...observation, decision: snapshot.decision, output, fallback_reason };
     } catch (error) {
+      this.failed++;
       if (this.failures.size >= 128 && !this.failures.has(key)) this.failures.delete(this.failures.keys().next().value!);
       this.failures.set(key, Math.min(1000, (this.failures.get(key) ?? 0) + 1));
       throw error;
+    } finally {
+      this.elapsed += performance.now() - start;
     }
+  }
+
+  budgetStatus() {
+    return { ...this.runtime.budgetStatus(), tool_operations: this.operations,
+      failed_operations: this.failed, operation_duration_sum_ms: this.elapsed };
   }
 
   explain(decisionId: string) {

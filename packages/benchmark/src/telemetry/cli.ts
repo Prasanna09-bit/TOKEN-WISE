@@ -13,7 +13,7 @@ export function runTelemetry(args: string[], root: string): number {
     return 0;
   }
   if (command === "inspect" && action && (args.length === 2 || (arg === "--format" && rest.length === 1 && rest[0] === "json"))) {
-    const reports = reconstruct(loadTrace(path.resolve(root, action))).map(profile);
+    const reports = reconstruct(loadTrace(path.resolve(root, action))).map(session => profile(session));
     console.log(arg ? JSON.stringify(reports, null, 2) : reports.map(renderProfile).join("\n\n"));
     return 0;
   }
@@ -24,7 +24,7 @@ export function runTelemetry(args: string[], root: string): number {
     const imported = importCodex(path.resolve(root, action),
       flags.includes("--synthetic") ? "synthetic_fixture" : "real_imported");
     const { events, ...metadata } = imported;
-    const reports = reconstruct(events).map(profile);
+    const reports = reconstruct(events).map(session => profile(session));
     const summary = { ...metadata, imported_events: events.length };
     console.log(flags.endsWith("--format json")
       ? JSON.stringify({ source: summary, reports }, null, 2)
