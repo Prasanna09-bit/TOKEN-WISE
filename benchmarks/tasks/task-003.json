@@ -1,0 +1,48 @@
+{
+  "schema_version": "benchmark.task.v1",
+  "task_id": "task-003",
+  "name": "Authentication map",
+  "description": "Identify the authentication middleware and public routes in the supplied route snapshot.",
+  "category": "repository_analysis",
+  "complexity": "moderate",
+  "risk_level": "low",
+  "instructions": "Identify the authentication middleware and public routes in the supplied route snapshot.",
+  "fixture_ref": "benchmarks/fixtures/task-003",
+  "expected_outcomes": [
+    "verify-route-map"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "verify-route-map",
+      "description": "verify-route-map",
+      "critical": true
+    }
+  ],
+  "validators": [
+    {
+      "criticality": "critical",
+      "id": "verify-route-map",
+      "type": "json_fields",
+      "required_fields": [
+        "middleware",
+        "public_routes"
+      ],
+      "expected_values": {
+        "middleware": "server/auth.js#requireSession",
+        "public_routes": [
+          "GET /health"
+        ]
+      }
+    }
+  ],
+  "execution_constraints": {
+    "timeout_ms": 5000,
+    "max_output_bytes": 16384,
+    "max_fixture_bytes": 1048576,
+    "allow_network": false
+  },
+  "supported_modes": [
+    "offline_fixture"
+  ],
+  "revision": "1.0.0"
+}

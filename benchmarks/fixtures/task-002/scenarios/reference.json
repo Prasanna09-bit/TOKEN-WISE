@@ -1,0 +1,11 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-002-reference",
+  "usage_events": null,
+  "file_edits": [
+    {
+      "path": "sample_code.mjs",
+      "content": "export function calculateAverage(numbers) {\n  if (numbers.length === 0) return 0;\n  let total = 0;\n  for (const num of numbers) {\n    total += num;\n  }\n  return total / numbers.length;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "benchmark.task.v1",
+  "task_id": "task-005",
+  "name": "Filter check results",
+  "description": "Return failing checks and their root cause using the captured results.",
+  "category": "structured_tool_output",
+  "complexity": "moderate",
+  "risk_level": "low",
+  "instructions": "Return failing checks and their root cause using the captured results.",
+  "fixture_ref": "benchmarks/fixtures/task-005",
+  "expected_outcomes": [
+    "verify-failed-checks",
+    "omit-passing-checks"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "verify-failed-checks",
+      "description": "verify-failed-checks",
+      "critical": true
+    },
+    {
+      "id": "omit-passing-checks",
+      "description": "omit-passing-checks",
+      "critical": true
+    }
+  ],
+  "validators": [
+    {
+      "criticality": "critical",
+      "id": "verify-failed-checks",
+      "type": "json_fields",
+      "required_fields": [
+        "failing",
+        "cause"
+      ],
+      "expected_values": {
+        "failing": [
+          "typecheck"
+        ],
+        "cause": "Missing type declaration for Config"
+      }
+    },
+    {
+      "criticality": "critical",
+      "id": "omit-passing-checks",
+      "type": "forbidden_patterns",
+      "patterns": [
+        "format",
+        "unit"
+      ]
+    }
+  ],
+  "execution_constraints": {
+    "timeout_ms": 5000,
+    "max_output_bytes": 16384,
+    "max_fixture_bytes": 1048576,
+    "allow_network": false
+  },
+  "supported_modes": [
+    "offline_fixture"
+  ],
+  "revision": "1.0.0"
+}

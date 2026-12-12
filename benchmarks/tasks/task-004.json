@@ -1,0 +1,56 @@
+{
+  "schema_version": "benchmark.task.v1",
+  "task_id": "task-004",
+  "name": "License synthesis from captured sources",
+  "description": "Compare the supplied offline source excerpts. Report notice, commercial use and explicit patent terms.",
+  "category": "offline_research",
+  "complexity": "moderate",
+  "risk_level": "low",
+  "instructions": "Compare the supplied offline source excerpts. Report notice, commercial use and explicit patent terms.",
+  "fixture_ref": "benchmarks/fixtures/task-004",
+  "expected_outcomes": [
+    "verify-license-comparison"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "verify-license-comparison",
+      "description": "verify-license-comparison",
+      "critical": true
+    }
+  ],
+  "validators": [
+    {
+      "criticality": "critical",
+      "id": "verify-license-comparison",
+      "type": "json_fields",
+      "required_fields": [
+        "mit.notice",
+        "mit.commercial_use",
+        "mit.explicit_patent_grant",
+        "apache_2.notice",
+        "apache_2.commercial_use",
+        "apache_2.explicit_patent_grant",
+        "apache_2.patent_termination"
+      ],
+      "expected_values": {
+        "mit.notice": true,
+        "mit.commercial_use": true,
+        "mit.explicit_patent_grant": false,
+        "apache_2.notice": true,
+        "apache_2.commercial_use": true,
+        "apache_2.explicit_patent_grant": true,
+        "apache_2.patent_termination": true
+      }
+    }
+  ],
+  "execution_constraints": {
+    "timeout_ms": 5000,
+    "max_output_bytes": 16384,
+    "max_fixture_bytes": 1048576,
+    "allow_network": false
+  },
+  "supported_modes": [
+    "offline_fixture"
+  ],
+  "revision": "1.0.0"
+}

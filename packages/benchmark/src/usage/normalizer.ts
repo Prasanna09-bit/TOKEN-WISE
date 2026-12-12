@@ -99,6 +99,7 @@ interface ParsedSingleEvent {
   visibleOutputTokens?: number;
   reasoningTokens?: number;
   totalTokens?: number;
+  totalInferred?: boolean;
   toolRelatedTokens?: number;
   providerCostUsd?: number;
   latencyMs?: number;
@@ -145,6 +146,10 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
 
     const uncached = promptTokens !== undefined ? promptTokens - (cached ?? 0) : undefined;
     const visibleOut = completionTokens !== undefined ? completionTokens - (reasoning ?? 0) : undefined;
+    if (totalTokens !== undefined && promptTokens !== undefined && completionTokens !== undefined &&
+        totalTokens !== promptTokens + completionTokens) {
+      throw new Error("Contradictory usage total");
+    }
     const resolvedTotal =
       totalTokens ??
       (promptTokens !== undefined && completionTokens !== undefined ? promptTokens + completionTokens : undefined);
@@ -158,7 +163,7 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
       ...(completionTokens !== undefined ? { outputTokens: completionTokens } : {}),
       ...(visibleOut !== undefined ? { visibleOutputTokens: visibleOut } : {}),
       ...(reasoning !== undefined ? { reasoningTokens: reasoning } : {}),
-      ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal } : {}),
+      ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal, totalInferred: totalTokens === undefined } : {}),
       ...(input.tool_related_tokens != null ? { toolRelatedTokens: input.tool_related_tokens } : {}),
       ...(input.provider_cost_usd != null ? { providerCostUsd: input.provider_cost_usd } : {}),
       ...(input.latency_ms != null ? { latencyMs: input.latency_ms } : {}),
@@ -190,6 +195,10 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
 
     const uncached = inputTokens !== undefined ? inputTokens - (cached ?? 0) : undefined;
     const visibleOut = outputTokens !== undefined ? outputTokens - (reasoning ?? 0) : undefined;
+    if (totalTokens !== undefined && inputTokens !== undefined && outputTokens !== undefined &&
+        totalTokens !== inputTokens + outputTokens) {
+      throw new Error("Contradictory usage total");
+    }
     const resolvedTotal =
       totalTokens ??
       (inputTokens !== undefined && outputTokens !== undefined ? inputTokens + outputTokens : undefined);
@@ -203,7 +212,7 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
       ...(outputTokens !== undefined ? { outputTokens } : {}),
       ...(visibleOut !== undefined ? { visibleOutputTokens: visibleOut } : {}),
       ...(reasoning !== undefined ? { reasoningTokens: reasoning } : {}),
-      ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal } : {}),
+      ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal, totalInferred: totalTokens === undefined } : {}),
       ...(input.tool_related_tokens != null ? { toolRelatedTokens: input.tool_related_tokens } : {}),
       ...(input.provider_cost_usd != null ? { providerCostUsd: input.provider_cost_usd } : {}),
       ...(input.latency_ms != null ? { latencyMs: input.latency_ms } : {}),
@@ -247,7 +256,7 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
       ...(outputTokens !== undefined ? { outputTokens } : {}),
       ...(visibleOut !== undefined ? { visibleOutputTokens: visibleOut } : {}),
       ...(thinking !== undefined ? { reasoningTokens: thinking } : {}),
-      ...(totalTokens !== undefined ? { totalTokens } : {}),
+      ...(totalTokens !== undefined ? { totalTokens, totalInferred: true } : {}),
       ...(input.tool_related_tokens != null ? { toolRelatedTokens: input.tool_related_tokens } : {}),
       ...(input.provider_cost_usd != null ? { providerCostUsd: input.provider_cost_usd } : {}),
       ...(input.latency_ms != null ? { latencyMs: input.latency_ms } : {}),
@@ -282,6 +291,10 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
         : thoughtsCount !== undefined
           ? thoughtsCount
           : undefined;
+    if (totalCount !== undefined && totalInput !== undefined && totalOutput !== undefined &&
+        totalCount !== totalInput + totalOutput) {
+      throw new Error("Contradictory usage total");
+    }
     const resolvedTotal =
       totalCount ??
       (totalInput !== undefined && totalOutput !== undefined ? totalInput + totalOutput : undefined);
@@ -300,7 +313,7 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
         : input.tool_related_tokens != null
           ? { toolRelatedTokens: input.tool_related_tokens }
           : {}),
-      ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal } : {}),
+      ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal, totalInferred: totalCount === undefined } : {}),
       ...(input.provider_cost_usd != null ? { providerCostUsd: input.provider_cost_usd } : {}),
       ...(input.latency_ms != null ? { latencyMs: input.latency_ms } : {}),
       warnings,
@@ -340,7 +353,7 @@ function parseSinglePayload(input: UsageEventInput): ParsedSingleEvent {
     ...(outputTokens !== undefined ? { outputTokens } : {}),
     ...(visibleOut !== undefined ? { visibleOutputTokens: visibleOut } : {}),
     ...(reasoning !== undefined ? { reasoningTokens: reasoning } : {}),
-    ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal } : {}),
+    ...(resolvedTotal !== undefined ? { totalTokens: resolvedTotal, totalInferred: totalTokens === undefined } : {}),
     ...(input.tool_related_tokens != null ? { toolRelatedTokens: input.tool_related_tokens } : {}),
     ...(input.provider_cost_usd != null ? { providerCostUsd: input.provider_cost_usd } : {}),
     ...(input.latency_ms != null ? { latencyMs: input.latency_ms } : {}),
@@ -391,6 +404,11 @@ export function normalizeUsageEvents(
     return { mode: ev.mode ?? "incremental", parsed: parseSinglePayload(ev), modelId: ev.model_id ?? null };
   });
 
+  if (parsedList.some(item => item.parsed.provider !== parsedList[0]!.parsed.provider ||
+      item.modelId !== parsedList[0]!.modelId)) {
+    throw new Error("Mixed providers or models in usage stream");
+  }
+
   const cumulativeItems = parsedList.filter((item) => item.mode === "cumulative");
   const incrementalItems = parsedList.filter((item) => item.mode === "incremental");
   if (cumulativeItems.length > 0 && incrementalItems.length > 0) {
@@ -417,7 +435,8 @@ export function normalizeUsageEvents(
   const reasoningTokens = sumDefined(effectiveItems.map((i) => i.parsed.reasoningTokens));
   const totalTokens = sumDefined(effectiveItems.map((i) => i.parsed.totalTokens));
   const toolTokens = sumDefined(effectiveItems.map((i) => i.parsed.toolRelatedTokens));
-  const providerCost = sumDefined(effectiveItems.map((i) => i.parsed.providerCostUsd));
+  const providerCost = effectiveItems.every(i => i.parsed.providerCostUsd !== undefined)
+    ? sumDefined(effectiveItems.map(i => i.parsed.providerCostUsd)) : undefined;
   const latencyMs = sumDefined(effectiveItems.map((i) => i.parsed.latencyMs));
 
   const provBase: ProvenanceKind = origin === "synthetic_fixture" ? "measured" : "measured";
@@ -471,10 +490,10 @@ export function normalizeUsageEvents(
     output_tokens: metricOrUnavailable(outputTokens, "tokens", "measured", "provider_usage", origin),
     visible_output_tokens: metricOrUnavailable(visibleOutput, "tokens", "inferred", "derived_diff", origin),
     reasoning_tokens: metricOrUnavailable(reasoningTokens, "tokens", "measured", "provider_usage", origin),
-    total_tokens: metricOrUnavailable(totalTokens, "tokens", inferredOrMeasured, "provider_usage", origin),
+    total_tokens: metricOrUnavailable(totalTokens, "tokens", effectiveItems.some(item => item.parsed.totalInferred) ? "inferred" : "measured", effectiveItems.some(item => item.parsed.totalInferred) ? "derived_sum" : "provider_usage", origin),
     tool_related_tokens: metricOrUnavailable(toolTokens, "tokens", "measured", "provider_usage", origin),
     request_count: createMetricValue({
-      value: dedupedEvents.length,
+      value: effectiveItems.length,
       unit: "count",
       provenance: "measured",
       source: origin === "synthetic_fixture" ? "synthetic_fixture" : "trace_count",

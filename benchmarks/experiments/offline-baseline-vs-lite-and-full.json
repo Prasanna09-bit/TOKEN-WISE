@@ -1,0 +1,36 @@
+{
+  "schema_version": "benchmark.experiment.v1",
+  "experiment_id": "offline-baseline-vs-lite-and-full",
+  "name": "Offline fixture validation",
+  "description": "Replay identical reference scenarios across profiles.",
+  "task_ids": "*",
+  "groups": [
+    {
+      "group_id": "baseline",
+      "label": "Baseline",
+      "kind": "baseline",
+      "profile": "none",
+      "scenario_override": "reference"
+    },
+    {
+      "group_id": "tokenwise_lite",
+      "label": "TokenWise Lite",
+      "kind": "tokenwise_lite",
+      "profile": "lite",
+      "scenario_override": "reference"
+    },
+    {
+      "group_id": "tokenwise_full",
+      "label": "TokenWise Full",
+      "kind": "tokenwise_full",
+      "profile": "full",
+      "scenario_override": "reference"
+    }
+  ],
+  "repetitions": 2,
+  "environment_constraints": {
+    "allow_network": false
+  },
+  "usage_collection": "fixture_replay",
+  "quality_scoring": "deterministic_validators"
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "benchmark.task.v1",
+  "task_id": "task-006",
+  "name": "Recover from a failed test",
+  "description": "Apply the scoped null default, record the verification rerun and summarize the recovery.",
+  "category": "error_recovery",
+  "complexity": "moderate",
+  "risk_level": "low",
+  "instructions": "Apply the scoped null default, record the verification rerun and summarize the recovery.",
+  "fixture_ref": "benchmarks/fixtures/task-006",
+  "expected_outcomes": [
+    "verify-recovery",
+    "verify-fix"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "verify-recovery",
+      "description": "verify-recovery",
+      "critical": true
+    },
+    {
+      "id": "verify-fix",
+      "description": "verify-fix",
+      "critical": true
+    }
+  ],
+  "validators": [
+    {
+      "criticality": "critical",
+      "id": "verify-recovery",
+      "type": "json_fields",
+      "required_fields": [
+        "changed",
+        "verification"
+      ],
+      "expected_values": {
+        "changed": [
+          "label.mjs"
+        ],
+        "verification": [
+          "initial failure",
+          "scoped fix",
+          "rerun passed"
+        ]
+      }
+    },
+    {
+      "criticality": "critical",
+      "id": "verify-fix",
+      "type": "file_check",
+      "path": "label.mjs",
+      "exact_content": "export const label = value => value ?? \"Unknown\";\n"
+    }
+  ],
+  "execution_constraints": {
+    "timeout_ms": 5000,
+    "max_output_bytes": 16384,
+    "max_fixture_bytes": 1048576,
+    "allow_network": false
+  },
+  "supported_modes": [
+    "offline_fixture"
+  ],
+  "revision": "1.0.0"
+}

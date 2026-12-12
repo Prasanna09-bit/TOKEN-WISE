@@ -99,3 +99,7 @@ Layer 8: Local Storage & Config      (SQLite store, content-addressed cache, red
 - **Introduce incrementally (Phases 1–3+):** TypeScript (strict mode) + `pnpm` workspace/build + `Zod` (for strict trace/benchmark/config schemas) + Node's built-in `node:sqlite` (available in Node 22.5+/24 LTS without native C++ build friction) or `better-sqlite3` only if needed.
 - **Defer until Phase 4:** `Tree-sitter` (start with TypeScript/JavaScript compiler/AST + Python parsing after validating scope).
 - **Defer CLI migration:** Keep `tools/tokenwise.mjs` working or wrap cleanly; adopt `Commander.js` only when subcommand complexity justifies it.
+
+## Phase 1 benchmark package
+
+The TypeScript benchmark package owns schema validation, fixture discovery, usage normalization, quality validation, comparison and JSON/Markdown reports. The lightweight CLI dynamically loads the benchmark package only for benchmark commands. No live provider adapter is registered.

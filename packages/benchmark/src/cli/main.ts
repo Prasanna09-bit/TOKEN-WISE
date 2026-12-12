@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { loadTaskRegistry } from "../registry/taskRegistry.js";
+import { loadTaskRegistry, selectTasksFromRegistry } from "../registry/taskRegistry.js";
 import { buildBenchmarkReport, renderReportMarkdown } from "../reporters/reportGenerator.js";
 import { runOfflineExperiment, UnsupportedExecutionModeError } from "../runners/fixtureRunner.js";
 import {
@@ -16,7 +16,7 @@ import { compareGroups } from "../statistics/aggregator.js";
 
 function parseArgs(argv: string[]): { cmd: string | undefined; flags: Record<string, string | boolean>; positionals: string[] } {
   const [cmd, ...rest] = argv;
-  const flags: Record<string, string | boolean> = {};
+  const flags: Record<string, string | boolean> = Object.create(null);
   const positionals: string[] = [];
 
   for (let i = 0; i < rest.length; i++) {
@@ -100,6 +100,20 @@ export async function runCli(argv: string[], cwd: string = process.cwd()): Promi
     return 0;
   }
 
+  const commandFlags: Record<string, string[]> = {
+    list: ["json"], validate: ["experiment", "json"], run: ["mode", "task", "experiment", "out-dir", "json"],
+    compare: ["report", "json"], report: ["report", "out"],
+  };
+  for (const [flag, value] of Object.entries(flags)) {
+    if (![...(Object.hasOwn(commandFlags, cmd) ? commandFlags[cmd]! : []), "root"].includes(flag) ||
+        (flag === "json" ? value !== true : typeof value !== "string")) {
+      throw new Error(`Invalid option --${flag} for benchmark ${cmd}`);
+    }
+  }
+  if (positionals.length > ((cmd === "compare" || cmd === "report") && !flags.report ? 1 : 0)) {
+    throw new Error("Unexpected benchmark argument");
+  }
+
   const repoRoot = findRepoRoot(typeof flags.root === "string" ? flags.root : cwd);
   const defaultExpRel = "benchmarks/experiments/offline-baseline-vs-lite-and-full.json";
 
@@ -137,6 +151,7 @@ export async function runCli(argv: string[], cwd: string = process.cwd()): Promi
     const rawExp = readJsonFileSafely(repoRoot, expRel);
     const experiment = BenchmarkExperimentSchema.parse(rawExp);
 
+    selectTasksFromRegistry(registry, experiment.task_ids);
     const payload = {
       valid: true,
       tasks_validated: registry.size,

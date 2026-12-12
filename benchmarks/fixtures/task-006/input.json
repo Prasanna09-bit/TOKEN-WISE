@@ -1,0 +1,5 @@
+{
+  "initial_failure": "label(null) threw TypeError",
+  "allowed_file": "label.mjs",
+  "expected": "Unknown"
+}

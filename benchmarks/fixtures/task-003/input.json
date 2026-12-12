@@ -1,0 +1,11 @@
+{
+  "files": {
+    "server/routes.js": [
+      "GET /health public",
+      "GET /items requireSession"
+    ],
+    "server/auth.js": [
+      "function requireSession checks session"
+    ]
+  }
+}

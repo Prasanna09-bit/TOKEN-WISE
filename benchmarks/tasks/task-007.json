@@ -1,0 +1,62 @@
+{
+  "schema_version": "benchmark.task.v1",
+  "task_id": "task-007",
+  "name": "Add deterministic pagination",
+  "description": "Add a default page size and return the first page in source order.",
+  "category": "feature_implementation",
+  "complexity": "moderate",
+  "risk_level": "low",
+  "instructions": "Add a default page size and return the first page in source order.",
+  "fixture_ref": "benchmarks/fixtures/task-007",
+  "expected_outcomes": [
+    "verify-pagination-output",
+    "verify-feature-source"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "verify-pagination-output",
+      "description": "verify-pagination-output",
+      "critical": true
+    },
+    {
+      "id": "verify-feature-source",
+      "description": "verify-feature-source",
+      "critical": true
+    }
+  ],
+  "validators": [
+    {
+      "criticality": "critical",
+      "id": "verify-pagination-output",
+      "type": "json_fields",
+      "required_fields": [
+        "items",
+        "remaining"
+      ],
+      "expected_values": {
+        "items": [
+          "a",
+          "b"
+        ],
+        "remaining": 1
+      }
+    },
+    {
+      "criticality": "critical",
+      "id": "verify-feature-source",
+      "type": "file_check",
+      "path": "page.mjs",
+      "exact_content": "export const page = (items, size = 2) => items.slice(0, size);\n"
+    }
+  ],
+  "execution_constraints": {
+    "timeout_ms": 5000,
+    "max_output_bytes": 16384,
+    "max_fixture_bytes": 1048576,
+    "allow_network": false
+  },
+  "supported_modes": [
+    "offline_fixture"
+  ],
+  "revision": "1.0.0"
+}

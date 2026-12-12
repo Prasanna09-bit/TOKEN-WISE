@@ -17,6 +17,7 @@ import {
   cleanupIsolatedWorkspace,
   computeSha256,
   copyDirectorySafely,
+  hashDirectorySafely,
   createIsolatedWorkspace,
   readJsonFileSafely,
   redactSensitiveText,
@@ -45,7 +46,7 @@ export const FixtureScenarioSchema = z.object({
       z.object({
         path: z.string().min(1),
         content: z.string(),
-      })
+      }).strict()
     )
     .default([]),
   usage_events: z
@@ -71,7 +72,7 @@ export const FixtureScenarioSchema = z.object({
   satisfied_criteria_ids: z.array(z.string()).default([]),
   errors: z.array(z.string()).default([]),
   warnings: z.array(z.string()).default([]),
-});
+}).strict();
 
 export type FixtureScenario = z.infer<typeof FixtureScenarioSchema>;
 
@@ -107,6 +108,9 @@ function stableConfigFingerprint(experiment: BenchmarkExperiment, taskIds: strin
     seed: experiment.seed ?? null,
     timeout_ms: experiment.timeout_ms,
     cache_condition: experiment.cache_condition,
+    environment_constraints: experiment.environment_constraints,
+    usage_collection: experiment.usage_collection,
+    quality_scoring: experiment.quality_scoring,
   });
   return computeSha256(canonical).slice(0, 16);
 }
@@ -127,16 +131,16 @@ export async function runOfflineExperiment(
     );
   }
 
-  if (experiment.environment_constraints.allow_paid_api) {
+  if (experiment.usage_collection !== "fixture_replay" || experiment.environment_constraints.allow_paid_api || experiment.environment_constraints.max_usd_total !== 0) {
     throw new UnsupportedExecutionModeError(
-      "Paid API execution is disabled in Phase 1. Set environment_constraints.allow_paid_api=false for offline_fixture runs."
+      "Offline experiments require fixture_replay, disabled paid APIs and a zero spending limit."
     );
   }
 
   for (const grp of experiment.groups) {
-    if ((grp.kind === "tokenwise_runtime" || grp.kind === "competitor") && !grp.scenario_override) {
+    if (grp.kind === "tokenwise_runtime" || grp.kind === "competitor" || grp.adapter !== null || grp.profile === "runtime" || grp.profile === "competitor") {
       throw new UnsupportedExecutionModeError(
-        `Group '${grp.group_id}' (${grp.kind}) has no implemented live adapter in Phase 1 and no offline scenario_override.`
+        `Group '${grp.group_id}' (${grp.kind}) uses an execution adapter unavailable in Phase 1.`
       );
     }
   }
@@ -205,7 +209,6 @@ async function executeSingleFixtureRun(params: {
   const { task } = loadedTask;
   const runId = `${experiment.experiment_id}__${task.task_id}__${group.group_id}__r${repetitionIndex}`;
   const startedAt = new Date().toISOString();
-  const wallStart = performance.now();
 
   const scenarioRelPath = resolveScenarioRelPath(loadedTask, group);
   const rawScenario = readJsonFileSafely(repoRoot, scenarioRelPath, task.execution_constraints.max_fixture_bytes);
@@ -238,6 +241,9 @@ async function executeSingleFixtureRun(params: {
   try {
     workspaceDir = createIsolatedWorkspace();
     copyDirectorySafely(loadedTask.fixtureDir, workspaceDir, task.execution_constraints.max_fixture_bytes);
+
+    const copiedHash = hashDirectorySafely(workspaceDir, task.execution_constraints.max_fixture_bytes).hash;
+    if (copiedHash !== loadedTask.fixtureHash) throw new Error("Fixture changed after registry validation");
 
     // Apply synthetic file edits safely inside the isolated workspace only.
     for (const edit of scenario.file_edits) {
@@ -290,17 +296,12 @@ async function executeSingleFixtureRun(params: {
             maxOutputBytes: task.execution_constraints.max_output_bytes,
           });
 
-    if (status === "success" && !qualityEval.critical_passed) {
+    if (status === "success" && (!qualityEval.critical_passed || scenario.exit_code !== 0)) {
+      status = "failed";
       warnings.push("Fixture run exited cleanly but failed one or more critical quality validators.");
     }
 
     const endedAt = new Date().toISOString();
-    const measuredDuration = Number((performance.now() - wallStart).toFixed(3));
-    const reportedLatency =
-      scenario.outcome === "timeout"
-        ? scenario.simulated_duration_ms
-        : Math.max(measuredDuration, scenario.simulated_duration_ms);
-
     const functionalDigest = computeSha256(
       JSON.stringify({
         task_id: task.task_id,
@@ -352,13 +353,16 @@ async function executeSingleFixtureRun(params: {
       usage,
       instruction_overhead: overhead,
       latency_ms: createMetricValue({
-        value: reportedLatency,
+        value: scenario.simulated_duration_ms,
         unit: "ms",
         provenance: "measured",
         source: "synthetic_fixture",
         origin: "synthetic_fixture",
       }),
-      quality: qualityEval,
+      quality: { ...qualityEval, validators: qualityEval.validators.map(validator => ({
+        ...validator, evidence: redactSensitiveText(validator.evidence),
+        failure_reason: validator.failure_reason === null ? null : redactSensitiveText(validator.failure_reason),
+      })) },
       tool_calls:
         scenario.tool_calls !== null
           ? createMetricValue({

@@ -1,0 +1,12 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-007-reference",
+  "usage_events": null,
+  "output_text": "{\"items\":[\"a\",\"b\"],\"remaining\":1}",
+  "file_edits": [
+    {
+      "path": "page.mjs",
+      "content": "export const page = (items, size = 2) => items.slice(0, size);\n"
+    }
+  ]
+}

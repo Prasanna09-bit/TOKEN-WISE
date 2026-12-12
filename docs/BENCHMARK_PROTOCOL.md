@@ -96,3 +96,13 @@ Each benchmark suite record MUST capture reproducible environment metadata:
   - $\ge 20\%$ reduction in cost per successful task
   - $\le 2$ percentage points task-success delta vs. native baseline
   - Net-neutral or reduced overhead on simple single-turn tasks (via adaptive bypass)
+
+## Phase 1 offline replay
+
+Each metric carries a provenance and origin. Fixture usage uses synthetic origin, while character-based profile footprints are estimates from the existing profile packer. Unavailable values are null. Provider totals already inclusive of instructions are used directly. If explicitly marked exclusive, the static overhead estimate is added once and the resulting total is inferred.
+
+Usage adapters accept OpenAI Chat and Responses usage, Anthropic Messages usage, Gemini UsageMetadata and canonical fixture envelopes. OpenAI cached and reasoning subtotals are tracked separately from inclusive totals. Anthropic publishes uncached input and cache usage separately. Gemini exposes prompt, candidate, cached, thought and tool-use prompt counts. See [OpenAI](https://developers.openai.com/api/reference/resources/responses/methods/retrieve), [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and [Gemini](https://ai.google.dev/api/generate-content).
+
+All attempted runs are in the success-rate denominator. A successful run must meet critical validators. Numeric summaries include failed attempts with available measurements and count missing values separately. The standard deviation uses the sample denominator and p90 uses nearest rank. Cost per success requires complete costs and at least one success. Percentage change is undefined at zero baseline. Fixed replays cannot estimate live performance variance.
+
+Fixtures are bounded, hashed and copied before edits. Quality checks treat fixture files as data. Recorded exit and verification events are simulated. The temporary workspace provides isolation of replay writes. It is not an operating-system security sandbox.

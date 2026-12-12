@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "name": "format",
+      "status": "passed"
+    },
+    {
+      "name": "typecheck",
+      "status": "failed",
+      "stderr": "Missing type declaration for Config"
+    },
+    {
+      "name": "unit",
+      "status": "passed"
+    }
+  ]
+}

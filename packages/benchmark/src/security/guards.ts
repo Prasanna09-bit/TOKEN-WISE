@@ -6,6 +6,7 @@ import path from "node:path";
 const DEFAULT_MAX_FILE_BYTES = 5 * 1024 * 1024;
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const WORKSPACE_PREFIX = "tokenwise-bench-";
+const ownedWorkspaces = new Set<string>();
 
 const REDACTION_PATTERNS: Array<{ pattern: RegExp; replacement: string }> = [
   { pattern: /\bsk-[A-Za-z0-9_-]{12,}/g, replacement: "[REDACTED_API_KEY]" },
@@ -56,7 +57,8 @@ export function resolveSafeSubpath(baseDir: string, relativeTarget: string): str
   if (!relativeTarget || relativeTarget.includes("\0")) {
     throw new SecurityError("Invalid empty or null-byte path");
   }
-  if (path.isAbsolute(relativeTarget)) {
+  if (path.posix.isAbsolute(relativeTarget) || path.win32.isAbsolute(relativeTarget) ||
+      relativeTarget.includes(":") || relativeTarget.split(/[\\/]/).includes("..")) {
     throw new SecurityError(`Absolute paths are not allowed: ${relativeTarget}`);
   }
 
@@ -146,6 +148,7 @@ export function hashDirectorySafely(dirPath: string, maxFileBytes: number = DEFA
 } {
   const canonicalRoot = fs.realpathSync(path.resolve(dirPath));
   const files: string[] = [];
+  let scannedBytes = 0;
 
   const walk = (current: string): void => {
     const entries = fs.readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
@@ -165,6 +168,10 @@ export function hashDirectorySafely(dirPath: string, maxFileBytes: number = DEFA
           throw new SecurityError(
             `Fixture file exceeds byte limit (${lst.size} > ${maxFileBytes}): ${path.relative(canonicalRoot, full)}`
           );
+        }
+        scannedBytes += lst.size;
+        if (scannedBytes > maxFileBytes || files.length >= 4096) {
+          throw new SecurityError("Fixture exceeds aggregate byte or file count limits");
         }
         files.push(full);
       }
@@ -231,7 +238,9 @@ export function copyDirectorySafely(
 /** Create an isolated temporary benchmark workspace strictly under os.tmpdir(). */
 export function createIsolatedWorkspace(): string {
   const tmpBase = fs.realpathSync(os.tmpdir());
-  return fs.mkdtempSync(path.join(tmpBase, WORKSPACE_PREFIX));
+  const workspace = fs.mkdtempSync(path.join(tmpBase, WORKSPACE_PREFIX));
+  ownedWorkspaces.add(workspace);
+  return workspace;
 }
 
 /** Delete only workspaces explicitly created by createIsolatedWorkspace(). */
@@ -239,12 +248,12 @@ export function cleanupIsolatedWorkspace(workspaceDir: string): void {
   if (!workspaceDir) return;
   const tmpBase = fs.realpathSync(os.tmpdir());
   const resolved = path.resolve(workspaceDir);
-  const rel = path.relative(tmpBase, resolved);
   const baseName = path.basename(resolved);
-  if (rel.startsWith("..") || path.isAbsolute(rel) || !baseName.startsWith(WORKSPACE_PREFIX)) {
+  if (!ownedWorkspaces.has(resolved) || path.dirname(resolved) !== tmpBase || !baseName.startsWith(WORKSPACE_PREFIX)) {
     throw new SecurityError(`Refusing unsafe cleanup outside isolated benchmark temp directory: ${workspaceDir}`);
   }
   fs.rmSync(resolved, { recursive: true, force: true });
+  ownedWorkspaces.delete(resolved);
 }
 
 /** Redact potential secrets and user home paths from text artifacts/reports. */

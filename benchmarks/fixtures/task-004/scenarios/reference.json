@@ -1,0 +1,6 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-004-reference",
+  "usage_events": null,
+  "output_text": "{\"mit\":{\"notice\":true,\"commercial_use\":true,\"explicit_patent_grant\":false},\"apache_2\":{\"notice\":true,\"commercial_use\":true,\"explicit_patent_grant\":true,\"patent_termination\":true}}"
+}

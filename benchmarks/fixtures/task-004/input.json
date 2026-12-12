@@ -1,0 +1,13 @@
+{
+  "mit": {
+    "notice": true,
+    "commercial_use": true,
+    "explicit_patent_grant": false
+  },
+  "apache_2": {
+    "notice": true,
+    "commercial_use": true,
+    "explicit_patent_grant": true,
+    "patent_termination": true
+  }
+}

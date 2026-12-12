@@ -346,3 +346,7 @@ MIT License. See [`LICENSE`](LICENSE) for details.
 ai  ai-agents  llm  token-optimization  prompt-engineering
 mcp  coding-agents  rag  context-management  agent-skills
 ```
+
+## Offline benchmarks
+
+See the [offline benchmark guide](benchmarks/README.md) for the reproducible fixture suite, report commands and evidence limits.

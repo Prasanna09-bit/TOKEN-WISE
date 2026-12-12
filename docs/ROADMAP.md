@@ -19,3 +19,5 @@ Phases execute sequentially. **No phase begins until the prior phase's acceptanc
 | **8** | Competitive evaluation | Planned | Controlled multi-trial benchmarks comparing baseline, Lite, Full skill, Runtime, RTK, Headroom, lean-ctx | Published reproducible results with uncertainty intervals |
 | **9** | Production readiness | Planned | Security hardening audit, cross-platform CI (Linux/macOS/Windows), npm packaging, release automation | Security checklist + multi-OS CI green |
 | **10** | Public release & adoption | Planned | Stable v2.0 release, demos, external user testing, feedback triage | Tagged release + verified install paths |
+
+Phase 1 offline replay is implemented. See the [benchmark guide](../benchmarks/README.md) for local verification and the development state for remaining evidence gaps.

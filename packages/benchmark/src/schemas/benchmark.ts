@@ -51,6 +51,7 @@ export const ValidatorConfigSchema = z.discriminatedUnion("type", [
     criticality: ValidatorCriticalitySchema.default("critical"),
     path: z.string().min(1),
     must_exist: z.boolean().default(true),
+    exact_content: z.string().optional(),
     contains: z.array(z.string()).default([]),
     not_contains: z.array(z.string()).default([]),
   }),
@@ -59,13 +60,6 @@ export const ValidatorConfigSchema = z.discriminatedUnion("type", [
     type: z.literal("exit_code"),
     criticality: ValidatorCriticalitySchema.default("critical"),
     expected_code: z.number().int().nonnegative(),
-  }),
-  z.object({
-    id: z.string().min(1),
-    type: z.literal("node_test"),
-    criticality: ValidatorCriticalitySchema.default("critical"),
-    test_file: z.string().min(1),
-    timeout_ms: z.number().int().positive().max(30_000).default(10_000),
   }),
   z.object({
     id: z.string().min(1),
@@ -118,12 +112,12 @@ export const OptimizationProfileSchema = z.enum([
 export type OptimizationProfile = z.infer<typeof OptimizationProfileSchema>;
 
 export const ExperimentGroupSchema = z.object({
-  group_id: z.string().min(1),
+  group_id: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/),
   label: z.string().min(1),
   kind: z.enum(["baseline", "tokenwise_lite", "tokenwise_full", "tokenwise_runtime", "competitor"]),
   profile: OptimizationProfileSchema,
   adapter: z.string().nullable().default(null),
-  scenario_override: z.string().optional(),
+  scenario_override: z.string().regex(/^[a-z0-9][a-z0-9_-]*$/).optional(),
 });
 export type ExperimentGroup = z.infer<typeof ExperimentGroupSchema>;
 
@@ -147,6 +141,15 @@ export const BenchmarkExperimentSchema = z.object({
   quality_scoring: z.enum(["deterministic_validators"]),
   cache_condition: z.enum(["cold", "warm", "mixed", "not_applicable"]).default("not_applicable"),
   output_dir: z.string().min(1).default("benchmarks/results"),
+}).strict().superRefine((experiment, context) => {
+  const groupIds = experiment.groups.map(group => group.group_id);
+  if (new Set(groupIds).size !== groupIds.length) {
+    context.addIssue({ code: "custom", path: ["groups"], message: "Duplicate group IDs" });
+  }
+  const tasks = experiment.task_ids;
+  if (tasks !== "*" && new Set(tasks).size !== tasks.length) {
+    context.addIssue({ code: "custom", path: ["task_ids"], message: "Duplicate task IDs" });
+  }
 });
 export type BenchmarkExperiment = z.infer<typeof BenchmarkExperimentSchema>;
 
@@ -192,8 +195,8 @@ export const BenchmarkRunSchema = z.object({
     node_version: z.string().min(1),
   }),
   config_fingerprint: z.string().min(1),
-  started_at: z.string().min(1),
-  ended_at: z.string().min(1),
+  started_at: z.string().datetime(),
+  ended_at: z.string().datetime(),
   status: RunStatusSchema,
   usage: CanonicalUsageSchema.nullable(),
   instruction_overhead: InstructionOverheadSchema,
@@ -214,6 +217,12 @@ export const BenchmarkRunSchema = z.object({
     config_fingerprint: z.string().min(1),
     functional_digest: z.string().min(1),
   }),
+}).strict().superRefine((run, context) => {
+  if (Date.parse(run.ended_at) < Date.parse(run.started_at) ||
+      run.reproducibility.config_fingerprint !== run.config_fingerprint ||
+      (run.status === "success" && !run.quality.critical_passed)) {
+    context.addIssue({ code: "custom", message: "Contradictory run metadata" });
+  }
 });
 export type BenchmarkRun = z.infer<typeof BenchmarkRunSchema>;
 
@@ -322,5 +331,12 @@ export const BenchmarkReportSchema = z.object({
   warnings: z.array(z.string()),
   reproduction_commands: z.array(z.string()),
   limitations: z.array(z.string()),
+}).strict().superRefine((report, context) => {
+  const runIds = report.runs.map(run => run.run_id);
+  if (new Set(runIds).size !== runIds.length || report.runs.some(run =>
+    run.experiment_id !== report.experiment_id || run.config_fingerprint !== report.config_fingerprint ||
+    run.execution_mode !== report.execution_mode || run.data_origin !== report.data_origin)) {
+    context.addIssue({ code: "custom", path: ["runs"], message: "Duplicate or inconsistent report runs" });
+  }
 });
 export type BenchmarkReport = z.infer<typeof BenchmarkReportSchema>;

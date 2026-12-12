@@ -1,0 +1,20 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-001-reference",
+  "usage_events": [
+    {
+      "event_id": "t1-base-1",
+      "provider": "openai_chat",
+      "model_id": "synthetic-gpt-fixture",
+      "latency_ms": 620,
+      "payload": {
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 58,
+          "total_tokens": 100
+        }
+      }
+    }
+  ],
+  "output_text": "In Python, `==` compares value equality and `is` compares object identity. For example, `a = [1]; b = [1]` gives `a == b` (True) and `a is b` (False)."
+}

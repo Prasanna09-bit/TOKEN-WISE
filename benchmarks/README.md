@@ -1,110 +1,36 @@
-# TokenWise Benchmarks
+# Offline benchmarks
 
-This directory contains benchmark tasks and results for measuring the effectiveness of
-TokenWise token-efficiency optimizations.
+Phase 1 replays versioned fixtures across native baseline, TokenWise Lite and TokenWise Full. The default experiment uses the same reference scenario for each profile. Repetitions verify the replay pipeline. Synthetic usage and replayed answers provide no live performance evidence.
 
----
+## Reproduce
 
-## Purpose
+Use Node.js 24 and pnpm 12.8.1. On Windows PowerShell, substitute pnpm.cmd for pnpm.
 
-Benchmarks allow you to:
-1. Measure whether TokenWise reduces token usage in your environment.
-2. Verify that task quality is not degraded.
-3. Compare behavior across different agents, models, or configurations.
+~~~text
+pnpm install --frozen-lockfile
+pnpm run benchmark:typecheck
+pnpm run benchmark:build
+pnpm run benchmark:test
+node tools/tokenwise.mjs benchmark list
+node tools/tokenwise.mjs benchmark validate
+node tools/tokenwise.mjs benchmark run --mode fixture
+node tools/tokenwise.mjs benchmark run --mode fixture --task task-001
+node tools/tokenwise.mjs benchmark compare --report benchmarks/results/offline-baseline-vs-lite-and-full.offline.report.json
+node tools/tokenwise.mjs benchmark report --report benchmarks/results/offline-baseline-vs-lite-and-full.offline.report.json
+~~~
 
----
+The four versioned schemas are benchmark.task.v1, benchmark.experiment.v1, benchmark.run.v1 and benchmark.report.v1. The default run writes JSON and Markdown to results. Use --out-dir tmp/replay to write another report without replacing the previous one. Compare runs by fixture hash, configuration fingerprint and functional digest. Timestamps and validator timings can vary.
 
-## Important Notice
+| Task | Workload | Quality check |
+|---|---|---|
+| task-001 | Python equality and identity overhead control | Required concepts, example and length |
+| task-002 | Localized empty-list fix | Exact resulting source |
+| task-003 | Repository authentication analysis | Structured middleware and route checks |
+| task-004 | License synthesis from offline inputs | Structured comparison checks |
+| task-005 | Filter captured tool output | Required and forbidden output |
+| task-006 | Failure recovery and verification replay | Structured recovery and exact source |
+| task-007 | Pagination feature | Structured output and exact source |
 
-> **No benchmark results are fabricated in this repository.**
->
-> The `tasks/` directory contains task definitions and measurement instructions.
-> The `results/` directory contains a template and any results you contribute.
->
-> Actual token counts must be measured in your own environment. Token counts vary by
-> agent, model, prompt format, and API provider and cannot be predetermined.
->
-> Do not report estimated or assumed token savings.
+See the [benchmark protocol](../docs/BENCHMARK_PROTOCOL.md) for accounting and statistical definitions.
 
----
-
-## Directory Structure
-
-```
-benchmarks/
-├── README.md          ← This file
-├── tasks/             ← Task definitions
-│   ├── task-001-simple-question.md
-│   ├── task-002-code-bug-fix.md
-│   ├── task-003-repository-analysis.md
-│   ├── task-004-web-research.md
-│   ├── task-005-tool-usage.md
-│   └── task-006-error-recovery-and-delegation.md
-└── results/           ← Measured results
-    ├── TEMPLATE.md    ← Copy this to record your results
-    └── [your results files here]
-```
-
----
-
-## How to Run Benchmarks
-
-### 1. Select a task from `tasks/`
-
-Each task file defines:
-- The task description (what the agent must do)
-- Expected output (what correctness looks like)
-- Measurement instructions (what to capture)
-
-### 2. Run baseline (without TokenWise)
-
-Disable or remove TokenWise from your agent configuration.
-Run the task.
-Record metrics (see below).
-
-### 3. Run with TokenWise
-
-Enable TokenWise.
-Run the same task.
-Record metrics.
-
-### 4. Record results
-
-Copy `results/TEMPLATE.md` to a new file and fill in your measurements.
-
----
-
-## Metrics to Capture
-
-| Metric | How to Capture |
-|--------|---------------|
-| Input tokens | `usage.prompt_tokens` from API response |
-| Output tokens | `usage.completion_tokens` from API response |
-| Total tokens | `usage.total_tokens` from API response |
-| Tool calls | Count tool/function calls during execution |
-| Execution time | Wall clock time from task start to response |
-| Task quality | PASS / PARTIAL / FAIL (see task definition) |
-| Notes | Anything unusual about the run |
-
----
-
-## Quality Assessment
-
-A benchmark run is only valid if quality is assessed:
-
-- **PASS** — Result is correct and complete per the task definition.
-- **PARTIAL** — Result is partially correct or incomplete.
-- **FAIL** — Result is incorrect or the task was not completed.
-
-A reduction in tokens that comes with a FAIL or PARTIAL quality rating is **not** a valid
-optimization. TokenWise must maintain quality.
-
----
-
-## Contributing Results
-
-If you have measured results that could benefit the community:
-1. Follow the `results/TEMPLATE.md` format.
-2. Include your agent and model name.
-3. Include the task ID.
-4. Submit a pull request to `benchmarks/results/`.
+Historical manual benchmark prompts remain in [tasks](tasks/). For a future controlled agent study, see [benchmarking](../docs/benchmarking.md) and the [results template](results/TEMPLATE.md).

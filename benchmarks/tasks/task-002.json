@@ -2,7 +2,7 @@
   "schema_version": "benchmark.task.v1",
   "task_id": "task-002",
   "name": "Localized Bug Fix (Empty List Guard)",
-  "description": "Preserves task-002-code-bug-fix.md using an executable Node test fixture for calculateAverage.",
+  "description": "Replays the calculateAverage regression fix and validates the complete resulting source as text.",
   "category": "localized_bug_fix",
   "complexity": "moderate",
   "risk_level": "medium",
@@ -13,30 +13,24 @@
     "calculateAverage([2, 4, 6]) returns 4"
   ],
   "acceptance_criteria": [
-    { "id": "AC-EMPTY", "description": "Empty list returns 0 cleanly", "critical": true },
-    { "id": "AC-NONEMPTY", "description": "Non-empty list average unchanged", "critical": true }
+    {
+      "id": "AC-EMPTY",
+      "description": "Empty list returns 0 cleanly",
+      "critical": true
+    },
+    {
+      "id": "AC-NONEMPTY",
+      "description": "Non-empty list average unchanged",
+      "critical": true
+    }
   ],
   "validators": [
     {
-      "id": "v-node-test",
-      "type": "node_test",
-      "criticality": "critical",
-      "test_file": "sample_code.test.mjs",
-      "timeout_ms": 5000
-    },
-    {
-      "id": "v-file-guard",
+      "id": "v-fixed-source",
       "type": "file_check",
       "criticality": "critical",
       "path": "sample_code.mjs",
-      "must_exist": true,
-      "contains": ["numbers.length === 0"]
-    },
-    {
-      "id": "v-criteria",
-      "type": "acceptance_criteria",
-      "criticality": "critical",
-      "required_ids": ["AC-EMPTY", "AC-NONEMPTY"]
+      "exact_content": "export function calculateAverage(numbers) {\n  if (numbers.length === 0) return 0;\n  let total = 0;\n  for (const num of numbers) {\n    total += num;\n  }\n  return total / numbers.length;\n}\n"
     }
   ],
   "execution_constraints": {
@@ -45,7 +39,9 @@
     "max_fixture_bytes": 1048576,
     "allow_network": false
   },
-  "supported_modes": ["offline_fixture"],
+  "supported_modes": [
+    "offline_fixture"
+  ],
   "revision": "1.0.0",
   "control_task": false
 }

@@ -1,0 +1,13 @@
+{
+  "schema_version": "benchmark.fixture_scenario.v1",
+  "scenario_id": "task-006-reference",
+  "usage_events": null,
+  "output_text": "{\"changed\":[\"label.mjs\"],\"verification\":[\"initial failure\",\"scoped fix\",\"rerun passed\"]}",
+  "file_edits": [
+    {
+      "path": "label.mjs",
+      "content": "export const label = value => value ?? \"Unknown\";\n"
+    }
+  ],
+  "retries": 1
+}

@@ -112,12 +112,12 @@ export function summarizeGroupRuns(group: ExperimentGroup, allRuns: BenchmarkRun
   }
 
   // Quality pass requires execution success AND critical quality PASS.
-  const qualityPassCount = runs.filter((r) => r.status === "success" && r.quality.status === "PASS").length;
+  const qualityPassCount = runs.filter((r) => r.status === "success" && r.quality.critical_passed).length;
   const taskSuccessRate = runs.length > 0 ? Number((qualityPassCount / runs.length).toFixed(4)) : null;
 
   const costs = runs.map(getEffectiveCost).filter((c): c is number => c !== null);
   const totalCostUsd =
-    costs.length > 0 ? Number(costs.reduce((a, b) => a + b, 0).toFixed(8)) : null;
+    costs.length > 0 && costs.length === runs.length ? Number(costs.reduce((a, b) => a + b, 0).toFixed(8)) : null;
   // When no task succeeds, cost per successful task must be null (undefined), never 0 or Infinity.
   const costPerSuccess =
     totalCostUsd !== null && qualityPassCount > 0

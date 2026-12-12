@@ -60,3 +60,9 @@
 1. Review Phase 0 changes (`git status` / `git diff`).
 2. Optionally create the local development branch outside the sandbox (`git checkout -b phase-1/benchmark-infrastructure`).
 3. Authorize **Phase 1 — Benchmark Infrastructure** to implement the schemas, offline fixtures, usage normalizer, quality scorer, and baseline runner defined in [`docs/BENCHMARK_PROTOCOL.md`](BENCHMARK_PROTOCOL.md).
+
+## Phase 1 handoff
+
+The local benchmark workflow is implemented in packages/benchmark and documented in the [offline benchmarks guide](../benchmarks/README.md). The default experiment replays seven tasks across three groups with two repetitions. Remote CI and live performance remain unverified. Phase 2 requires separate authorization.
+
+See the [Phase 1 verification report](PHASE_1_REPORT.md) for acceptance status and the handoff.

@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { QualityStatusSchema, ValidatorConfig, ValidatorResult } from "../schemas/benchmark.js";
 import { assertNoPrototypePollution, readTextFileBounded, resolveSafeSubpath } from "../security/guards.js";
@@ -26,7 +25,7 @@ function getNestedField(obj: Record<string, unknown>, dottedPath: string): { fou
       return { found: false, value: undefined };
     }
     const rec = cursor as Record<string, unknown>;
-    if (!(part in rec)) {
+    if (!Object.hasOwn(rec, part)) {
       return { found: false, value: undefined };
     }
     cursor = rec[part];
@@ -136,14 +135,16 @@ function runSingleValidator(config: ValidatorConfig, subject: ValidationSubject)
         if (config.must_exist && !exists) {
           return finish(false, 0, `File missing: ${config.path}`, `Expected file does not exist: ${config.path}`);
         }
-        if (!config.must_exist && !exists) {
-          return finish(true, 1, `File absent as expected: ${config.path}`, null);
+        if (!config.must_exist) {
+          return finish(!exists, exists ? 0 : 1, "Checked file absence", exists ? "Unexpected file exists" : null);
         }
         const content = readTextFileBounded(subject.workspaceDir, config.path, subject.maxOutputBytes);
         const missing = config.contains.filter((c) => !content.includes(c));
         const forbidden = config.not_contains.filter((nc) => content.includes(nc));
-        const passed = missing.length === 0 && forbidden.length === 0;
+        const exact = config.exact_content === undefined || content.replace(/\r\n/g, "\n") === config.exact_content;
+        const passed = exact && missing.length === 0 && forbidden.length === 0;
         const reasons: string[] = [];
+        if (!exact) reasons.push("Exact source content mismatch");
         if (missing.length > 0) reasons.push(`Missing expected content: ${missing.join(", ")}`);
         if (forbidden.length > 0) reasons.push(`Forbidden content found: ${forbidden.join(", ")}`);
         return finish(
@@ -162,26 +163,6 @@ function runSingleValidator(config: ValidatorConfig, subject: ValidationSubject)
           `Observed exit code ${subject.exitCode} (expected ${config.expected_code})`,
           passed ? null : `Exit code ${subject.exitCode} !== ${config.expected_code}`
         );
-      }
-
-      case "node_test": {
-        const testPath = resolveSafeSubpath(subject.workspaceDir, config.test_file);
-        if (!fs.existsSync(testPath) || !fs.lstatSync(testPath).isFile()) {
-          return finish(false, 0, `Test file missing: ${config.test_file}`, `Missing test file: ${config.test_file}`);
-        }
-        // Execute strictly via node --test without shell interpolation and with minimal env.
-        execFileSync(process.execPath, ["--test", testPath], {
-          cwd: subject.workspaceDir,
-          shell: false,
-          timeout: config.timeout_ms,
-          maxBuffer: 1024 * 1024,
-          env: {
-            PATH: process.env.PATH ?? "",
-            SystemRoot: process.env.SystemRoot ?? "",
-          },
-          stdio: "pipe",
-        });
-        return finish(true, 1, `Node test suite passed: ${config.test_file}`, null);
       }
 
       case "acceptance_criteria": {
