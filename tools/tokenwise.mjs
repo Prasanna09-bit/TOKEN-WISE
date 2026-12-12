@@ -489,6 +489,9 @@ Usage:
   node tools/tokenwise.mjs pack --profile <name> [--compact] [--out <file>]
   node tools/tokenwise.mjs eval-log --baseline <file.json> --tokenwise <file.json> [--out <file.md>]
   node tools/tokenwise.mjs benchmark <list|validate|run|compare|report> [options]
+  node tools/tokenwise.mjs inspect <trace> [--format json]
+  node tools/tokenwise.mjs telemetry <import|sessions|export|delete> [value]
+  node tools/tokenwise.mjs <stats|doctor>
 
 Profiles for pack:
 ${Object.entries(PROFILES)
@@ -501,6 +504,20 @@ async function main() {
   if (!cmd || cmd === "-h" || cmd === "--help") {
     printHelp();
     process.exit(0);
+  }
+
+  if (["inspect", "telemetry", "stats", "doctor"].includes(cmd)) {
+    const cliRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    const entry = path.join(cliRoot, "packages", "benchmark", "dist", "src", "telemetry", "cli.js");
+    try {
+      if (!fs.existsSync(entry)) throw new Error("Build telemetry with pnpm run benchmark:build");
+      const { runTelemetry } = await import(pathToFileURL(entry).href);
+      process.exitCode = runTelemetry([cmd, ...rest], process.cwd());
+    } catch (error) {
+      console.error(`Telemetry error: ${error instanceof Error ? error.message : String(error)}`);
+      process.exitCode = 1;
+    }
+    return;
   }
 
   if (cmd === "benchmark") {

@@ -3,7 +3,7 @@ import { z } from "zod";
 export const ProvenanceKindSchema = z.enum(["measured", "estimated", "inferred", "unavailable"]);
 export type ProvenanceKind = z.infer<typeof ProvenanceKindSchema>;
 
-export const DataOriginSchema = z.enum(["live_api", "synthetic_fixture", "static_audit"]);
+export const DataOriginSchema = z.enum(["live_api", "synthetic_fixture", "static_audit", "imported_log"]);
 export type DataOrigin = z.infer<typeof DataOriginSchema>;
 
 export const MetricUnitSchema = z.enum(["tokens", "usd", "ms", "count", "ratio"]);
