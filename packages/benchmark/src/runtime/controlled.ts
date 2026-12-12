@@ -49,11 +49,9 @@ export class ControlledRuntime {
     this.runtime = new ReferenceRuntime(config);
   }
 
-  async execute(input: z.input<typeof ControlledRequest>, callerSignal?: AbortSignal) {
+  private prepare(input: z.input<typeof ControlledRequest>, callerSignal?: AbortSignal) {
     const request = ControlledRequest.parse(input);
     const signal = AbortSignal.any([AbortSignal.timeout(request.timeout_ms), ...(callerSignal ? [callerSignal] : [])]);
-    const start = performance.now();
-    const key = JSON.stringify([request.operation, request.resource]);
     const check = () => {
       signal.throwIfAborted();
       if (!this.authorize(request.operation, request.resource)) throw new Error("Controlled operation denied");
@@ -84,13 +82,34 @@ export class ControlledRuntime {
         await handle.close();
       }
     };
+    return { request, signal, check, read };
+  }
+
+  async executeDirect(input: z.input<typeof ControlledRequest>, callerSignal?: AbortSignal) {
+    const { request, signal, check, read } = this.prepare(input, callerSignal);
+    check();
+    const output = Output.parse(await this.executor(request, read, signal));
+    check();
+    check();
+    return output;
+  }
+
+  async execute(input: z.input<typeof ControlledRequest>, callerSignal?: AbortSignal, timing?: {
+    executor_ms?: number; policy_cache_ms?: number; fallback_ms?: number;
+  }) {
+    const { request, signal, check, read } = this.prepare(input, callerSignal);
+    const start = performance.now();
+    const key = JSON.stringify([request.operation, request.resource]);
     check();
     const operation_id = randomUUID();
     this.operations++;
     try {
+      let segment = timing ? performance.now() : 0;
       const original = Output.parse(await this.executor(request, read, signal));
+      if (timing) timing.executor_ms = performance.now() - segment;
       check();
       const previousFailures = this.failures.get(key) ?? 0;
+      if (timing) segment = performance.now();
       const snapshot = this.runtime.execute({
         schema_version: "runtime.operation.v1", tool: referenceTool,
         resource: snapshotVersion([{ severity: "data", text: key }]),
@@ -98,9 +117,11 @@ export class ControlledRuntime {
         ...(request.benefit_tokens === undefined ? {} : { benefit_tokens: request.benefit_tokens }),
         ...(request.overhead_tokens === undefined ? {} : { overhead_tokens: request.overhead_tokens }),
       }, original, previousFailures);
+      if (timing) timing.policy_cache_ms = performance.now() - segment;
       let outcome: string = snapshot.event.outcome;
       let output = snapshot.output;
       let fallback_reason: string | null = null;
+      if (timing) segment = performance.now();
       if (snapshot.event.outcome === "reused" && this.strategy) {
         try {
           const candidate = Output.parse(this.strategy(structuredClone(output)));
@@ -112,6 +133,7 @@ export class ControlledRuntime {
           fallback_reason = "Cached result failed strategy validation";
         }
       }
+      if (timing && outcome === "restored") timing.fallback_ms = performance.now() - segment;
       check();
       const observation = { operation_id, prior_failures: previousFailures, decision_id: snapshot.decision.id, outcome, elapsed_ms: performance.now() - start };
       if (this.history.length >= 128) this.history.shift();
