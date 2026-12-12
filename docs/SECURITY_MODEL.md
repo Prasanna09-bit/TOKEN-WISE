@@ -32,3 +32,13 @@
 | **13. Telemetry Opt-In** | Unexpected outbound telemetry | Zero network calls in `tools/tokenwise.mjs` | Strictly local telemetry; any future community benchmark sharing is manual/explicit |
 | **14. Resource Exhaustion (DoS)** | Huge logs or binary files OOM parser/indexer | None | Hard byte limits before parsing/indexing; binary-file detection; streaming/line caps |
 | **15. Malicious Benchmark Fixtures** | Third-party benchmark tasks execute arbitrary host commands | Static markdown tasks only | Sandbox fixture execution; isolate working directories; reject unsanctioned network/destructive commands |
+
+## Controlled runtime security boundaries
+
+The embedding application, executor, strategy callbacks, authorized project root and permission callback are trusted. A callback is part of the host security decision and must check the current permission scope. Resource bytes, trace records, and structured tool outputs are untrusted data and never select executable code. The runtime supports registered read-only operations, with no automatic replay of underlying operations.
+
+Controlled reads verify path containment, reject existing symlink segments, compare file handle metadata around a bounded read and recheck authorization before returning. Cache entries are scoped to a runtime instance and the verified result of the current read. Cached content cannot establish authorization. Windows junction and reparse point behavior depends on what Node exposes. These portable checks reduce risk and cannot guarantee isolation from a process that can race filesystem or permission changes. Use a trusted root that other principals cannot mutate.
+
+Each instance admits up to 32 in-flight operations, with no internal queue. The default read ceiling is 4096 bytes. Cancellation and deadlines are cooperative. An injected executor that ignores its signal can occupy a slot until it settles. Cache and decision history are bounded by entry count. JavaScript heap use and multiple instances are outside a single instance's cap.
+
+Canonical telemetry requires an explicit source file and validated fields. The Codex importer selects event metadata and omits raw content. Thread identifiers are pseudonymized for correlation. Pseudonymization does not guarantee anonymity. Host-supplied canonical identifiers can still disclose sensitive information if callers encode it in them.
