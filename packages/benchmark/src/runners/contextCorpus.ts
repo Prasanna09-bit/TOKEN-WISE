@@ -1,3 +1,4 @@
+import { sharedOfflineReport } from "../reporters/offlineEvaluation.js";
 import fs from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
@@ -52,11 +53,13 @@ export function runContextCorpus(repositoryRoot: string) {
           const start = performance.now();
           const value = run();
           const duration_ms = performance.now() - start;
+          const validationStart = performance.now();
           const misses = missing(value.rows);
+          const validation_ms = performance.now() - validationStart;
           const files = new Set(value.rows.map(row => row.resource));
           const delivered = value.delivered ?? size(value.rows);
           return {
-            run_id: `${experiment_id}-${task.id}-${mode}`, mode, duration_ms,
+            run_id: `${experiment_id}-${task.id}-${mode}`, mode, duration_ms, validation_ms,
             recall: (task.evidence.length - misses.length) / task.evidence.length,
             required: task.evidence.length, missing: misses, complete: misses.length === 0,
             precision: files.size ? [...files].filter(file => relevant.has(file)).length / files.size : null,
@@ -69,10 +72,12 @@ export function runContextCorpus(repositoryRoot: string) {
         }
         const queryWords = new Set(words(task.query));
         const matches = (text: string) => words(text).some(word => queryWords.has(word));
+        let lexicalSnippets: Segment[] = [];
+        let structuralRanges: Segment[] = [];
         const result = [
           measure("full", () => ({ rows: full })),
           measure("lexical_files", () => ({ rows: full.filter(row => matches(row.text)) })),
-          measure("lexical_snippets", () => ({ rows: full.flatMap(row => {
+          measure("lexical_snippets", () => ({ rows: lexicalSnippets = full.flatMap(row => {
             const lines = row.text.split("\n");
             const indices = new Set<number>();
             for (const [line, text] of lines.entries()) {
@@ -90,12 +95,19 @@ export function runContextCorpus(repositoryRoot: string) {
             }
             return blocks.map(block => ({ resource: row.resource, text: block.join("\n") }));
           }) })),
-          measure("structural", () => ({ rows: rank(root, index, task.query).map(candidate => {
+          measure("structural", () => ({ rows: structuralRanges = rank(root, index, task.query).map(candidate => {
             const source = full.find(row => row.resource === candidate.resource)!;
             return { resource: candidate.resource, text: source.text.slice(candidate.start, candidate.end) };
           }) })),
         ];
         for (const budget of corpus.budgets) {
+          for (const [mode, candidates] of [["lexical-bounded", lexicalSnippets], ["structural-bounded", structuralRanges]] as const) {
+            result.push(measure(mode + "-" + budget, () => {
+              const rows: Segment[] = [];
+              for (const candidate of candidates) if (size([...rows, candidate]) <= budget) rows.push(candidate);
+              return { rows, budget };
+            }));
+          }
           result.push(measure(`legacy-${budget}`, () => {
             const old = pack(root, index, task.query, budget);
             return old.status === "ok" ? { rows: old.delivered.segments, delivered: old.bytes, budget }
@@ -111,7 +123,7 @@ export function runContextCorpus(repositoryRoot: string) {
           }));
         }
         const comparisons = result.filter(row => row.mode.startsWith("compact-")).flatMap(candidate =>
-          result.filter(base => ["full", "lexical_files", "lexical_snippets", "structural", candidate.mode.replace("compact", "legacy")].includes(base.mode))
+          result.filter(base => ["full", "lexical_files", "lexical_snippets", "structural", candidate.mode.replace("compact", "legacy"), candidate.mode.replace("compact", "lexical-bounded"), candidate.mode.replace("compact", "structural-bounded")].includes(base.mode))
             .map(base => ({ candidate: candidate.mode, baseline: base.mode,
               byte_delta: candidate.delivered - base.delivered, recall_delta: candidate.recall - base.recall,
               complete_evidence_preserved: candidate.complete && base.complete,
@@ -145,5 +157,11 @@ export function runContextCorpus(repositoryRoot: string) {
     }) };
   });
   return { schema_version: "benchmark.context_qualification.v1", experiment_id, fingerprint,
-    data_origin: "real_local", model_usage: null, billing: null, tasks, aggregate };
+    data_origin: "real_local", model_usage: null, billing: null, tasks, aggregate,
+    benchmark: sharedOfflineReport(experiment_id, fingerprint, "Context evidence qualification",
+      tasks.flatMap(task => task.result.map(row => ({
+        task_id: task.id, group_id: row.mode, run_id: row.run_id, duration_ms: row.duration_ms, validation_ms: row.validation_ms,
+        passed: row.complete, score: row.recall, evidence: (row.required - row.missing.length) + "/" + row.required + " evidence anchors retained",
+      }))), "node tools/tokenwise.mjs benchmark context --json", "retrieval evidence"),
+  };
 }
