@@ -15,8 +15,9 @@ export const OFFLINE_NOTICE =
   "OFFLINE FIXTURE VALIDATION — NOT EVIDENCE OF REAL MODEL OR AGENT PERFORMANCE.";
 
 export function buildBenchmarkReport(
-  execResult: ExperimentExecutionResult,
-  reproductionCommands: string[] = []
+  execResult: Omit<ExperimentExecutionResult, "tasks"> & { tasks: Array<{ task: { task_id: string; revision: string }; fixtureHash: string }> },
+  reproductionCommands: string[] = [],
+  evaluationKind?: string
 ): BenchmarkReport {
   const { experiment, configFingerprint, tasks, runs } = execResult;
 
@@ -55,7 +56,8 @@ export function buildBenchmarkReport(
 
   const limitations = [
     OFFLINE_NOTICE,
-    "Synthetic fixture runs replay predefined outputs and usage payloads to verify benchmark infrastructure.",
+    evaluationKind ? `Success refers only to offline ${evaluationKind} checks.` :
+      "Synthetic fixture runs replay predefined outputs and usage payloads to verify benchmark infrastructure.",
     "Static instruction footprint (~4 chars/token) is an estimate and is not equal to provider billing tokenization.",
     ...(experiment.repetitions === 1
       ? ["Single repetition per task/group: standard deviation and p90 require sample_count >= 2."]
