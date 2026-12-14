@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { runAdaptiveFixtures } from "../runners/adaptiveFixtures.js";
 import { runQualityFixtures } from "../runners/qualityFixtures.js";
 import { runContextCorpus } from "../runners/contextCorpus.js";
 import { execFileSync } from "node:child_process";
@@ -74,6 +75,7 @@ function printHelp(): void {
 Usage:
   tokenwise benchmark context [--json]
   tokenwise benchmark quality [--json]
+  tokenwise benchmark adaptive [--json]
   tokenwise benchmark list [--json]
   tokenwise benchmark validate [--experiment <relpath>] [--json]
   tokenwise benchmark run --mode fixture [--task <task-id>] [--experiment <relpath>] [--out-dir <dir>] [--json]
@@ -105,7 +107,7 @@ export async function runCli(argv: string[], cwd: string = process.cwd()): Promi
   }
 
   const commandFlags: Record<string, string[]> = {
-    quality: ["json"], context: ["json"], list: ["json"], validate: ["experiment", "json"], run: ["mode", "task", "experiment", "out-dir", "json"],
+    adaptive: ["json"], quality: ["json"], context: ["json"], list: ["json"], validate: ["experiment", "json"], run: ["mode", "task", "experiment", "out-dir", "json"],
     compare: ["report", "json"], report: ["report", "out"],
   };
   for (const [flag, value] of Object.entries(flags)) {
@@ -120,6 +122,11 @@ export async function runCli(argv: string[], cwd: string = process.cwd()): Promi
 
   const repoRoot = findRepoRoot(typeof flags.root === "string" ? flags.root : cwd);
   const defaultExpRel = "benchmarks/experiments/offline-baseline-vs-lite-and-full.json";
+
+  if (cmd === "adaptive") {
+    console.log(JSON.stringify(runAdaptiveFixtures(repoRoot), null, 2));
+    return 0;
+  }
 
   if (cmd === "quality") {
     console.log(JSON.stringify(runQualityFixtures(), null, 2));

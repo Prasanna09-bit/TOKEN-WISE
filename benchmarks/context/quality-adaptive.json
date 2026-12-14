@@ -1,0 +1,656 @@
+{
+  "schema_version": "quality.adaptive_fixture.v1",
+  "projects": [
+    {
+      "id": "access",
+      "files": {
+        "src/session.ts": "export interface Session { active: boolean; tenant: string }\nexport function requireSession(s: Session) { if (!s.active) throw Error(\"inactive session\"); return s; }",
+        "src/routes.ts": "import { requireSession } from \"./session.js\";\nexport function readInvoice(s, tenant) { requireSession(s); if (s.tenant !== tenant) throw Error(\"tenant mismatch\"); return \"invoice\"; }",
+        "src/index.ts": "export { readInvoice } from \"./routes.js\";",
+        "docs/access.md": "# Access\n\nInvoice access requires an active session. A valid session never grants cross-tenant access.\n\nPublic status needs no session.",
+        "test/mock.ts": "export function requireSession(fake) { return fake; }"
+      },
+      "cases": [
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-1",
+            "query": "Session tenant",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export interface Session"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export interface Session { active: boolean; tenant: string }"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-2",
+            "query": "readInvoice tenant",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function readInvoice"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function readInvoice(s, tenant) { requireSession(s); if (s.tenant !== tenant) throw Error(\"tenant mismatch\"); return \"invoice\"; }"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-3",
+            "query": "cross-tenant access",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Invoice access requires"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "Invoice access requires an active session. A valid session never grants cross-tenant access."
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-4",
+            "query": "requireSession",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function requireSession"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function requireSession(s: Session) { if (!s.active) throw Error(\"inactive session\"); return s; }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-5",
+            "query": "Public status",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Public status"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "Public status needs no session."
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-6",
+            "query": "readInvoice re-export",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export { readInvoice }"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export { readInvoice } from \"./routes.js\";"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-7",
+            "query": "tenant mismatch",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function readInvoice"
+            },
+            "budget_bytes": 155,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function readInvoice(s, tenant) { requireSession(s); if (s.tenant !== tenant) throw Error(\"tenant mismatch\"); return \"invoice\"; }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "access-8",
+            "query": "sessions policy",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Public status"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          }
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "files": {
+        "src/api.ts": "import { parseLimit } from \"./query.js\";\nexport function listRecords(request) { const limit = parseLimit(request.limit); return request.rows.slice(0, limit); }",
+        "src/query.ts": "export const DEFAULT_LIMIT = 25;\nexport function parseLimit(n) { if (n === undefined) return DEFAULT_LIMIT; if (!Number.isInteger(n) || n < 1 || n > 100) throw Error(\"invalid limit\"); return n; }",
+        "src/errors.ts": "export class ServiceError extends Error { constructor(message, status) { super(message); this.status = status; } }",
+        "src/internal.ts": "export function parseLimit(n) { return n ?? 1000; }",
+        "docs/contract.md": "# API contract\n\nList endpoints accept limits from 1 through 100. Missing limits default to 25.\n\nInvalid limits return a client error."
+      },
+      "cases": [
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-1",
+            "query": "DEFAULT_LIMIT",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export const DEFAULT_LIMIT"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export const DEFAULT_LIMIT = 25;"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-2",
+            "query": "ServiceError status",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export class ServiceError"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export class ServiceError extends Error { constructor(message, status) { super(message); this.status = status; } }"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-3",
+            "query": "List endpoints limits",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "List endpoints"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "List endpoints accept limits from 1 through 100. Missing limits default to 25."
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-4",
+            "query": "parseLimit",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function parseLimit"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function parseLimit(n) { if (n === undefined) return DEFAULT_LIMIT; if (!Number.isInteger(n) || n < 1 || n > 100) throw Error(\"invalid limit\"); return n; }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-5",
+            "query": "invalid limits",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Invalid limits"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "Invalid limits return a client error."
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-6",
+            "query": "listRecords query",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function listRecords"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function listRecords(request) { const limit = parseLimit(request.limit); return request.rows.slice(0, limit); }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-7",
+            "query": "import parseLimit",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "import { parseLimit }"
+            },
+            "budget_bytes": 170,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "import { parseLimit } from \"./query.js\";"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "service-8",
+            "query": "DEFAULT_LIMIT missing",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export const DEFAULT_LIMIT"
+            },
+            "budget_bytes": 300,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export const DEFAULT_LIMIT = 25;"
+          }
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "files": {
+        "jobs/queue.ts": "import { retryDelay } from \"./retry.js\";\nexport function schedule(job) { if (job.cancelled) return null; return retryDelay(job.attempt); }",
+        "jobs/retry.ts": "import type { Job } from \"./types.js\";\nexport function retryDelay(attempt: Job[\"attempt\"]) { return Math.min(30_000, 500 * 2 ** attempt); }",
+        "jobs/types.ts": "export interface Job { attempt: number; cancelled: boolean; key: string }",
+        "jobs/dead.ts": "export function sendToDeadLetter(error, attempts) { return attempts >= 5 ? { error } : null; }",
+        "docs/ops.md": "# Queue runbook\n\nAn interrupted lease can reappear. Do not retry jobs that were explicitly cancelled.\n\nInspect dead-letter entries before replaying."
+      },
+      "cases": [
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-1",
+            "query": "schedule cancelled",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function schedule"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function schedule(job) { if (job.cancelled) return null; return retryDelay(job.attempt); }"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-2",
+            "query": "Job attempt key",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export interface Job"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export interface Job { attempt: number; cancelled: boolean; key: string }"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-3",
+            "query": "dead letter attempts",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function sendToDeadLetter"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function sendToDeadLetter(error, attempts) { return attempts >= 5 ? { error } : null; }"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-4",
+            "query": "Inspect dead-letter",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Inspect dead-letter"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "Inspect dead-letter entries before replaying."
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-5",
+            "query": "interrupted lease cancelled",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "An interrupted lease"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "An interrupted lease can reappear. Do not retry jobs that were explicitly cancelled."
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-6",
+            "query": "retryDelay ceiling",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function retryDelay"
+            },
+            "budget_bytes": 155,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function retryDelay(attempt: Job[\"attempt\"]) { return Math.min(30_000, 500 * 2 ** attempt); }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-7",
+            "query": "retryDelay local dependency",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "import { retryDelay }"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "import { retryDelay } from \"./retry.js\";"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "worker-8",
+            "query": "dead letter replay",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Do not retry"
+            },
+            "budget_bytes": 150,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          }
+        }
+      ]
+    },
+    {
+      "id": "configuration",
+      "files": {
+        "config/app.ts": "import { defaults } from \"./defaults.js\";\nexport function loadConfig(raw) { if (raw.debug && raw.production) throw Error(\"debug forbidden\"); return { ...defaults, ...raw }; }",
+        "config/defaults.ts": "export const defaults = { port: 8080, debug: false };",
+        "config/environment.json": "{\"region\":\"local\",\"timeoutMs\":1500}",
+        "lib/format.ts": "export function formatName(value) { return value.trim().toLowerCase(); }",
+        "lib/legacy.ts": "export function formatName(value) { return value.trim().toUpperCase(); }",
+        "docs/operator.md": "# Operator handbook\n\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nUse the operator dashboard to monitor active background services.\nRead-only mode permits viewing but never configuration changes.\n\nOperator keyboard shortcuts are disabled while editing settings."
+      },
+      "cases": [
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-1",
+            "query": "region timeoutMs",
+            "selector": {
+              "kind": "json_field",
+              "key": "timeoutMs"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": 1500
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-2",
+            "query": "region environment",
+            "selector": {
+              "kind": "json_field",
+              "key": "region"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "local"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-3",
+            "query": "defaults port",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export const defaults"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export const defaults = { port: 8080, debug: false };"
+          }
+        },
+        {
+          "split": "development",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-4",
+            "query": "formatName",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function formatName"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function formatName(value) { return value.trim().toLowerCase(); }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-5",
+            "query": "loadConfig production",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "export function loadConfig"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "export function loadConfig(raw) { if (raw.debug && raw.production) throw Error(\"debug forbidden\"); return { ...defaults, ...raw }; }"
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-6",
+            "query": "operator read-only changes",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Read-only mode"
+            },
+            "budget_bytes": 350,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "Read-only mode permits viewing but never configuration changes."
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-7",
+            "query": "keyboard shortcuts editing",
+            "selector": {
+              "kind": "source_line",
+              "prefix": "Operator keyboard"
+            },
+            "budget_bytes": 550,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "Operator keyboard shortcuts are disabled while editing settings."
+          }
+        },
+        {
+          "split": "held_out",
+          "task": {
+            "schema_version": "quality.contract.v1",
+            "id": "configuration-8",
+            "query": "region local",
+            "selector": {
+              "kind": "json_field",
+              "key": "region"
+            },
+            "budget_bytes": 150,
+            "recovery_bytes": 500,
+            "max_attempts": 2,
+            "timeout_ms": 10000
+          },
+          "expected": {
+            "value": "local"
+          }
+        }
+      ]
+    }
+  ]
+}
