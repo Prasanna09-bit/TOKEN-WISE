@@ -1,8 +1,8 @@
 # TokenWise — Development State
 
-**Last Updated:** 2026-12-12  
-**Current Phase:** Phase 0 — Repository Foundation & Technical Audit (**Complete — Awaiting Phase 1 Authorization**)  
-**Repository Revision Base:** `a104c48b610739420b811e75c4b31010793dc160` (`main`)
+**Last Updated:** 2026-12-14
+**Current phase:** Phase 6.5 Stage 1 foundation audit. The Phase 0 notes below are historical.
+**Audited baseline:** 643e0e9 on feat/phase-6-adaptive-learning. See the [Stage 1 audit](qualification/PHASE_6_5_STAGE_1_AUDIT.md).
 
 ---
 
@@ -72,3 +72,11 @@ See the [Phase 2 telemetry handoff](PHASE_2_TELEMETRY.md) for supported local wo
 See the [Phase 3 controlled runtime](PHASE_3_RUNTIME.md) for reproduction and remaining work.
 
 See the [Phase 3.5 hardening report](PHASE_3_5_HARDENING.md) for the controlled executor and remaining acceptance gaps.
+
+## Phase 6.5 Stage 2
+
+The offline technical qualification and its component dispositions are recorded in the [Stage 2 report](qualification/PHASE_6_5_STAGE_2_QUALIFICATION.md). Phase 7 and actual-agent execution remain gated. Stage 3 requires separate scope and usage authorization.
+
+## Phase 6.5 Stage 3
+
+Final qualification is blocked on actual authorized agent evidence, clean-install verification, publication and remote CI. See the [final qualification report](qualification/PHASE_6_5_FINAL_REPORT.md).

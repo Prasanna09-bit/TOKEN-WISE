@@ -21,7 +21,7 @@ tags:
   - rag
   - agent-skills
 compatibility:
-  - any MCP-compatible agent
+  - hosts that support loading and following skill instructions
   - any LLM-powered agent
 dependencies: []
 ---

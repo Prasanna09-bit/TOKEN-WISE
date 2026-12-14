@@ -1,3 +1,4 @@
+import { computeSha256 } from "../security/guards.js";
 import { z } from "zod";
 import { QualityStrategy } from "../quality/engine.js";
 import { MetricValueSchema } from "../schemas/provenance.js";
@@ -104,4 +105,31 @@ export function selectStrategy(raw: z.input<typeof Policy>, features: Features, 
   return { selected: fallback, recommendation, profiles, reason: recommendation
     ? "Advisory only: strategy cleared the sample and quality gates"
     : fallback ? "Configured reference retained; no qualified advisory change" : "No configured strategy is currently eligible" };
+}
+
+
+const snapshotSchema = z.object({
+  schema_version: z.literal("strategy.snapshot.v1"),
+  project: id,
+  policy: Policy,
+  records: z.array(EvaluationRecord).max(512),
+  checksum: z.string().regex(/^[a-f0-9]{64}$/),
+}).strict();
+
+export function freezePolicy(project: string, rawPolicy: z.input<typeof Policy>, history: EvidenceHistory) {
+  const records = history.snapshot().filter(row => row.project === project && row.origin === "deterministic_fixture");
+  const body = { schema_version: "strategy.snapshot.v1" as const, project: id.parse(project), policy: Policy.parse(rawPolicy), records };
+  return snapshotSchema.parse({ ...body, checksum: computeSha256(JSON.stringify(body)) });
+}
+
+export function restorePolicy(raw: unknown, project: string, authorized: boolean) {
+  if (!authorized) throw new Error("Policy restoration authorization denied");
+  const { checksum, ...body } = snapshotSchema.parse(raw);
+  if (computeSha256(JSON.stringify(body)) !== checksum) throw new Error("Policy snapshot checksum mismatch");
+  if (body.project !== project || body.records.some(row => row.project !== project || row.origin !== "deterministic_fixture")) {
+    throw new Error("Policy snapshot scope mismatch");
+  }
+  const history = new EvidenceHistory();
+  for (const row of body.records) if (!history.append(row)) throw new Error("Duplicate snapshot outcome");
+  return { policy: body.policy, records: history.snapshot() };
 }

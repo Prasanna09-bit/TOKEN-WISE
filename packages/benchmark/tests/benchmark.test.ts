@@ -34,6 +34,7 @@ test("usage does not double-count cached or reasoning tokens or duplicated event
   assert.equal(usage.cached_read_tokens.value, 5);
   assert.equal(usage.reasoning_tokens.value, 3);
   assert.equal(usage.deduplicated_event_count, 1);
+  assert.throws(() => normalizeUsageEvents([event, { ...event, provider_cost_usd: 0.01 }]), /Conflicting usage event identity/);
   assert.equal(usage.origin, "synthetic_fixture");
   assert.equal(usage.provider_cost_usd.value, null);
 });

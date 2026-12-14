@@ -4,7 +4,7 @@ import { performance } from "node:perf_hooks";
 import { z } from "zod";
 import { TaskContract, TaskOutput } from "../quality/contracts.js";
 import { assessQuality, QualityStrategy } from "../quality/engine.js";
-import { EvidenceHistory, EvaluationRecord, selectStrategy, strategyCapabilities, taskFeatures } from "../learning/policy.js";
+import { EvidenceHistory, EvaluationRecord, freezePolicy, restorePolicy, selectStrategy, strategyCapabilities, taskFeatures } from "../learning/policy.js";
 import { cleanupIsolatedWorkspace, computeSha256, createIsolatedWorkspace, readJsonFileSafely, resolveSafeSubpath } from "../security/guards.js";
 
 const corpusSchema = z.object({
@@ -62,12 +62,12 @@ export function runAdaptiveFixtures(repoRoot: string) {
         for (const outcome of outcomes) history.append(outcome);
         rows.push({ task_id: fixture.task.id, split: fixture.split, outcomes, advisory: null, selection_ms: null });
       }
-      const frozen = history.snapshot().filter(row => row.project === project.id);
+      const frozen = restorePolicy(freezePolicy(project.id, policy, history), project.id, true);
       for (const fixture of project.cases.filter(row => row.split === "held_out")) {
         if (seen.has(fixture.task.id)) throw new Error("Duplicate quality task ID");
         seen.add(fixture.task.id);
         const started = performance.now();
-        const advisory = selectStrategy(policy, taskFeatures(fixture.task), frozen, project.id, QualityStrategy.options, true);
+        const advisory = selectStrategy(frozen.policy, taskFeatures(fixture.task), frozen.records, project.id, QualityStrategy.options, true);
         const selection_ms = performance.now() - started;
         const outcomes = QualityStrategy.options.map(strategy => run(fixture, strategy));
         rows.push({ task_id: fixture.task.id, split: fixture.split, outcomes, advisory, selection_ms });

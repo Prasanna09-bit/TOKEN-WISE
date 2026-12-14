@@ -48,3 +48,23 @@ test("qualified advice stays advisory and cannot override current scope or strat
   assert.equal(selectStrategy(policy, features, snapshot, "project", ["lexical"], false).selected, null);
   assert.equal(selectStrategy(policy, features, snapshot, "project", ["lexical"], true).recommendation, "lexical");
 });
+
+test("policy snapshot independently matches the 5/5 Wilson bound and rollback stays authorized", async () => {
+  const { freezePolicy, restorePolicy } = await import("../src/learning/policy.js");
+  const history = new EvidenceHistory();
+  for (let i = 0; i < 5; i++) history.append({ ...base, attempt_id: "verified-" + i });
+  history.append({ ...base, project: "different-project" });
+  const frozen = freezePolicy("project", policy, history);
+  history.append({ ...base, attempt_id: "new", outcome: "failed" });
+  const restored = restorePolicy(frozen, "project", true);
+  const original = selectStrategy(policy, features, frozen.records, "project", ["lexical"], true);
+  const decision = selectStrategy(restored.policy, features, restored.records, "project", ["lexical"], true);
+  assert.deepEqual(decision, original);
+  assert.equal(restored.records.length, 5);
+  assert.ok(Math.abs(decision.profiles[0]!.lower_bound! - 5 / (5 + 1.96 ** 2)) < 1e-12);
+  assert.throws(() => restorePolicy(frozen, "project", false), /authorization/);
+  assert.throws(() => restorePolicy(frozen, "different-project", true), /scope/);
+  assert.throws(() => restorePolicy({ ...frozen, checksum: "0".repeat(64) }, "project", true), /checksum/);
+  assert.throws(() => restorePolicy({ ...frozen, schema_version: "strategy.snapshot.v9" }, "project", true));
+  assert.equal(selectStrategy(restored.policy, features, restored.records, "project", ["structural"], true).selected, null);
+});

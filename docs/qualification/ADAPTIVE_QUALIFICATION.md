@@ -1,0 +1,7 @@
+# Stage 2 adaptive qualification
+
+The current advisory policy retains an explicitly eligible configured reference. Existing tests verify cold start, low samples, duplicate and conflicting outcomes, project and origin isolation, and refusal under revoked authorization. A separate calculation uses the closed form for a 5-of-5 Wilson lower endpoint, 5 / (5 + 1.96²), approximately 0.5655. The implementation agrees to floating-point tolerance.
+
+Added bounded in-memory snapshots record version, project, policy, deterministic fixture records and a checksum. Restore rejects unsupported versions, corruption, duplicate outcomes and cross-project or unauthorized use. A restored advisory reproduces the prior record set and decision, even after newer history has been recorded. Current authorization and eligible strategies are still supplied on every selection. The checksum detects accidental changes; it is not a signature. Persistent storage, authenticated snapshot exchange and automatic execution remain outside scope. The adaptive runner now uses the bounded snapshot path for the project's frozen development records.
+
+The historical 32-task corpus has 16 development tasks and 16 internal held-out tasks. Held-out records are never added to the development snapshot. Advisory and lexical both pass 9 of 14 evaluable held-out tasks with 2848 delivered bytes across 16 attempts. The two no-oracle cases remain unavailable. Compact recovery passes 10 of 14 at 5918 total bytes. Keep observe/fixed execution enabled and advisory experimental. VD-008 and VD-009 remain open.
