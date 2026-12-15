@@ -91,3 +91,23 @@ These criteria correspond to the verification-debt closure brief.
 | AC30 | Blocked | Git metadata read-only; GitHub DNS unavailable |
 | AC31 | Verified | No Phase 7 changes |
 | AC32 | Verified | Final readiness remains blocked |
+
+## C2 preflight update
+
+See [C2 qualification](PHASE_6_5_C2_REAL_TELEMETRY.md) for the individual C2 criteria and the updated evidence on C1.
+
+## C1/C2 continuation
+
+C2 AC01 remains blocked because copy mode did not complete a clean installation. AC04 is verified by explicit owner approval for one invocation after C1 clears. Historical criterion statuses remain unchanged.
+
+## C1 final verification
+
+The exact published head, equivalent CI checkout tree, hosted clean installations and three successful job conclusions satisfy C1. VD-003 and VD-004 are verified. This does not close C2 telemetry evidence. See [C1 evidence](PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md).
+
+## C2 execution result
+
+C1 and authorization are verified. The single authorized invocation failed at startup and actual reconciliation remains blocked. See the [current 20 criteria](PHASE_6_5_C2_REAL_TELEMETRY.md#authorized-execution-result).
+
+## C2 final verification
+
+The actual Codex capture passed independent usage reconciliation and scoped privacy checks. VD-002 is verified. See the [final 20 C2 criteria](PHASE_6_5_C2_REAL_TELEMETRY.md#final-actual-evidence).

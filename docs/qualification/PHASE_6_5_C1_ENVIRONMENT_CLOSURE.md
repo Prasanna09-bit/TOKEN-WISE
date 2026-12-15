@@ -110,3 +110,51 @@ pnpm run benchmark:test
 node --test tests/tokenwise.test.mjs
 node tools/tokenwise.mjs validate . --repo
 ```
+
+## C2 preflight update
+
+C2 recheck verified the published head, main-targeted PR 5 and all three job conclusions on run 49289548023. The published head and PR merge commit have identical tree 846eaaebbd2d9cbfcaacb9b7b9753bc04a9be12f. Log access returned HTTP 403. Two clean Windows archives of the exact head reached npm, passed lockfile checks, and exited 1 during package import with access denied. The earlier owner transcript installed in the main checkout. Final clean-install evidence remains open.
+
+## Explicit copy-mode continuation
+
+Two fresh archives of exact commit `ffc675748d5bd3a28ff15e189d1b060635f18855` had no root or benchmark workspace node_modules. Each used its own empty package store. pnpm 12.8.1 reached the registry, passed supply-chain checks for four locked entries, and reported the lockfile up to date. The archive lockfile SHA-256 was `3161b66add7e688bbdcaeb8c43ec3ce88e3c6136c30322b9290a68938249549a` before and after each attempt.
+
+| Configuration | Exit | Exact failing operation |
+|---|---:|---|
+| `pnpm.cmd install --frozen-lockfile --store-dir <isolated-store> --package-import-method=copy` | 1 | Windows error 5 creating the link at `checkout/node_modules/.pnpm/@types+node@22.20.8/node_modules/undici-types` to `checkout/node_modules/.pnpm/undici-types@6.21.0/node_modules/undici-types` |
+| Same flags plus `--node-linker=hoisted` | 1 | Windows error 5 creating the link at `checkout/node_modules/@tokenwise/benchmark` to `checkout/packages/benchmark` |
+
+pnpm confirmed copy mode was active. Neither install completed, so the clean build and test commands did not run. The previous installed-dependency and CI results remain valid in their original scope. No new owner transcript or CI job logs accompanied this continuation. Run 49289548023, its three successful jobs, PR head and the identical PR merge tree remain documented above. The actual job checkout SHA and step-level log evidence remain unavailable. VD-003 and VD-004 remain blocked. Provide the Windows clean-install transcript from a session that permits those link operations and the Windows and Ubuntu Actions job logs, including checkout and test summaries.
+
+## Final C1 evidence closure
+
+**C1 VERIFIED — READY FOR C2**
+
+The local qualification head and published head are `ffc675748d5bd3a28ff15e189d1b060635f18855`. For [PR #5](https://github.com/Prasanna09-bit/TOKEN-WISE/pull/5), [run 49289548023](https://github.com/Prasanna09-bit/TOKEN-WISE/actions/runs/49289548023) tested merge commit `eda2284d37afc33e64cefb205acfd3196e63c3d0` with base `4855958888f9bf552df23029b4788c759ee13355`. Local Git confirms both parents, tree `846eaaebbd2d9cbfcaacb9b7b9753bc04a9be12f` on both revisions, and an empty tracked diff. The two commit identities differ.
+
+The supplied Ubuntu job log was reviewed. Windows counts and environment details come from the owner's supplied summary. The earlier session independently verified all three successful job conclusions, the published head and PR metadata. The earlier direct job-log request returned HTTP 403. No raw Windows log was independently retrieved or reviewed here.
+
+| Check | Windows | Ubuntu |
+|---|---|---|
+| Runner | Windows Server 2025 | Ubuntu 26.04.1 LTS |
+| Node / pnpm | 24.23.0 / 12.8.1 | 24.22.3 / 12.8.1 |
+| Fresh frozen install | Passed, 4 downloaded and 0 reused | Passed, supply-chain policy passed, 4 downloaded and 0 reused |
+| Typecheck and compilation | Passed | Passed |
+| Repository / legacy / benchmark | 17 / 9 / 46 passed | 17 / 9 / 46 passed |
+| Failures / skips | 0 / 0, symlink passed | 0 / 0, symlink passed |
+| Offline fixture executions | 42 | 42 |
+
+The hosted Windows and Ubuntu jobs establish clean-install reproducibility for this tracked tree. The earlier managed Windows symlink and package import failures remain valid observations for that environment. No claims about real-agent outcomes follow from the fixture runs. The recorded offline token reduction remains 0%.
+
+VD-003 and VD-004 move from BLOCKED to VERIFIED. The debt distribution moves from 2 verified, 4 partial, and 5 blocked to 4 verified, 4 partial, and 3 blocked. Historical traceability moves from 124 verified, 198 partial, 23 blocked, and 2 not implemented to 126 verified, 198 partial, 21 blocked, and 2 not implemented. Only the two explicit installation criteria changed. Phase-specific publication criteria require their own supporting evidence.
+
+Changed records cover this report, the final report, reproducibility report, final and historical matrices, debt register, development state, C2 prerequisite status and associated JSON records. Repository validator passed 17 checks and the diff passed whitespace checks. This checkpoint makes no runtime or dependency changes. No model execution, PR merge or Phase 7 work occurred.
+
+Documentation commit pending. The focused staging command exited 128 because the managed session could not create .git/index.lock. In a writable PowerShell checkout, run:
+
+```powershell
+git add -- docs/DEVELOPMENT_STATE.md docs/qualification/FINAL_VERIFICATION_MATRIX.md docs/qualification/PHASE_0_TO_6_TRACEABILITY.md docs/qualification/PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md docs/qualification/PHASE_6_5_FINAL_REPORT.md docs/qualification/REPRODUCIBILITY_REPORT.md docs/qualification/VERIFICATION_DEBT_REGISTER.md docs/qualification/phase-0-to-6-traceability.json docs/qualification/verification-debt.json docs/qualification/PHASE_6_5_C2_REAL_TELEMETRY.md docs/qualification/c2-reconciliation.json
+git diff --cached --check
+git diff --cached
+git commit -m "docs(qualification): close C1 reproducibility and CI evidence"
+```

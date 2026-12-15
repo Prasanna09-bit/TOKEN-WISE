@@ -80,3 +80,19 @@ The offline technical qualification and its component dispositions are recorded 
 ## Phase 6.5 Stage 3
 
 Final qualification is blocked on actual authorized agent evidence, clean-install verification, publication and remote CI. See the [final qualification report](qualification/PHASE_6_5_FINAL_REPORT.md).
+
+## C2 preflight update
+
+Phase 6.5 C2 preflight is recorded in the [C2 qualification report](qualification/PHASE_6_5_C2_REAL_TELEMETRY.md). Actual Codex execution awaits prerequisites and explicit approval.
+
+## C1 final closure
+
+VD-003 and VD-004 are verified. [C1 evidence](qualification/PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md) records fresh hosted Windows and Ubuntu installs and the equivalent head and CI-tested merge trees. C2 execution awaits instructions. Phase 7 remains frozen.
+
+## C2 execution result
+
+One authorized Codex invocation failed before it produced JSONL. VD-002 remains blocked. See [C2 execution](qualification/PHASE_6_5_C2_REAL_TELEMETRY.md).
+
+## C2 final closure
+
+C2 is verified for the supported actual Codex capture. VD-002 is closed. See [C2 qualification](qualification/PHASE_6_5_C2_REAL_TELEMETRY.md). C3 and Phase 7 await separate direction.

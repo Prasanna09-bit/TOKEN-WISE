@@ -309,7 +309,7 @@ Details including commands, severity, implementation locations and closure actio
 | 4.5 | AC22 | Context benchmark integrates with existing orchestration. | Partial | PARTIAL | VD-009 |
 | 4.5 | AC23 | Existing telemetry and accounting remain consistent. | Passed | PARTIAL | VD-005 |
 | 4.5 | AC24 | Security and regression tests pass. | Passed | PARTIAL | VD-006 |
-| 4.5 | AC25 | Installation reproducibility is verified or explicitly blocked. | Blocked | BLOCKED | VD-003 |
+| 4.5 | AC25 | Installation reproducibility is verified or explicitly blocked. | Blocked | VERIFIED | VD-003 |
 | 4.5 | AC26 | Machine-readable and human-readable reports are generated. | Passed | PARTIAL | VD-009 |
 | 4.5 | AC27 | No unsupported token or monetary savings claims are introduced. | Passed | PARTIAL | VD-005 |
 | 4.5 | AC28 | Documentation accurately describes remaining limitations. | Passed | PARTIAL | VD-009 |
@@ -335,20 +335,20 @@ Details including commands, severity, implementation locations and closure actio
 | 4.5-final | AC18 | Negative and unsuccessful results are retained. | Passed | VERIFIED | VD-009 |
 | 4.5-final | AC19 | Held-out aggregate results are reported separately. | Passed | VERIFIED | VD-007 |
 | 4.5-final | AC20 | Existing security and regression tests pass. | Passed | VERIFIED | VD-006 |
-| 4.5-final | AC21 | Installation is verified or explicitly blocked. | Blocked | BLOCKED | VD-003 |
+| 4.5-final | AC21 | Installation is verified or explicitly blocked. | Blocked | VERIFIED | VD-003 |
 | 4.5-final | AC22 | No unsupported model-token or monetary savings claims are introduced. | Passed | PARTIAL | VD-005 |
 | 4.5-final | AC23 | Machine-readable and human-readable reports are generated. | Passed | PARTIAL | VD-009 |
 | 4.5-final | AC24 | Verified changes are committed and published when permissions allow. | Blocked | BLOCKED | VD-004 |
 | 4.5-final | AC25 | Phase 5 and later functionality remains untouched. | Passed | PARTIAL | VD-009 |
 | 3.5B | AC01 | Existing tests pass. | Passed locally | VERIFIED | VD-009 |
-| 3.5B | AC02 | At least one documented native agent trace format is supported. | Documented Codex exec JSONL subset implemented | PARTIAL | VD-002 |
-| 3.5B | AC03 | Adapter format assumptions are verified. | Verified against upstream docs and event types. Installed CLI verified via version and help. Real capture remains unverified. | PARTIAL | VD-009 |
+| 3.5B | AC02 | At least one documented native agent trace format is supported. | Documented Codex exec JSONL subset implemented | VERIFIED | VD-002 |
+| 3.5B | AC03 | Adapter format assumptions are verified. | Verified against upstream docs and event types. Installed CLI verified via version and help. Real capture remains unverified. | VERIFIED | VD-009 |
 | 3.5B | AC04 | Canonical normalization works. | Passed in synthetic regression tests | VERIFIED | VD-009 |
 | 3.5B | AC05 | Usage accounting avoids double-counting. | Passed in synthetic regression tests | VERIFIED | VD-005 |
 | 3.5B | AC06 | Missing measurements remain unavailable. | Passed in synthetic regression tests | VERIFIED | VD-009 |
 | 3.5B | AC07 | Sensitive raw trace content is not persisted by default. | Passed in synthetic regression tests | VERIFIED | VD-009 |
 | 3.5B | AC08 | Regression tests cover supported and malformed inputs. | Passed in synthetic regression tests | VERIFIED | VD-009 |
-| 3.5B | AC09 | A real authorized trace is successfully imported, or the requirement is explicitly blocked. | Blocked, no authorized real trace available | BLOCKED | VD-002 |
+| 3.5B | AC09 | A real authorized trace is successfully imported, or the requirement is explicitly blocked. | Blocked, no authorized real trace available | VERIFIED | VD-002 |
 | 3.5B | AC10 | Documentation accurately describes supported capabilities. | Passed, format and limitations documented | PARTIAL | VD-009 |
 | 3.5B | AC11 | Relevant changes are committed and pushed when permissions allow. | Blocked where local Git metadata or network access is denied | BLOCKED | VD-004 |
 | 0 | Unavailable | Unavailable | Unavailable | BLOCKED | VD-010 |
@@ -361,3 +361,19 @@ The Stage 1 statuses above are preserved. For current evidence, see the [Stage 2
 ## Stage 3 reassessment
 
 Before and after, 347 entries remain: 124 verified, 198 partial, 23 blocked, and 2 not implemented. The 23 blocked include the two unavailable original lists (Phase 0 and 3.5A), so there are 345 recovered criteria. No status changed. See the Stage 3 evidence annotations in [the machine-readable record](phase-0-to-6-traceability.json).
+
+## C2 preflight update
+
+Phase 3.5B actual telemetry compatibility remains blocked. C2 added local preflight and fixture regression evidence without promoting historical statuses.
+
+## C1 final reassessment
+
+The exact published and CI-tested trees match. Only Phase 4.5 AC25 and Phase 4.5-final AC21 move from BLOCKED to VERIFIED on hosted clean-install evidence. Across 347 entries, the new counts are 126 verified, 198 partial, 21 blocked and 2 not implemented. Earlier counts remain above as a historical snapshot.
+
+## C2 execution result
+
+The approved invocation emitted no telemetry. Phase 3.5B actual-agent compatibility remains blocked, with historical counts unchanged.
+
+## C2 final reassessment
+
+Phase 3.5B AC02, AC03 and AC09 are VERIFIED for the tested Codex CLI 0.177.3 JSONL format and [actual authorized capture](ACTUAL_TELEMETRY_RECONCILIATION.md). Counts across 347 entries are 129 verified, 196 partial, 20 blocked and 2 not implemented. Prior totals above are historical.

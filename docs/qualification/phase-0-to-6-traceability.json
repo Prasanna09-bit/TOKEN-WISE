@@ -7738,14 +7738,19 @@
       "reproduction_command": "pnpm.cmd run benchmark:test",
       "evidence": "External authorization, fresh installation, or Git/remote evidence unavailable as applicable.",
       "evidence_type": "Unavailable",
-      "audit_result": "BLOCKED",
+      "audit_result": "VERIFIED",
       "limitations": "Windows managed workspace. See original criterion and linked debt for wider scope.",
       "closure_action": "Install from trusted reachable registry with frozen lockfile in a clean checkout, then run Windows and Linux CI",
       "dependencies": [
         "VD-003"
       ],
       "severity": "P1",
-      "mandatory_for_declared_scope": true
+      "mandatory_for_declared_scope": true,
+      "c1": {
+        "new_status": "VERIFIED",
+        "previous_status": "BLOCKED",
+        "evidence": "Run 49289548023, equivalent tracked tree, Windows and Ubuntu frozen installations"
+      }
     },
     {
       "phase": "4.5",
@@ -8369,14 +8374,19 @@
       "reproduction_command": "node tools/tokenwise.mjs benchmark context --json",
       "evidence": "External authorization, fresh installation, or Git/remote evidence unavailable as applicable.",
       "evidence_type": "Unavailable",
-      "audit_result": "BLOCKED",
+      "audit_result": "VERIFIED",
       "limitations": "Windows managed workspace. See original criterion and linked debt for wider scope.",
       "closure_action": "Install from trusted reachable registry with frozen lockfile in a clean checkout, then run Windows and Linux CI",
       "dependencies": [
         "VD-003"
       ],
       "severity": "P1",
-      "mandatory_for_declared_scope": true
+      "mandatory_for_declared_scope": true,
+      "c1": {
+        "new_status": "VERIFIED",
+        "previous_status": "BLOCKED",
+        "evidence": "Run 49289548023, equivalent tracked tree, Windows and Ubuntu frozen installations"
+      }
     },
     {
       "phase": "4.5-final",
@@ -8514,14 +8524,19 @@
       "reproduction_command": "node tools/tokenwise.mjs inspect benchmarks/telemetry/codex-exec.synthetic.jsonl --adapter codex --synthetic --format json",
       "evidence": "Relevant component/suite inspected; aggregate suite success and historical report do not close all required edge cases.",
       "evidence_type": "Source inspection and inherited report",
-      "audit_result": "PARTIAL",
+      "audit_result": "VERIFIED",
       "limitations": "Windows managed workspace. See original criterion and linked debt for wider scope.",
       "closure_action": "Supply one authorized existing capture and independently reconcile turn totals and filtered fields",
       "dependencies": [
         "VD-002"
       ],
       "severity": "P1",
-      "mandatory_for_declared_scope": true
+      "mandatory_for_declared_scope": true,
+      "c2": {
+        "new_status": "VERIFIED",
+        "previous_status": "PARTIAL",
+        "evidence": "Actual Codex CLI 0.177.3 capture and reconciliation"
+      }
     },
     {
       "phase": "3.5B",
@@ -8538,14 +8553,19 @@
       "reproduction_command": "node tools/tokenwise.mjs inspect benchmarks/telemetry/codex-exec.synthetic.jsonl --adapter codex --synthetic --format json",
       "evidence": "Relevant component/suite inspected; aggregate suite success and historical report do not close all required edge cases.",
       "evidence_type": "Source inspection and inherited report",
-      "audit_result": "PARTIAL",
+      "audit_result": "VERIFIED",
       "limitations": "Windows managed workspace. See original criterion and linked debt for wider scope.",
       "closure_action": "Owner reviews historical criteria and explicitly sets supported release scope before qualification",
       "dependencies": [
         "VD-009"
       ],
       "severity": "P2",
-      "mandatory_for_declared_scope": true
+      "mandatory_for_declared_scope": true,
+      "c2": {
+        "new_status": "VERIFIED",
+        "previous_status": "PARTIAL",
+        "evidence": "Actual Codex CLI 0.177.3 capture and reconciliation"
+      }
     },
     {
       "phase": "3.5B",
@@ -8682,14 +8702,19 @@
       "reproduction_command": "node tools/tokenwise.mjs inspect benchmarks/telemetry/codex-exec.synthetic.jsonl --adapter codex --synthetic --format json",
       "evidence": "External authorization, fresh installation, or Git/remote evidence unavailable as applicable.",
       "evidence_type": "Unavailable",
-      "audit_result": "BLOCKED",
+      "audit_result": "VERIFIED",
       "limitations": "Windows managed workspace. See original criterion and linked debt for wider scope.",
       "closure_action": "Supply one authorized existing capture and independently reconcile turn totals and filtered fields",
       "dependencies": [
         "VD-002"
       ],
       "severity": "P1",
-      "mandatory_for_declared_scope": true
+      "mandatory_for_declared_scope": true,
+      "c2": {
+        "new_status": "VERIFIED",
+        "previous_status": "BLOCKED",
+        "evidence": "Actual Codex CLI 0.177.3 capture and reconciliation"
+      }
     },
     {
       "phase": "3.5B",

@@ -26,3 +26,15 @@ The smallest offline surface supported by the evidence is explicit inspection, d
 ## Revised progress summary
 
 11 initial debt items, 2 previously verified, 0 newly closed, 4 partial and 5 blocked. No confirmed critical defect discovered or corrected. Historical counts before and after are 124 verified, 198 partial, 23 blocked including two missing lists, and 2 not implemented. Owner-approved exclusions: 0. Actual executions and independently validated actual outcomes: 0. Reconciliation and effectiveness evidence remain unavailable. Clean installation and revision-matched remote CI remain blocked.
+
+## C1 final evidence
+
+VD-003 and VD-004 are verified for the qualification tree. The updated debt distribution is 4 verified, 4 partial, and 3 blocked. Historical totals are 126 verified, 198 partial, 21 blocked, and 2 not implemented. The overall Phase 6.5 gate still requires actual-agent evidence. See [C1 closure](PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md).
+
+## C2 execution result
+
+The one authorized Codex invocation failed at initialization. Actual telemetry verification and VD-002 remain blocked. C1 evidence remains verified. See [C2 execution](PHASE_6_5_C2_REAL_TELEMETRY.md).
+
+## C2 actual telemetry evidence
+
+VD-002 is verified after actual capture reconciliation and scoped privacy checks. Debt stands at 5 verified, 4 partial and 2 blocked. Historical status counts are 129 verified, 196 partial, 20 blocked and 2 not implemented. Actual optimization effectiveness remains unverified. See [C2 final evidence](PHASE_6_5_C2_REAL_TELEMETRY.md).

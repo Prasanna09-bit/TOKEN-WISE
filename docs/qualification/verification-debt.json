@@ -22,45 +22,64 @@
       "severity": "P1",
       "phases": "2,3.5B",
       "requirement": "Codex trace compatibility in a supported real capture",
-      "existing_evidence": "Documented subset and sanitized synthetic CLI fixture",
-      "missing_evidence": "Actual authorized Codex exec JSONL sample",
-      "technical_impact": "Adapter coverage remains synthetic; private contents must remain local",
+      "existing_evidence": "Authorized actual Codex CLI 0.177.3 capture reconciled independently and privacy checked",
+      "missing_evidence": "None within the tested capture scope",
+      "technical_impact": "Actual supported turn usage maps exactly to the canonical report",
       "security_impact": "No independent security claim is closed by this item.",
-      "product_impact": "Adapter coverage remains synthetic; private contents must remain local",
+      "product_impact": "Measured turn reconciliation qualified for the tested format",
       "closure": "Supply one authorized existing capture and independently reconcile turn totals and filtered fields",
       "authorization": "Explicit trace file authorization",
       "dependencies": "None",
-      "status": "BLOCKED"
+      "status": "VERIFIED",
+      "historical_pre_c2": {
+        "existing_evidence": "Documented subset and sanitized synthetic CLI fixture",
+        "missing_evidence": "Actual authorized Codex exec JSONL sample",
+        "status": "BLOCKED",
+        "technical_impact": "Adapter coverage remains synthetic; private contents must remain local",
+        "product_impact": "Adapter coverage remains synthetic; private contents must remain local"
+      }
     },
     {
       "id": "VD-003",
       "severity": "P1",
       "phases": "0–6",
       "requirement": "Fresh dependency installation and platform reproducibility",
-      "existing_evidence": "Installed Windows build, tests; isolated committed archive",
-      "missing_evidence": "Frozen install blocked by missing @types/node mirror metadata",
-      "technical_impact": "Release/install reproducibility and Linux behavior remain unverified",
+      "existing_evidence": "Fresh frozen installs and mandatory checks on Windows and Ubuntu on the PR merge revision with identical tracked contents to the published qualification head.",
+      "missing_evidence": "None within the qualified CI scope.",
+      "technical_impact": "Qualified for the tested CI environments and revision contents. Managed-session permission limits remain historical observations.",
       "security_impact": "No independent security claim is closed by this item.",
       "product_impact": "Release/install reproducibility and Linux behavior remain unverified",
       "closure": "Install from trusted reachable registry with frozen lockfile in a clean checkout, then run Windows and Linux CI",
       "authorization": "Reachable approved package source",
       "dependencies": "None",
-      "status": "BLOCKED"
+      "status": "VERIFIED",
+      "historical_pre_c1": {
+        "existing_evidence": "Installed Windows build, tests; isolated committed archive",
+        "missing_evidence": "Frozen install blocked by missing @types/node mirror metadata",
+        "status": "BLOCKED",
+        "technical_impact": "Release/install reproducibility and Linux behavior remain unverified"
+      }
     },
     {
       "id": "VD-004",
       "severity": "P1",
       "phases": "0–6",
       "requirement": "Publication and remote CI",
-      "existing_evidence": "Local branch and cached upstream both at 643e0e9",
-      "missing_evidence": "GitHub DNS prevented remote ref and CI verification; managed index read-only",
-      "technical_impact": "Publication and external CI status unknown",
+      "existing_evidence": "Published head, main-targeted PR 5, three successful jobs in run 49289548023, and verified head/merge tree equivalence.",
+      "missing_evidence": "None within the qualified CI scope.",
+      "technical_impact": "Qualified for the tested CI environments and revision contents. Managed-session permission limits remain historical observations.",
       "security_impact": "No independent security claim is closed by this item.",
       "product_impact": "Publication and external CI status unknown",
       "closure": "Verify exact remote SHA and matching workflow jobs; publish audit in writable checkout",
       "authorization": "Git metadata and authorized remote access",
       "dependencies": "VD-003",
-      "status": "BLOCKED"
+      "status": "VERIFIED",
+      "historical_pre_c1": {
+        "existing_evidence": "Local branch and cached upstream both at 643e0e9",
+        "missing_evidence": "GitHub DNS prevented remote ref and CI verification; managed index read-only",
+        "status": "BLOCKED",
+        "technical_impact": "Publication and external CI status unknown"
+      }
     },
     {
       "id": "VD-005",

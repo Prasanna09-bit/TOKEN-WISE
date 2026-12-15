@@ -50,3 +50,11 @@ Historical files were preserved. Scratch command captures are under tmp/audit-6-
 ## Stage 3 debt closure attempt
 
 The observed checkout remained on 643e0e9 with an edited worktree. The registry DNS probe produced no usable result. The previous isolated frozen offline install failure was retained and the same unavailable offline route was not repeated. The GitHub remote query failed DNS. Linux execution is unavailable here. The installed Windows suite is separate evidence from clean installation.
+
+## C1 copy-mode continuation
+
+Exact-revision archive, isolated store and frozen lockfile checks succeeded through resolution. Explicit copy mode and the hoisted-linker variant each stopped at a Windows symlink creation error (OS error 5). See the [C1 record](PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md) for paths, exit codes and lockfile hash.
+
+## C1 final evidence
+
+Clean hosted Windows and Ubuntu frozen installs and tests passed on the merge revision with a tree matching the published qualification commit. See [C1 closure](PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md) for exact versions, outcomes and provenance. Managed-session install failures remain recorded above.

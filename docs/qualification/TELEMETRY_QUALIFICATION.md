@@ -23,3 +23,15 @@ node tools/tokenwise.mjs inspect tmp/codex-authorized-trace.jsonl --adapter code
 ~~~
 
 Compare input and output totals and their cached and reasoning subsets against source turn summaries. Preserve unsupported and missing fields, avoid conflating turn and request counts, and keep the raw file local and untracked. Record the actual Codex version and authorization scope. Use independently scored paired model tasks for the separate quality-and-usage claim.
+
+## C2 preflight update
+
+C2 rechecked installed Codex 0.177.3 and the local adapter. No real capture exists. See [reconciliation status](ACTUAL_TELEMETRY_RECONCILIATION.md).
+
+## C2 execution result
+
+The one authorized CLI invocation exited 1 with Windows OS error 5 during app-server initialization. No actual telemetry was emitted. VD-002 remains blocked.
+
+## C2 actual capture closure
+
+Codex CLI 0.177.3 JSONL imported as real telemetry. Input 12,615, output 5, cached input 9,600, reasoning output 0, derived total 12,620. All comparable fields agreed and the reviewed export passed privacy checks. See [reconciliation](ACTUAL_TELEMETRY_RECONCILIATION.md).

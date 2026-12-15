@@ -154,3 +154,23 @@ No open debt item was closed in Stage 2. VD-005 remains verified after the regre
 ## Stage 3 evidence update
 
 The final qualification is blocked. VD-001, VD-002, VD-003, VD-004 and VD-010 remain blocked. VD-006 through VD-009 remain partial. VD-005 and VD-011 remain verified. See [the final report](PHASE_6_5_FINAL_REPORT.md) for the local rerun and external dependencies.
+
+## C2 preflight update
+
+VD-002 remains blocked on the C1 clean-install prerequisite and explicit approval for one Codex execution. See [C2 qualification](PHASE_6_5_C2_REAL_TELEMETRY.md).
+
+## C1/C2 continuation
+
+VD-003 remains blocked on completing an isolated install and its downstream mandatory checks; explicit copy mode reached a symlink access denial. VD-004 retains verified publication and three successful workflow conclusions; job-level checkout and log evidence remains open. VD-002 remains blocked. No execution was authorized or attempted.
+
+## C1 final debt status
+
+VD-003 and VD-004 are VERIFIED for the [C1 qualification tree](PHASE_6_5_C1_ENVIRONMENT_CLOSURE.md). VD-005 and VD-011 remain VERIFIED. Four items remain PARTIAL and three remain BLOCKED. Prior observations above retain their historical scope.
+
+## C2 execution result
+
+VD-002 remains BLOCKED. The authorized CLI invocation failed before emitting telemetry. No other debt status changed. See [C2 execution](PHASE_6_5_C2_REAL_TELEMETRY.md).
+
+## C2 final debt status
+
+VD-002 is VERIFIED based on the [authorized actual reconciliation](ACTUAL_TELEMETRY_RECONCILIATION.md). Distribution is 5 VERIFIED, 4 PARTIAL, 2 BLOCKED. All other debt statuses are retained.
