@@ -128,3 +128,7 @@ The owner verified Docker scratch-home creation, then encountered the Codex help
 ## Shared handoff and current state
 
 Mission: quality-aware, adaptive agent optimization with independently verified task quality. Current components include behavioral profiles, telemetry and accounting, offline benchmarks, bounded retrieval, host-authorized runtime controls, validation and advisory policy. The [final report](qualification/PHASE_6_5_FINAL_REPORT.md#final-closure-and-strategic-handoff) records scope, negative results, dispositions and ownership. V2 read isolation failed and the current pilot is suspended. C3-P1A remains blocked. Phases 7–10 are frozen. The branch is feat/phase-6-5-comprehensive-qualification and the verified published head at closure review is 5237dd35cc8dabdec45519025db96b625cba5a0c. The next owner decision is publication of the reviewed closure. Further implementation, security changes, authentication and experimental inference require separate authorization.
+
+## Phase 6.6A architecture audit
+
+The [audit report](research/phase-6-6a/PHASE_6_6A_FINAL_REPORT.md) traces the implemented boundaries, audits instruction overhead and records the deterministic results. The audit recommends testing a single enforceable input surface against a fixed comparator. The managed Windows mock tree test still has its known failure. C3 and V2 remain blocked. Actual effectiveness and production readiness remain unverified. No model, authentication or production implementation occurred.
