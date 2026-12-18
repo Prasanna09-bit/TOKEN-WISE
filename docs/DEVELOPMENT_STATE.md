@@ -132,3 +132,7 @@ Mission: quality-aware, adaptive agent optimization with independently verified 
 ## Phase 6.6A architecture audit
 
 The [audit report](research/phase-6-6a/PHASE_6_6A_FINAL_REPORT.md) traces the implemented boundaries, audits instruction overhead and records the deterministic results. The audit recommends testing a single enforceable input surface against a fixed comparator. The managed Windows mock tree test still has its known failure. C3 and V2 remain blocked. Actual effectiveness and production readiness remain unverified. No model, authentication or production implementation occurred.
+
+## Phase 6.6B instruction overhead research
+
+The [recovered 6.6B final report](research/phase-6-6b/PHASE_6_6B_FINAL_REPORT.md) records the source-linked inventory, matched footprints, frozen candidate fingerprints and proposed ablation. Candidate policies remain research-only. C3 and V2 remain blocked. No active profiles, production code, experiment or authentication operations changed.
