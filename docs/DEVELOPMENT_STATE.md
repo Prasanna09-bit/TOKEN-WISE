@@ -136,3 +136,7 @@ The [audit report](research/phase-6-6a/PHASE_6_6A_FINAL_REPORT.md) traces the im
 ## Phase 6.6B instruction overhead research
 
 The [recovered 6.6B final report](research/phase-6-6b/PHASE_6_6B_FINAL_REPORT.md) records the source-linked inventory, matched footprints, frozen candidate fingerprints and proposed ablation. Candidate policies remain research-only. C3 and V2 remain blocked. No active profiles, production code, experiment or authentication operations changed.
+
+## Phase 6.6C programmatic optimization research
+
+The [6.6C final report](research/phase-6-6c/PHASE_6_6C_FINAL_REPORT.md) recommends an offline identity-versus-filter comparison at one host-owned structured tool-result boundary. Local filtering reduced one qualified fixture from 179 to 129 bytes. Actual token savings, live integration qualification and adaptive effectiveness remain unverified. C3 and V2 remain blocked. Phase 6.6D and Phase 7 await separate authorization.
