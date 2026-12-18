@@ -18,3 +18,7 @@
 
 
 The revised Stage 3 dispositions retain this table. Cache remains disabled by default, filtering and structural/compact/recovery stay opt-in, and adaptive advisory stays experimental. No actual usage results change these dispositions. See [scope decisions](HISTORICAL_SCOPE_DECISIONS.md).
+
+## Current evidence and recommendations
+
+The table above records the earlier Stage 3 disposition. C2 subsequently verified the native Codex adapter for the actual 0.177.3 capture. Live optimization and the Windows and nested Docker launch boundaries remain unqualified. See [current component dispositions](PHASE_6_5_FINAL_REPORT.md#capability-disposition).

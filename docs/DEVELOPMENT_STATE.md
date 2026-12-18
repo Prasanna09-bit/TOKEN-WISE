@@ -96,3 +96,35 @@ One authorized Codex invocation failed before it produced JSONL. VD-002 remains 
 ## C2 final closure
 
 C2 is verified for the supported actual Codex capture. VD-002 is closed. See [C2 qualification](qualification/PHASE_6_5_C2_REAL_TELEMETRY.md). C3 and Phase 7 await separate direction.
+
+## Phase 6.5 C3-P0 preparation
+
+The [C3-P0 experiment protocol](qualification/PHASE_6_5_C3_EXPERIMENT_PROTOCOL.md) freezes a preliminary five-task Codex pilot and a Lite-only intervention. Offline mock checks passed. Actual execution remains gated and no model invocation was made. VD-001, VD-007 and VD-008 retain their existing statuses.
+
+## Phase 6.5 C3-P1 infrastructure
+
+Offline infrastructure checks are recorded in the [C3-P1 report](qualification/PHASE_6_5_C3_P1_INFRASTRUCTURE_QUALIFICATION.md). The Windows process-tree check failed and live launch remains disabled. No model invocation or debt closure occurred.
+
+## Phase 6.5 C3-P1A
+
+The [infrastructure closure report](qualification/PHASE_6_5_C3_P1A_INFRASTRUCTURE_CLOSURE.md) records the Windows tree-command failure and the scoped offline sentinel results. Owner environment evidence is required. No model invocation or verification debt closure occurred.
+
+The owner reported 8/8 ordinary Windows supervisor tests and a reachable Docker server. Managed Docker access remains denied. The deterministic candidate isolation script is prepared and awaits owner-side execution. No inference occurred.
+
+## Phase 6.5 C3-P1A owner evidence reconciliation
+
+The [C3-P1A closure](qualification/PHASE_6_5_C3_P1A_INFRASTRUCTURE_CLOSURE.md#final-owner-container-evidence-reconciliation) records the successful owner candidate-container check. The service-connected live agent boundary and entitlement remain unqualified. Live launch remains disabled. No model calls or debt closure occurred.
+
+## C3-P1A live-agent investigation
+
+Fresh owner regressions passed with one legacy Windows skip. The [live-agent evidence](qualification/PHASE_6_5_C3_P1A_INFRASTRUCTURE_CLOSURE.md#final-live-agent-isolation-investigation) records the offline Docker probe and the remaining connected-agent gates. No model invocation, dependency change or debt closure occurred.
+
+The owner passed the offline agent-equivalent container check. [Linux runtime preparation](qualification/PHASE_6_5_C3_P1A_INFRASTRUCTURE_CLOSURE.md#linux-codex-runtime-continuation) is ready for an owner execution check. No inference or authentication ran.
+
+## C3-P1A execution boundary disposition
+
+The owner verified Docker scratch-home creation, then encountered the Codex helper-location rejection and a Bubblewrap namespace failure. The nested Docker live-agent boundary is rejected. The [closure report](qualification/PHASE_6_5_C3_P1A_INFRASTRUCTURE_CLOSURE.md#execution-boundary-disposition) records alternatives and the deterministic VM plan. Candidate validation remains separate. No model or authentication operation occurred.
+
+## Shared handoff and current state
+
+Mission: quality-aware, adaptive agent optimization with independently verified task quality. Current components include behavioral profiles, telemetry and accounting, offline benchmarks, bounded retrieval, host-authorized runtime controls, validation and advisory policy. The [final report](qualification/PHASE_6_5_FINAL_REPORT.md#final-closure-and-strategic-handoff) records scope, negative results, dispositions and ownership. V2 read isolation failed and the current pilot is suspended. C3-P1A remains blocked. Phases 7–10 are frozen. The branch is feat/phase-6-5-comprehensive-qualification and the verified published head at closure review is 5237dd35cc8dabdec45519025db96b625cba5a0c. The next owner decision is publication of the reviewed closure. Further implementation, security changes, authentication and experimental inference require separate authorization.

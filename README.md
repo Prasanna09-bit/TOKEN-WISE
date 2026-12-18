@@ -356,3 +356,7 @@ The [Phase 2 telemetry guide](docs/PHASE_2_TELEMETRY.md) covers local trace insp
 ## Qualification status
 
 The offline suite passes on the tested Windows checkout. Real Codex reconciliation and actual optimization effectiveness remain unverified. See the [Phase 6.5 qualification report](docs/qualification/PHASE_6_5_FINAL_REPORT.md).
+
+## Current qualification
+
+TokenWise's mission is quality-aware, adaptive AI agent optimization with independently verified task quality. Behavioral profiles and offline tooling are available. Actual Codex telemetry was reconciled within the tested capture scope. Actual token and monetary savings, live-agent execution, adaptive superiority and production readiness remain unverified. The current effectiveness pilot is suspended following a Windows read-isolation failure in the tested configuration. [Development state](docs/DEVELOPMENT_STATE.md) · [Qualification closure](docs/qualification/PHASE_6_5_FINAL_REPORT.md#final-closure-and-strategic-handoff)

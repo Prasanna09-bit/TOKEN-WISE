@@ -23,3 +23,7 @@ The table lists original planned scope. Current verification status is in the [P
 | **10** | Public release & adoption | Planned | Stable v2.0 release, demos, external user testing, feedback triage | Tagged release + verified install paths |
 
 Phase 1 offline replay is implemented. See the [benchmark guide](../benchmarks/README.md) for local verification and the development state for remaining evidence gaps.
+
+## Current qualification gate
+
+Phases 7–10 are frozen. C3-P1A remains blocked and V2 execution is suspended after the tested Windows protected-read gate failed. The [development handoff](DEVELOPMENT_STATE.md#shared-handoff-and-current-state) gives the current scope and owner decisions.

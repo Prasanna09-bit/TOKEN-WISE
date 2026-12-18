@@ -111,3 +111,7 @@ C1 and authorization are verified. The single authorized invocation failed at st
 ## C2 final verification
 
 The actual Codex capture passed independent usage reconciliation and scoped privacy checks. VD-002 is verified. See the [final 20 C2 criteria](PHASE_6_5_C2_REAL_TELEMETRY.md#final-actual-evidence).
+
+## Final V2 closure
+
+Native Windows protected-read isolation failed under both tested modes. Actual pilot launch, timeout, hidden-case execution and entitlement remain unverified. Original C3-P1A remains blocked. C1 and C2 scoped verification and historical criterion statuses stand. See the [final closure](PHASE_6_5_FINAL_REPORT.md#final-closure-and-strategic-handoff).
