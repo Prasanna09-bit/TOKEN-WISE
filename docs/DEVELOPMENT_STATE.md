@@ -140,3 +140,7 @@ The [recovered 6.6B final report](research/phase-6-6b/PHASE_6_6B_FINAL_REPORT.md
 ## Phase 6.6C programmatic optimization research
 
 The [6.6C final report](research/phase-6-6c/PHASE_6_6C_FINAL_REPORT.md) recommends an offline identity-versus-filter comparison at one host-owned structured tool-result boundary. Local filtering reduced one qualified fixture from 179 to 129 bytes. Actual token savings, live integration qualification and adaptive effectiveness remain unverified. C3 and V2 remain blocked. Phase 6.6D and Phase 7 await separate authorization.
+
+## Phase 6.6D structured output filtering
+
+The [6.6D final report](research/phase-6-6d/PHASE_6_6D_FINAL_REPORT.md) records an offline-qualified fixed transform for one host-owned fixture schema. Eligible wire delivery fell from 1,000 to 852 bytes with independently verified quality preserved. One notice increased wire size and local filtering added processing time. Actual model effectiveness and production integration remain unverified. C3 and V2 remain blocked. Phase 6.6E and Phase 7 await separate authorization.

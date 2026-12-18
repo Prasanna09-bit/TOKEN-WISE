@@ -1,0 +1,325 @@
+{
+  "schema_version": "phase-6-6d.corpus.v1",
+  "cases": [
+    {
+      "id": "dev-filter",
+      "partition": "dev",
+      "records": [
+        {
+          "severity": "debug",
+          "text": "scratch"
+        },
+        {
+          "severity": "data",
+          "text": "fixture"
+        },
+        {
+          "severity": "warning",
+          "text": "notice"
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "dev-deny",
+      "partition": "dev",
+      "records": [
+        {
+          "severity": "data",
+          "text": "synthetic secret"
+        }
+      ],
+      "eligible": false,
+      "denied": true
+    },
+    {
+      "id": "dev-guard",
+      "partition": "dev",
+      "records": [
+        {
+          "severity": "data",
+          "text": "fixture"
+        },
+        {
+          "severity": "debug",
+          "text": "scratch"
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "mixed",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "build artifact intact"
+        },
+        {
+          "severity": "debug",
+          "text": "temporary scan diagnostics and redundant worker inventory for synthetic compile"
+        },
+        {
+          "severity": "warning",
+          "text": "deprecated option"
+        },
+        {
+          "severity": "error",
+          "text": "step 4 failed"
+        },
+        {
+          "severity": "data",
+          "text": "exit=1"
+        }
+      ],
+      "eligible": true
+    },
+    {
+      "id": "notice-cost",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "ready"
+        },
+        {
+          "severity": "debug",
+          "text": "x"
+        }
+      ],
+      "eligible": true,
+      "wireNotice": true
+    },
+    {
+      "id": "required-debug",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "request complete"
+        },
+        {
+          "severity": "debug",
+          "text": "request duration required: 24ms"
+        },
+        {
+          "severity": "debug",
+          "text": "optional local notes"
+        }
+      ],
+      "eligible": true,
+      "requiredDiagnostic": "request duration required: 24ms"
+    },
+    {
+      "id": "minimal-nested",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "{\"debug\":\"required\",\"nested\":{\"trace\":\"keep\"},\"count\":2}"
+        }
+      ],
+      "eligible": true
+    },
+    {
+      "id": "order",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "warning",
+          "text": "first warning"
+        },
+        {
+          "severity": "debug",
+          "text": "repeated synthetic inventory of local staging artifacts; intermediate diagnostic trace is explicitly optional"
+        },
+        {
+          "severity": "data",
+          "text": "result=ok"
+        },
+        {
+          "severity": "error",
+          "text": "retained diagnostic"
+        },
+        {
+          "severity": "warning",
+          "text": "last warning"
+        }
+      ],
+      "eligible": true
+    },
+    {
+      "id": "unknown",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "x"
+        }
+      ],
+      "eligible": false,
+      "schema": "unknown"
+    },
+    {
+      "id": "bad-field",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "x",
+          "debug": true
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "bad-type",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": {
+            "x": 1
+          }
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "malformed",
+      "partition": "held",
+      "records": [],
+      "eligible": false,
+      "raw": "[{"
+    },
+    {
+      "id": "oversize",
+      "partition": "held",
+      "records": [],
+      "eligible": false,
+      "raw": "[{\"severity\":\"data\",\"text\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]"
+    },
+    {
+      "id": "denied",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "never released"
+        }
+      ],
+      "eligible": false,
+      "denied": true
+    },
+    {
+      "id": "empty",
+      "partition": "held",
+      "records": [],
+      "eligible": false
+    },
+    {
+      "id": "missing-debug",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "x"
+        }
+      ],
+      "eligible": false,
+      "requiredDiagnostic": "missing"
+    },
+    {
+      "id": "stale",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "x"
+        }
+      ],
+      "eligible": false,
+      "stale": true
+    },
+    {
+      "id": "strategy",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "x"
+        }
+      ],
+      "eligible": false,
+      "invalidStrategy": true
+    },
+    {
+      "id": "budget",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "important content"
+        }
+      ],
+      "eligible": false,
+      "budget": 4
+    },
+    {
+      "id": "throw",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "bad-output",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "bad-omission",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ],
+      "eligible": false
+    },
+    {
+      "id": "sink",
+      "partition": "held",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        }
+      ],
+      "eligible": false
+    }
+  ]
+}
