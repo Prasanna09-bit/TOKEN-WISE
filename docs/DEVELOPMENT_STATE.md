@@ -144,3 +144,7 @@ The [6.6C final report](research/phase-6-6c/PHASE_6_6C_FINAL_REPORT.md) recommen
 ## Phase 6.6D structured output filtering
 
 The [6.6D final report](research/phase-6-6d/PHASE_6_6D_FINAL_REPORT.md) records an offline-qualified fixed transform for one host-owned fixture schema. Eligible wire delivery fell from 1,000 to 852 bytes with independently verified quality preserved. One notice increased wire size and local filtering added processing time. Actual model effectiveness and production integration remain unverified. C3 and V2 remain blocked. Phase 6.6E and Phase 7 await separate authorization.
+
+## Phase 6.6E research hypothesis selection
+
+The [6.6E final report](research/phase-6-6e/PHASE_6_6E_FINAL_REPORT.md) selects schema-bound structured output filtering as the primary research hypothesis and bounded lexical context delivery as the sole fallback. F0 deterministic readiness work awaits owner review and authorization. Live execution, C3 and V2 remain blocked. No inference, authentication, adaptive activation or Phase 7 implementation occurred.
