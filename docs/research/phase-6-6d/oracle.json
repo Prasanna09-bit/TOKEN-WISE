@@ -1,0 +1,504 @@
+{
+  "dev-filter": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "debug",
+          "text": "scratch"
+        },
+        {
+          "severity": "data",
+          "text": "fixture"
+        },
+        {
+          "severity": "warning",
+          "text": "notice"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "filtered",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "fixture"
+        },
+        {
+          "severity": "warning",
+          "text": "notice"
+        }
+      ]
+    }
+  },
+  "dev-deny": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "unauthorized",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "unauthorized",
+      "records": null
+    }
+  },
+  "dev-guard": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "fixture"
+        },
+        {
+          "severity": "debug",
+          "text": "scratch"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "bypassed",
+      "reason": "invalid_output",
+      "records": [
+        {
+          "severity": "data",
+          "text": "fixture"
+        },
+        {
+          "severity": "debug",
+          "text": "scratch"
+        }
+      ]
+    },
+    "fault": "output"
+  },
+  "mixed": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "build artifact intact"
+        },
+        {
+          "severity": "debug",
+          "text": "temporary scan diagnostics and redundant worker inventory for synthetic compile"
+        },
+        {
+          "severity": "warning",
+          "text": "deprecated option"
+        },
+        {
+          "severity": "error",
+          "text": "step 4 failed"
+        },
+        {
+          "severity": "data",
+          "text": "exit=1"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "filtered",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "build artifact intact"
+        },
+        {
+          "severity": "warning",
+          "text": "deprecated option"
+        },
+        {
+          "severity": "error",
+          "text": "step 4 failed"
+        },
+        {
+          "severity": "data",
+          "text": "exit=1"
+        }
+      ]
+    }
+  },
+  "notice-cost": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "ready"
+        },
+        {
+          "severity": "debug",
+          "text": "x"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "filtered",
+      "notice": "Optional non-evidentiary diagnostic records were omitted by the authorized host; retained records preserve producer order.",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "ready"
+        }
+      ]
+    }
+  },
+  "required-debug": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "request complete"
+        },
+        {
+          "severity": "debug",
+          "text": "request duration required: 24ms"
+        },
+        {
+          "severity": "debug",
+          "text": "optional local notes"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "bypassed",
+      "reason": "required_diagnostic",
+      "records": [
+        {
+          "severity": "data",
+          "text": "request complete"
+        },
+        {
+          "severity": "debug",
+          "text": "request duration required: 24ms"
+        },
+        {
+          "severity": "debug",
+          "text": "optional local notes"
+        }
+      ]
+    }
+  },
+  "minimal-nested": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "{\"debug\":\"required\",\"nested\":{\"trace\":\"keep\"},\"count\":2}"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "bypassed",
+      "reason": "nothing_eligible",
+      "records": [
+        {
+          "severity": "data",
+          "text": "{\"debug\":\"required\",\"nested\":{\"trace\":\"keep\"},\"count\":2}"
+        }
+      ]
+    }
+  },
+  "order": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "warning",
+          "text": "first warning"
+        },
+        {
+          "severity": "debug",
+          "text": "repeated synthetic inventory of local staging artifacts; intermediate diagnostic trace is explicitly optional"
+        },
+        {
+          "severity": "data",
+          "text": "result=ok"
+        },
+        {
+          "severity": "error",
+          "text": "retained diagnostic"
+        },
+        {
+          "severity": "warning",
+          "text": "last warning"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "filtered",
+      "reason": null,
+      "records": [
+        {
+          "severity": "warning",
+          "text": "first warning"
+        },
+        {
+          "severity": "data",
+          "text": "result=ok"
+        },
+        {
+          "severity": "error",
+          "text": "retained diagnostic"
+        },
+        {
+          "severity": "warning",
+          "text": "last warning"
+        }
+      ]
+    }
+  },
+  "unknown": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "unsupported_schema",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "unsupported_schema",
+      "records": null
+    }
+  },
+  "bad-field": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "invalid_schema",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "invalid_schema",
+      "records": null
+    }
+  },
+  "bad-type": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "invalid_schema",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "invalid_schema",
+      "records": null
+    }
+  },
+  "malformed": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "invalid_json",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "invalid_json",
+      "records": null
+    }
+  },
+  "oversize": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "oversized",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "oversized",
+      "records": null
+    }
+  },
+  "denied": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "unauthorized",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "unauthorized",
+      "records": null
+    }
+  },
+  "empty": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "missing_required_evidence",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "missing_required_evidence",
+      "records": null
+    }
+  },
+  "missing-debug": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "missing_required_evidence",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "missing_required_evidence",
+      "records": null
+    }
+  },
+  "stale": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "stale_provenance",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "stale_provenance",
+      "records": null
+    }
+  },
+  "strategy": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "invalid_strategy",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "invalid_strategy",
+      "records": null
+    }
+  },
+  "budget": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "delivery_budget",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "delivery_budget",
+      "records": null
+    }
+  },
+  "throw": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "bypassed",
+      "reason": "transformation_exception",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ]
+    },
+    "fault": "transform"
+  },
+  "bad-output": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "bypassed",
+      "reason": "invalid_output",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ]
+    },
+    "fault": "output"
+  },
+  "bad-omission": {
+    "A": {
+      "disposition": "identity",
+      "reason": null,
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ]
+    },
+    "B": {
+      "disposition": "bypassed",
+      "reason": "invalid_omission",
+      "records": [
+        {
+          "severity": "data",
+          "text": "preserve"
+        },
+        {
+          "severity": "debug",
+          "text": "optional"
+        }
+      ]
+    },
+    "fault": "omission"
+  },
+  "sink": {
+    "A": {
+      "disposition": "rejected",
+      "reason": "sink_failure",
+      "records": null
+    },
+    "B": {
+      "disposition": "rejected",
+      "reason": "sink_failure",
+      "records": null
+    },
+    "fault": "sink"
+  }
+}

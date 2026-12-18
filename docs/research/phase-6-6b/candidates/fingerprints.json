@@ -1,0 +1,58 @@
+{
+  "schema_version": "phase-6-6b-candidates.v1",
+  "candidates": {
+    "A": {
+      "id": "A",
+      "path": "docs/research/phase-6-6b/candidates/A_BASELINE.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "estimated_tokens": 0,
+      "estimation_method": "ceil(UTF-16 code units / 4)",
+      "line_endings": "LF",
+      "qualification_status": "EXPERIMENTAL — NOT QUALITY QUALIFIED"
+    },
+    "B": {
+      "id": "B",
+      "path": "docs/research/phase-6-6b/candidates/B_FROZEN_LITE.md",
+      "sha256": "811fb960741e61b804625d1dbd98798c05cb96893aa5f8a8295aad38ee6c55ec",
+      "bytes": 1614,
+      "estimated_tokens": 400,
+      "estimation_method": "ceil(UTF-16 code units / 4)",
+      "line_endings": "LF",
+      "qualification_status": "EXPERIMENTAL — NOT QUALITY QUALIFIED",
+      "profile_sha256": "3fa9ebe0b91875ead0894dff015364d0ea5486e0f320e253712c57b8c1bfcce8"
+    },
+    "C": {
+      "id": "C",
+      "path": "docs/research/phase-6-6b/candidates/C_MINIMAL_STATIC.md",
+      "sha256": "f48fc61f7f18e4541746fa681dc06e54c0a7f2a9323ef2426361c1beacafce53",
+      "bytes": 453,
+      "estimated_tokens": 114,
+      "estimation_method": "ceil(UTF-16 code units / 4)",
+      "line_endings": "LF",
+      "qualification_status": "EXPERIMENTAL — NOT QUALITY QUALIFIED"
+    },
+    "D": {
+      "id": "D",
+      "path": "docs/research/phase-6-6b/candidates/D_TASK_CONDITIONAL.md",
+      "sha256": "265c245d7e6ef44070626ecb44e8b7dbb8dcea08cdb6709a820717e004594569",
+      "bytes": 569,
+      "estimated_tokens": 143,
+      "estimation_method": "ceil(UTF-16 code units / 4)",
+      "line_endings": "LF",
+      "qualification_status": "EXPERIMENTAL — NOT QUALITY QUALIFIED"
+    },
+    "E": {
+      "id": "E",
+      "path": "docs/research/phase-6-6b/candidates/E_PROGRAMMATIC_REFERENCE.md",
+      "sha256": null,
+      "bytes": null,
+      "estimated_tokens": null,
+      "estimation_method": null,
+      "line_endings": "LF",
+      "qualification_status": "EXPERIMENTAL — NOT QUALITY QUALIFIED",
+      "document_sha256": "e72c7bbf4d4eca454d5e4a6c0b58f5c425e50026debcd2d9f98acb7abb1830d8",
+      "status": "design only; no executable payload"
+    }
+  }
+}
