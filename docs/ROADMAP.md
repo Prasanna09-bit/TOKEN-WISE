@@ -6,6 +6,8 @@ Phases execute sequentially. **No phase begins until the prior phase's acceptanc
 
 ## Phase Overview
 
+The table lists original planned scope. Current verification status is in the [Phase 6.5 Stage 1 audit](qualification/PHASE_6_5_STAGE_1_AUDIT.md). Feature development and Phase 7 are paused during qualification.
+
 | Phase | Title | Status | Core Deliverables | Exit Gate |
 |---|---|---|---|---|
 | **0** | Repository foundation & technical audit | **In Progress** | Audit, competitive intelligence, architecture/security/benchmark specs, foundational fixes, traceability & dev state | All Phase 0 acceptance criteria met |
@@ -21,3 +23,7 @@ Phases execute sequentially. **No phase begins until the prior phase's acceptanc
 | **10** | Public release & adoption | Planned | Stable v2.0 release, demos, external user testing, feedback triage | Tagged release + verified install paths |
 
 Phase 1 offline replay is implemented. See the [benchmark guide](../benchmarks/README.md) for local verification and the development state for remaining evidence gaps.
+
+## Current qualification gate
+
+Phases 7–10 are frozen. C3-P1A remains blocked and V2 execution is suspended after the tested Windows protected-read gate failed. The [development handoff](DEVELOPMENT_STATE.md#shared-handoff-and-current-state) gives the current scope and owner decisions.

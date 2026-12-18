@@ -1,0 +1,9 @@
+# Stage 2 runtime qualification
+
+Existing tests cover observe-mode equivalence, opt-in filtering, unsupported-operation bypass, source version changes, revocation, scoped caching, timeout and cancellation. The runtime only exposes the registered controlled read path here. Invalid optimization output restores the original result without replay. Failure and budget outcomes remain observable. Portable race protection and host cancellation stay within VD-006's trusted-process limits.
+
+Use node tools/tokenwise.mjs runtime qualify. Each of the six workloads compares direct, observe, conservative and balanced modes, with four warmups and 30 measured iterations per mode in rotating order. The direct arm shares the authorization and file validation contract. The runner measures executor, policy and cache combined, fallback where exercised, and total duration. Authorization, lookup, verification and invalidation are not individually isolated. Memory consumption was not measured.
+
+Every unchanged-file reuse still performs the actual authorized filesystem read and decoding. Caching has no demonstrated meaningful latency benefit for this contract. Keep it disabled by default. Filtering shrinks the tested structured envelope from 179 to 129 bytes and preserves its data, warning, error and ordering contract. Qualification covers validated synthetic envelopes and intentionally invalid fallback output; it does not establish preservation of diagnostics for arbitrary tool streams or model-token savings.
+
+The first concurrent stress run exceeded its default request deadline while benchmark I/O ran concurrently. The stress fixture now explicitly requests a 10-second timeout and has a 30-second test limit. Production deadlines and the separate cooperative deadline and cancellation tests remain unchanged. This correction addresses verification scheduling under VD-006 and does not qualify hostile or multiprocess execution.

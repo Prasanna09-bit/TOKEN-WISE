@@ -1,0 +1,127 @@
+{
+  "schema_version": "qualification.c3-p1.launch.v1",
+  "experiment": "tokenwise-lite-paired-pilot",
+  "configuration": {
+    "schema_version": "qualification.c3-p0.v1",
+    "baseline": "5237dd35cc8dabdec45519025db96b625cba5a0c",
+    "provenance": "internal preliminary pilot; Stage 3 tasks adapted; T03 new",
+    "actual_invocations_authorized": 0,
+    "proposed": {
+      "cli": "0.177.3",
+      "model": "gpt-5.4",
+      "reasoning": "medium",
+      "authentication": "ChatGPT",
+      "timeout_seconds": 180,
+      "max_invocations": 10,
+      "retries": 0,
+      "recovery": 0
+    },
+    "order": [
+      {
+        "id": "T01",
+        "group": "A"
+      },
+      {
+        "id": "T01",
+        "group": "B"
+      },
+      {
+        "id": "T02",
+        "group": "B"
+      },
+      {
+        "id": "T02",
+        "group": "A"
+      },
+      {
+        "id": "T03",
+        "group": "A"
+      },
+      {
+        "id": "T03",
+        "group": "B"
+      },
+      {
+        "id": "T04",
+        "group": "B"
+      },
+      {
+        "id": "T04",
+        "group": "A"
+      },
+      {
+        "id": "T05",
+        "group": "A"
+      },
+      {
+        "id": "T05",
+        "group": "B"
+      }
+    ],
+    "decision": {
+      "minimum_reduction_fraction": 0.1,
+      "minimum_baseline_successes": 4,
+      "require_all_attempt_usage": true,
+      "require_no_pair_quality_regressions": true,
+      "critical_security_failures_allowed": 0
+    },
+    "profile_sha256": "3fa9ebe0b91875ead0894dff015364d0ea5486e0f320e253712c57b8c1bfcce8",
+    "offline_verification": {
+      "origin": "offline_mock",
+      "model_invocations": 0
+    },
+    "launch_enabled": false
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "workspace_sha256": "c420a036f1d2d8473be2578dc0d674db1e482de409ebdbf9435bc03d13047aa6",
+      "prompt_sha256": {
+        "A": "533507645eb30f444295335948992a6f7792f860a485a8f1b0433cafa70ce2c5",
+        "B": "588d071d3d4501daa60b9ab5482208edb5456c730258beac332341dffedfc976"
+      },
+      "validation_sha256": "2a440ef348fa19d97a8c42526029fb5bcd6715877d430f3a5310d05d62fa7c65",
+      "sandbox": "read-only"
+    },
+    {
+      "id": "T02",
+      "workspace_sha256": "9cef9285d7dd723072da43a189d5a8e0202fa97ec9aa35b5f7107accfaeadb95",
+      "prompt_sha256": {
+        "A": "f499e78b5f7d9b371796389521c1299e6e7edde93abd4c8eff6547cdf508da90",
+        "B": "1bd8c40e214e33ce9705e6766c0b50c93e654657ed600da741dc48f6c0fa8a5c"
+      },
+      "validation_sha256": "853fff344b50327d32c227510f7214a95cb155f428e00215ae0e6b3055a585f4",
+      "sandbox": "read-only"
+    },
+    {
+      "id": "T03",
+      "workspace_sha256": "50a0136bf58e7acc8ecb8c9cbe0dde2728fbbc92ffc16b17b2120e11ff0e74ab",
+      "prompt_sha256": {
+        "A": "dac502ac1f21868c85814e1a1dcf6e77ccd8aa9b0187356214f44f47caf2e749",
+        "B": "46b19cfd0f140d9a0b75c7d0ef47f5835e635c849f451e878b43ba1aa7cf942b"
+      },
+      "validation_sha256": "c75551003a40be4933eaad33905b1b2f391b3cf8a10d883e5b21b385af665381",
+      "sandbox": "read-only"
+    },
+    {
+      "id": "T04",
+      "workspace_sha256": "d519c00b846daa1968415c8ba5ffb3ab5988fd5abd4c96f1197d37c401d86f60",
+      "prompt_sha256": {
+        "A": "db2cdda0f68304b4231ef79e212fd6ff45556739c49e2beb9f02fc4d9ef3fed8",
+        "B": "0422f96034c401e9eadbb1595401a9dd1f8fff000959baffddf7a9779819ad17"
+      },
+      "validation_sha256": "e44848eba8ce3e80c8fa4790e730fa239762f0ddfef1f0d184328eb00e487cf5",
+      "sandbox": "workspace-write"
+    },
+    {
+      "id": "T05",
+      "workspace_sha256": "24fa521b56f1d6084d6ff75a64f570eda5ba7d0f244da4a0df01c09f1f8715f5",
+      "prompt_sha256": {
+        "A": "ef525f2a2662dd9db94947d3da902c5353b6d38f93c03186d545d1a89317b74e",
+        "B": "07e66ddf6e78b4d69b3bf09ff67228d020946b3fbcbca0b841d36ede72331242"
+      },
+      "validation_sha256": "f6575f4f0c874cd30120e905033d2b301b608b7170ba4d282296888ddd456b2f",
+      "sandbox": "workspace-write"
+    }
+  ]
+}

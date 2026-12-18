@@ -21,7 +21,7 @@ tags:
   - rag
   - agent-skills
 compatibility:
-  - any MCP-compatible agent
+  - hosts that support loading and following skill instructions
   - any LLM-powered agent
 dependencies: []
 ---
@@ -301,3 +301,7 @@ Concrete worked examples are in the [`examples/`](examples/) directory:
 This skill uses the TokenWise Skill Format v1.0.
 See [`docs/skill-format.md`](docs/skill-format.md) for the full specification.
 See [`templates/SKILL.template.md`](templates/SKILL.template.md) to create a new skill.
+
+## Evidence scope
+
+These are behavioral optimization instructions. Actual token and monetary savings, live-agent execution, caching performance improvement and adaptive superiority remain unverified. Host compatibility and filesystem boundaries require qualification for each environment.

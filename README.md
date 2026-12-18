@@ -153,8 +153,8 @@ UNDERSTAND → CLASSIFY → MINIMUM REQUIREMENTS
 - **Prefix & cache hygiene rules** — static prefix, mutable tail, immediate invalidation
 - **Output rules** — no repetition, match length to task, concise formatting
 - **Memory/conversation rules** — compact history, preserve important decisions
-- **MCP-compatible skill** — works as a behavioral skill with MCP-compatible agents (native MCP server planned)
-- **Model/provider agnostic** — works with any LLM
+- **Behavioral skill** for hosts that can load and follow skill instructions. Native MCP integration is planned.
+- **Provider-neutral instructions** with host and model compatibility evaluated individually.
 - **Quality safeguard** — correctness always beats brevity
 - **Skill format specification** — create your own skills using the same format
 - **Cross-platform CLI toolkit** — validate, footprint audit, profile packing, log comparison (`tools/tokenwise.mjs`)
@@ -300,7 +300,7 @@ To run a benchmark comparison:
 
 See [`docs/benchmarking.md`](docs/benchmarking.md) for the full methodology.
 
-> **Note:** Benchmark results in this repository are structural templates only.
+> **Evidence scope:** The repository includes reproducible offline fixture results and local runtime timings. Live agent quality, token savings and cost savings remain unverified.
 > Actual token counts must be measured in your specific agent and environment.
 > No percentage savings are claimed without measured evidence.
 
@@ -352,3 +352,11 @@ mcp  coding-agents  rag  context-management  agent-skills
 See the [offline benchmark guide](benchmarks/README.md) for the reproducible fixture suite, report commands and evidence limits.
 
 The [Phase 2 telemetry guide](docs/PHASE_2_TELEMETRY.md) covers local trace inspection and persistence.
+
+## Qualification status
+
+The offline suite passes on the tested Windows checkout. Real Codex reconciliation and actual optimization effectiveness remain unverified. See the [Phase 6.5 qualification report](docs/qualification/PHASE_6_5_FINAL_REPORT.md).
+
+## Current qualification
+
+TokenWise's mission is quality-aware, adaptive AI agent optimization with independently verified task quality. Behavioral profiles and offline tooling are available. Actual Codex telemetry was reconciled within the tested capture scope. Actual token and monetary savings, live-agent execution, adaptive superiority and production readiness remain unverified. The current effectiveness pilot is suspended following a Windows read-isolation failure in the tested configuration. [Development state](docs/DEVELOPMENT_STATE.md) · [Qualification closure](docs/qualification/PHASE_6_5_FINAL_REPORT.md#final-closure-and-strategic-handoff)

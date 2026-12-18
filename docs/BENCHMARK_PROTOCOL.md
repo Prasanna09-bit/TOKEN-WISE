@@ -106,3 +106,7 @@ Usage adapters accept OpenAI Chat and Responses usage, Anthropic Messages usage,
 All attempted runs are in the success-rate denominator. A successful run must meet critical validators. Numeric summaries include failed attempts with available measurements and count missing values separately. The standard deviation uses the sample denominator and p90 uses nearest rank. Cost per success requires complete costs and at least one success. Percentage change is undefined at zero baseline. Fixed replays cannot estimate live performance variance.
 
 Fixtures are bounded, hashed and copied before edits. Quality checks treat fixture files as data. Recorded exit and verification events are simulated. The temporary workspace provides isolation of replay writes. It is not an operating-system security sandbox.
+
+## Actual-agent qualification
+
+The [Stage 3 pilot protocol](qualification/REAL_AGENT_QUALIFICATION.md) defines matched execution, independent validation and explicit authorization. Report static instruction bytes separately from actual usage. Live results are currently unavailable.

@@ -1,0 +1,249 @@
+{
+  "schema_version": "qualification.c2.v1",
+  "revision": "ffc675748d5bd3a28ff15e189d1b060635f18855",
+  "codex_cli": "0.177.3",
+  "status": "verified",
+  "authorization": "approved_one_invocation_used",
+  "execution_count": 2,
+  "source": {
+    "event_types": [
+      "thread.started",
+      "turn.started",
+      "item.completed",
+      "turn.completed"
+    ],
+    "source_usage": {
+      "input_tokens": 12615,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5,
+      "reasoning_output_tokens": 0
+    },
+    "completed_turns": 1,
+    "inferred_total": 12620,
+    "model": null,
+    "actual_cost": null
+  },
+  "normalized": {
+    "observed_turns": {
+      "provenance": "inferred",
+      "value": 1
+    },
+    "input_tokens": {
+      "provenance": "measured",
+      "value": 12615
+    },
+    "output_tokens": {
+      "provenance": "measured",
+      "value": 5
+    },
+    "cached_tokens": {
+      "provenance": "measured",
+      "value": 9600
+    },
+    "reasoning_tokens": {
+      "provenance": "measured",
+      "value": 0
+    },
+    "total_tokens": {
+      "provenance": "inferred",
+      "value": 12620
+    },
+    "model_requests": {
+      "provenance": "unavailable",
+      "value": null
+    },
+    "cost_usd": {
+      "provenance": "unavailable",
+      "value": null
+    },
+    "tool_calls": {
+      "provenance": "unavailable",
+      "value": null
+    },
+    "elapsed_ms": {
+      "provenance": "unavailable",
+      "value": null
+    },
+    "source_summary": {
+      "format": "codex-exec-jsonl-v1",
+      "records": 4,
+      "unsupported": 1,
+      "duplicates": 0,
+      "imported_events": 4
+    },
+    "origin": "real_imported",
+    "task_outcome": "unknown",
+    "complete": false
+  },
+  "differences": {
+    "completed_turns": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_tokens": 0,
+    "reasoning_tokens": 0,
+    "total_tokens": 0
+  },
+  "ci_run_id": 49289548023,
+  "ci_job_conclusions": {
+    "validate": "success",
+    "ubuntu": "success",
+    "windows": "success"
+  },
+  "ci_job_logs": "Owner-supplied Ubuntu log reviewed; Windows details owner-attested; prior direct download returned HTTP 403.",
+  "exact_windows_clean_install_exit": 1,
+  "benchmark_pass": 46,
+  "legacy_pass": 8,
+  "legacy_skip": 1,
+  "validator_pass": 17,
+  "vd002": "verified",
+  "c1_copy_mode": {
+    "hoisted_operation": "workspace symlink",
+    "hoisted_exit": 1,
+    "hoisted_os_error": 5,
+    "exit": 1,
+    "clean_checkout": true,
+    "operation": "symlink",
+    "lockfile_unchanged": true,
+    "os_error": 5,
+    "isolated_store": true
+  },
+  "vd003": "verified",
+  "vd004": "verified",
+  "c1": "verified",
+  "ci_checkout_sha": "eda2284d37afc33e64cefb205acfd3196e63c3d0",
+  "execution": {
+    "tool_activity": null,
+    "duration_ms": 15990,
+    "error": "In-process app-server initialization denied by Windows (OS error 5)",
+    "trace_bytes": 0,
+    "event_types": [],
+    "exit": 1,
+    "retries": 0,
+    "task_outcome": null,
+    "model": null
+  },
+  "successful_cli_invocations": 1,
+  "failed_cli_invocations": 1,
+  "confirmed_provider_backed_turns": 1,
+  "provider_api_requests": null,
+  "owner_execution": {
+    "exit": 0,
+    "cli": "0.177.3",
+    "duration_ms": null,
+    "trace_bytes": 367,
+    "stderr_bytes": 453,
+    "trace_sha256": "1a3535bfca15df0f2a551dfe35c6a5a9d7536799b9274d5da77bc90a1d2b76a4",
+    "exact_response_match": true
+  },
+  "privacy": {
+    "thread_id_absent": true,
+    "response_absent": true,
+    "prompt_absent": true,
+    "path_absent": true,
+    "sensitive_keys_absent": true,
+    "trace_unchanged": true
+  },
+  "criteria": [
+    {
+      "id": "AC01",
+      "status": "Verified",
+      "evidence": "C1 closure recorded"
+    },
+    {
+      "id": "AC02",
+      "status": "Verified",
+      "evidence": "Owner capture identifies Codex CLI 0.177.3"
+    },
+    {
+      "id": "AC03",
+      "status": "Verified",
+      "evidence": "Installed help and observed UTF-8 JSONL"
+    },
+    {
+      "id": "AC04",
+      "status": "Verified",
+      "evidence": "Explicit authorization to inspect the two exact files"
+    },
+    {
+      "id": "AC05",
+      "status": "Verified",
+      "evidence": "Owner invocation exited 0 and one completed turn was observed"
+    },
+    {
+      "id": "AC06",
+      "status": "Verified",
+      "evidence": "367 bytes, strict UTF-8 and four parsed JSONL records"
+    },
+    {
+      "id": "AC07",
+      "status": "Verified",
+      "evidence": "Independent raw extraction before TokenWise import"
+    },
+    {
+      "id": "AC08",
+      "status": "Verified",
+      "evidence": "12,615 measured input tokens"
+    },
+    {
+      "id": "AC09",
+      "status": "Verified",
+      "evidence": "5 measured output tokens"
+    },
+    {
+      "id": "AC10",
+      "status": "Verified",
+      "evidence": "9,600 cached input tokens included in input"
+    },
+    {
+      "id": "AC11",
+      "status": "Verified",
+      "evidence": "Explicit zero reasoning output tokens included in output"
+    },
+    {
+      "id": "AC12",
+      "status": "Verified",
+      "evidence": "12,620 inferred total, exact agreement"
+    },
+    {
+      "id": "AC13",
+      "status": "Verified",
+      "evidence": "Request count, model, time and monetary cost remain unavailable"
+    },
+    {
+      "id": "AC14",
+      "status": "Verified",
+      "evidence": "Equivalent-duplicate regression passed"
+    },
+    {
+      "id": "AC15",
+      "status": "Verified",
+      "evidence": "Conflicting-duplicate regression passed"
+    },
+    {
+      "id": "AC16",
+      "status": "Verified",
+      "evidence": "Unsupported and incomplete event regressions passed; actual response item filtered"
+    },
+    {
+      "id": "AC17",
+      "status": "Verified",
+      "evidence": "Actual normalized report passed targeted privacy checks"
+    },
+    {
+      "id": "AC18",
+      "status": "Verified",
+      "evidence": "Build and mandatory regressions passed with one known platform skip"
+    },
+    {
+      "id": "AC19",
+      "status": "Verified",
+      "evidence": "No additional invocation during reconciliation; failed managed attempt retained"
+    },
+    {
+      "id": "AC20",
+      "status": "Verified",
+      "evidence": "Actual supported Codex usage and privacy independently reconciled"
+    }
+  ]
+}

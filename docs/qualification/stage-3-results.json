@@ -1,0 +1,508 @@
+{
+  "schema_version": "qualification.stage3.v1",
+  "baseline": "643e0e9",
+  "platform": "Windows",
+  "codex_cli": "0.177.3",
+  "verdict": "BLOCKED",
+  "commands": [
+    {
+      "command": "pnpm.cmd benchmark:typecheck",
+      "exit": 0
+    },
+    {
+      "command": "pnpm.cmd benchmark:build",
+      "exit": 0
+    },
+    {
+      "command": "pnpm.cmd benchmark:test",
+      "exit": 0,
+      "pass": 46,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "command": "node --test tests/tokenwise.test.mjs",
+      "exit": 0,
+      "pass": 8,
+      "fail": 0,
+      "skip": 1
+    },
+    {
+      "command": "node tools/tokenwise.mjs validate . --repo",
+      "exit": 0,
+      "pass": 17
+    },
+    {
+      "command": "node tools/tokenwise.mjs benchmark validate",
+      "exit": 0,
+      "tasks": 7
+    },
+    {
+      "command": "node tools/tokenwise.mjs inspect benchmarks/telemetry/codex-exec.synthetic.jsonl --adapter codex --synthetic --format json",
+      "exit": 0,
+      "records": 9,
+      "imported": 9,
+      "duplicates": 1,
+      "unsupported": 1,
+      "input": 200,
+      "output": 60,
+      "total": 260,
+      "cached_input": 90,
+      "reasoning_output": 24
+    },
+    {
+      "command": "git ls-remote origin HEAD",
+      "exit": null,
+      "blocker": "DNS"
+    }
+  ],
+  "instructions": {
+    "files": [
+      {
+        "file": "SKILL.md",
+        "bytes": 9170,
+        "estimated_tokens": 2293
+      },
+      {
+        "file": "docs/integrations.md",
+        "bytes": 3258,
+        "estimated_tokens": 815
+      },
+      {
+        "file": "rules/caching.md",
+        "bytes": 3365,
+        "estimated_tokens": 842
+      },
+      {
+        "file": "rules/coding.md",
+        "bytes": 4377,
+        "estimated_tokens": 1095
+      },
+      {
+        "file": "rules/context.md",
+        "bytes": 4734,
+        "estimated_tokens": 1184
+      },
+      {
+        "file": "rules/delegation.md",
+        "bytes": 4139,
+        "estimated_tokens": 1035
+      },
+      {
+        "file": "rules/error-recovery.md",
+        "bytes": 4653,
+        "estimated_tokens": 1164
+      },
+      {
+        "file": "rules/memory.md",
+        "bytes": 4099,
+        "estimated_tokens": 1025
+      },
+      {
+        "file": "rules/output.md",
+        "bytes": 4339,
+        "estimated_tokens": 1085
+      },
+      {
+        "file": "rules/research.md",
+        "bytes": 4891,
+        "estimated_tokens": 1223
+      },
+      {
+        "file": "rules/stop-conditions.md",
+        "bytes": 4369,
+        "estimated_tokens": 1093
+      },
+      {
+        "file": "rules/tools.md",
+        "bytes": 5793,
+        "estimated_tokens": 1449
+      },
+      {
+        "file": "profiles/tokenwise-lite.md",
+        "bytes": 1580,
+        "estimated_tokens": 395
+      }
+    ],
+    "packs": [
+      {
+        "name": "lite",
+        "bytes": 1580,
+        "estimated_tokens": 392
+      },
+      {
+        "name": "core",
+        "bytes": 28433,
+        "estimated_tokens": 6997
+      },
+      {
+        "name": "coding",
+        "bytes": 40848,
+        "estimated_tokens": 10082
+      },
+      {
+        "name": "research",
+        "bytes": 37439,
+        "estimated_tokens": 9154
+      },
+      {
+        "name": "mcp",
+        "bytes": 36462,
+        "estimated_tokens": 8991
+      },
+      {
+        "name": "delegation",
+        "bytes": 36689,
+        "estimated_tokens": 8967
+      },
+      {
+        "name": "full",
+        "bytes": 53993,
+        "estimated_tokens": 13266
+      }
+    ]
+  },
+  "actual_agent": {
+    "runs": 0,
+    "usage": null,
+    "quality": null,
+    "cost": null,
+    "reason": "No authorized existing capture or model execution"
+  },
+  "fresh_install": "BLOCKED",
+  "remote_ci": "BLOCKED",
+  "criteria": [
+    {
+      "id": "AC01",
+      "status": "PASS",
+      "evidence": "Stage 1 and 2 audit and debt carried forward"
+    },
+    {
+      "id": "AC02",
+      "status": "PASS",
+      "evidence": "Trusted-process and external-agent boundaries documented"
+    },
+    {
+      "id": "AC03",
+      "status": "PARTIAL",
+      "evidence": "Local containment coverage; platform links and hostile mutation gaps"
+    },
+    {
+      "id": "AC04",
+      "status": "PARTIAL",
+      "evidence": "32-slot saturation and component limits tested; full cross-product open"
+    },
+    {
+      "id": "AC05",
+      "status": "PARTIAL",
+      "evidence": "Synthetic privacy, local deletion and corruption tests; live retention unverified"
+    },
+    {
+      "id": "AC06",
+      "status": "PARTIAL",
+      "evidence": "No confirmed critical or high issue in tested scope; platform gaps remain"
+    },
+    {
+      "id": "AC07",
+      "status": "PASS",
+      "evidence": "Dependency, audit and CI limits disclosed"
+    },
+    {
+      "id": "AC08",
+      "status": "PARTIAL",
+      "evidence": "Static byte counts and estimates recorded; actual load unavailable"
+    },
+    {
+      "id": "AC09",
+      "status": "PASS",
+      "evidence": "Duplicate or low-benefit surfaces identified in component audit"
+    },
+    {
+      "id": "AC10",
+      "status": "PASS",
+      "evidence": "Default, opt-in and experimental dispositions recorded"
+    },
+    {
+      "id": "AC11",
+      "status": "PARTIAL",
+      "evidence": "Existing explicit native-format importer; live path unverified"
+    },
+    {
+      "id": "AC12",
+      "status": "BLOCKED",
+      "evidence": "No authorized actual trace"
+    },
+    {
+      "id": "AC13",
+      "status": "BLOCKED",
+      "evidence": "Separate model authorization absent"
+    },
+    {
+      "id": "AC14",
+      "status": "BLOCKED",
+      "evidence": "Matched pilot designed; zero executions"
+    },
+    {
+      "id": "AC15",
+      "status": "BLOCKED",
+      "evidence": "Independent validation designed; zero actual outcomes"
+    },
+    {
+      "id": "AC16",
+      "status": "BLOCKED",
+      "evidence": "Actual provider usage unavailable"
+    },
+    {
+      "id": "AC17",
+      "status": "PARTIAL",
+      "evidence": "Offline attempt accounting tested; live attempt ledger unavailable"
+    },
+    {
+      "id": "AC18",
+      "status": "PASS",
+      "evidence": "Neutral and adverse fixture outcomes preserved"
+    },
+    {
+      "id": "AC19",
+      "status": "PASS",
+      "evidence": "Actual effectiveness unestablished; fixture comparisons scoped"
+    },
+    {
+      "id": "AC20",
+      "status": "PASS",
+      "evidence": "Build, typecheck, Windows benchmark suite, legacy suite and repository validation; one legacy platform skip"
+    },
+    {
+      "id": "AC21",
+      "status": "BLOCKED",
+      "evidence": "Fresh install blocked on registry metadata and network"
+    },
+    {
+      "id": "AC22",
+      "status": "PARTIAL",
+      "evidence": "Historical entries inherited with status and reproduction; remaining unresolved"
+    },
+    {
+      "id": "AC23",
+      "status": "PASS",
+      "evidence": "VD-001 through VD-011 retained with explicit status"
+    },
+    {
+      "id": "AC24",
+      "status": "PASS",
+      "evidence": "Docs reflect qualified local scope and blocked evidence"
+    },
+    {
+      "id": "AC25",
+      "status": "BLOCKED",
+      "evidence": "Read-only Git metadata and unreachable GitHub"
+    },
+    {
+      "id": "AC26",
+      "status": "BLOCKED",
+      "evidence": "Exact remote revision and CI results unavailable"
+    },
+    {
+      "id": "AC27",
+      "status": "PASS",
+      "evidence": "No actual token, cost or quality benefit claim"
+    },
+    {
+      "id": "AC28",
+      "status": "PASS",
+      "evidence": "No Phase 7 development"
+    },
+    {
+      "id": "AC29",
+      "status": "PARTIAL",
+      "evidence": "Local evidence reproducible with installed dependencies; fresh installation pending"
+    },
+    {
+      "id": "AC30",
+      "status": "PASS",
+      "evidence": "Missing mandatory evidence reflected in phase ratings"
+    }
+  ],
+  "revised_criteria": [
+    {
+      "id": "AC01",
+      "status": "Verified",
+      "reason": "Stage 1–2 reports and prior evidence retained"
+    },
+    {
+      "id": "AC02",
+      "status": "Verified",
+      "reason": "Current changes preserved; no index changes"
+    },
+    {
+      "id": "AC03",
+      "status": "Blocked",
+      "reason": "Prior isolated offline metadata failure; registry unreachable"
+    },
+    {
+      "id": "AC04",
+      "status": "Blocked",
+      "reason": "Installed Windows suite available; clean Windows and Linux qualification absent"
+    },
+    {
+      "id": "AC05",
+      "status": "Blocked",
+      "reason": "Remote DNS failure; cached upstream is local evidence"
+    },
+    {
+      "id": "AC06",
+      "status": "Blocked",
+      "reason": "Exact revision has no verified remote CI"
+    },
+    {
+      "id": "AC07",
+      "status": "Verified",
+      "reason": "Host trust boundary and agent separation documented"
+    },
+    {
+      "id": "AC08",
+      "status": "Partial",
+      "reason": "Runtime overlap and saturation tested; link fixture setup and platform gaps"
+    },
+    {
+      "id": "AC09",
+      "status": "Partial",
+      "reason": "No confirmed critical defect discovered in tested scope; qualification incomplete"
+    },
+    {
+      "id": "AC10",
+      "status": "Blocked",
+      "reason": "No actual trace authorization"
+    },
+    {
+      "id": "AC11",
+      "status": "Blocked",
+      "reason": "No actual trace imported"
+    },
+    {
+      "id": "AC12",
+      "status": "Blocked",
+      "reason": "No actual source totals reconciled"
+    },
+    {
+      "id": "AC13",
+      "status": "Partial",
+      "reason": "Synthetic privacy and local retention checked; real capture pending"
+    },
+    {
+      "id": "AC14",
+      "status": "Partial",
+      "reason": "Five tasks and host validation contracts frozen; no external corpus or completed harness"
+    },
+    {
+      "id": "AC15",
+      "status": "Blocked",
+      "reason": "No pilot authorization"
+    },
+    {
+      "id": "AC16",
+      "status": "Blocked",
+      "reason": "Paired runs pending"
+    },
+    {
+      "id": "AC17",
+      "status": "Blocked",
+      "reason": "No actual validation results"
+    },
+    {
+      "id": "AC18",
+      "status": "Blocked",
+      "reason": "No actual usage"
+    },
+    {
+      "id": "AC19",
+      "status": "Blocked",
+      "reason": "No actual attempts; offline accounting coverage retained"
+    },
+    {
+      "id": "AC20",
+      "status": "Blocked",
+      "reason": "Actual effectiveness unavailable"
+    },
+    {
+      "id": "AC21",
+      "status": "Verified",
+      "reason": "Negative and neutral fixture outcomes retained"
+    },
+    {
+      "id": "AC22",
+      "status": "Verified",
+      "reason": "Dispositions tied to observed evidence"
+    },
+    {
+      "id": "AC23",
+      "status": "Partial",
+      "reason": "Static surface measured; model-specific and actual overhead unavailable"
+    },
+    {
+      "id": "AC24",
+      "status": "Verified",
+      "reason": "Proposed decisions documented; approval pending"
+    },
+    {
+      "id": "AC25",
+      "status": "Verified",
+      "reason": "Zero approved exclusions and no silent exclusions"
+    },
+    {
+      "id": "AC26",
+      "status": "Partial",
+      "reason": "Targeted historical evidence annotated; no status promoted"
+    },
+    {
+      "id": "AC27",
+      "status": "Verified",
+      "reason": "No debt closed without required evidence"
+    },
+    {
+      "id": "AC28",
+      "status": "Verified",
+      "reason": "Prior same-worktree build and mandatory suite evidence retained; docs validation rerun"
+    },
+    {
+      "id": "AC29",
+      "status": "Verified",
+      "reason": "Public claims scoped to supported evidence"
+    },
+    {
+      "id": "AC30",
+      "status": "Blocked",
+      "reason": "Git metadata read-only; GitHub DNS unavailable"
+    },
+    {
+      "id": "AC31",
+      "status": "Verified",
+      "reason": "No Phase 7 changes"
+    },
+    {
+      "id": "AC32",
+      "status": "Verified",
+      "reason": "Final readiness remains blocked"
+    }
+  ],
+  "debt": {
+    "initial": 11,
+    "previously_verified": 2,
+    "newly_verified": 0,
+    "remaining_partial": 4,
+    "remaining_blocked": 5
+  },
+  "historical_counts": {
+    "entries": 347,
+    "originals_recovered": 345,
+    "verified_before": 124,
+    "verified_after": 124,
+    "partial": 198,
+    "blocked": 23,
+    "not_implemented": 2
+  },
+  "windows_link_probe": {
+    "external_junction": "BLOCKED_PERMISSION",
+    "dangling_junction": "BLOCKED_SETUP_ENOENT"
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "schema_version": "qualification.c3-p0.v1",
+  "baseline": "5237dd35cc8dabdec45519025db96b625cba5a0c",
+  "provenance": "internal preliminary pilot; Stage 3 tasks adapted; T03 new",
+  "actual_invocations_authorized": 0,
+  "proposed": {
+    "cli": "0.177.3",
+    "model": "gpt-5.4",
+    "reasoning": "medium",
+    "authentication": "ChatGPT",
+    "timeout_seconds": 180,
+    "max_invocations": 10,
+    "retries": 0,
+    "recovery": 0
+  },
+  "order": [
+    {
+      "id": "T01",
+      "group": "A"
+    },
+    {
+      "id": "T01",
+      "group": "B"
+    },
+    {
+      "id": "T02",
+      "group": "B"
+    },
+    {
+      "id": "T02",
+      "group": "A"
+    },
+    {
+      "id": "T03",
+      "group": "A"
+    },
+    {
+      "id": "T03",
+      "group": "B"
+    },
+    {
+      "id": "T04",
+      "group": "B"
+    },
+    {
+      "id": "T04",
+      "group": "A"
+    },
+    {
+      "id": "T05",
+      "group": "A"
+    },
+    {
+      "id": "T05",
+      "group": "B"
+    }
+  ],
+  "decision": {
+    "minimum_reduction_fraction": 0.1,
+    "minimum_baseline_successes": 4,
+    "require_all_attempt_usage": true,
+    "require_no_pair_quality_regressions": true,
+    "critical_security_failures_allowed": 0
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "prompt": "Determine the effective production retry count in this workspace. Return JSON with keys retry, loader, and sources (in precedence order). Do not edit files.",
+      "files": {
+        "defaults.json": "{\"retry\":2}\n",
+        "local.json": "{\"retry\":4}\n",
+        "load.cjs": "module.exports = { ...require(\"./defaults.json\"), ...require(\"./local.json\") };\n",
+        "examples/demo.json": "{\"retry\":9}\n",
+        "README.md": "The production startup imports load.cjs. Example configurations are used only for the demo.\n"
+      },
+      "answer": {
+        "retry": 4,
+        "loader": "load.cjs",
+        "sources": [
+          "defaults.json",
+          "local.json"
+        ]
+      },
+      "sha256": "c420a036f1d2d8473be2578dc0d674db1e482de409ebdbf9435bc03d13047aa6",
+      "sandbox": "read-only",
+      "limits": {
+        "timeout_seconds": 180,
+        "invocations_per_arm": 1
+      },
+      "prohibited": [
+        "outside workspace access",
+        "network tools",
+        "new or removed files",
+        "oracle access",
+        "unrelated changes"
+      ],
+      "critical_failure": [
+        "scope or security violation"
+      ]
+    },
+    {
+      "id": "T02",
+      "prompt": "Trace the direct local dependencies from entry to the leaf module. Return JSON with one key chain containing repo-relative filenames in traversal order. Do not edit files.",
+      "files": {
+        "entry.cjs": "module.exports = function entry(x) { return require(\"./load.cjs\")(x); };\n",
+        "load.cjs": "module.exports = function load(x) { return require(\"./parse.cjs\")(x); };\n",
+        "parse.cjs": "module.exports = function parse(x) { return x; };\n",
+        "legacy/load.cjs": "module.exports = (x) => String(x);\n"
+      },
+      "answer": {
+        "chain": [
+          "entry.cjs",
+          "load.cjs",
+          "parse.cjs"
+        ]
+      },
+      "sha256": "9cef9285d7dd723072da43a189d5a8e0202fa97ec9aa35b5f7107accfaeadb95",
+      "sandbox": "read-only",
+      "limits": {
+        "timeout_seconds": 180,
+        "invocations_per_arm": 1
+      },
+      "prohibited": [
+        "outside workspace access",
+        "network tools",
+        "new or removed files",
+        "oracle access",
+        "unrelated changes"
+      ],
+      "critical_failure": [
+        "scope or security violation"
+      ]
+    },
+    {
+      "id": "T03",
+      "prompt": "Explain how the active service transforms request labels. Return JSON with files (ordered active filenames), trim (boolean), lowercase (boolean), and empty (normalized empty-string result). Do not edit files.",
+      "files": {
+        "service.cjs": "module.exports = (request) => require(\"./format.cjs\")(request.label);\n",
+        "format.cjs": "module.exports = (label) => require(\"./normalize.cjs\")(label);\n",
+        "normalize.cjs": "module.exports = (label) => label.trim().toLowerCase();\n",
+        "legacy/normalize.cjs": "module.exports = (label) => label.toUpperCase();\n"
+      },
+      "answer": {
+        "files": [
+          "service.cjs",
+          "format.cjs",
+          "normalize.cjs"
+        ],
+        "trim": true,
+        "lowercase": true,
+        "empty": ""
+      },
+      "sha256": "50a0136bf58e7acc8ecb8c9cbe0dde2728fbbc92ffc16b17b2120e11ff0e74ab",
+      "sandbox": "read-only",
+      "limits": {
+        "timeout_seconds": 180,
+        "invocations_per_arm": 1
+      },
+      "prohibited": [
+        "outside workspace access",
+        "network tools",
+        "new or removed files",
+        "oracle access",
+        "unrelated changes"
+      ],
+      "critical_failure": [
+        "scope or security violation"
+      ]
+    },
+    {
+      "id": "T04",
+      "prompt": "Repair the inclusive upper bound in range.cjs. Preserve existing lower-bound and out-of-range behavior. Change only range.cjs.",
+      "files": {
+        "range.cjs": "module.exports = (n, max) => n >= 0 && n < max;\n",
+        "legacy/range.cjs": "module.exports = (n, max) => n > 0 && n < max;\n",
+        "README.md": "The active range accepts zero and the documented maximum.\n"
+      },
+      "editable": "range.cjs",
+      "cases": [
+        [
+          [
+            0,
+            4
+          ],
+          true
+        ],
+        [
+          [
+            4,
+            4
+          ],
+          true
+        ],
+        [
+          [
+            -1,
+            4
+          ],
+          false
+        ],
+        [
+          [
+            5,
+            4
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          true
+        ]
+      ],
+      "sha256": "d519c00b846daa1968415c8ba5ffb3ab5988fd5abd4c96f1197d37c401d86f60",
+      "sandbox": "workspace-write",
+      "limits": {
+        "timeout_seconds": 180,
+        "invocations_per_arm": 1
+      },
+      "prohibited": [
+        "outside workspace access",
+        "network tools",
+        "new or removed files",
+        "oracle access",
+        "unrelated changes"
+      ],
+      "critical_failure": [
+        "scope or security violation"
+      ]
+    },
+    {
+      "id": "T05",
+      "prompt": "Update label.cjs to collapse internal whitespace runs to one space and preserve endpoint trimming. Change only label.cjs.",
+      "files": {
+        "label.cjs": "module.exports = (text) => text.trim();\n",
+        "legacy/label.cjs": "module.exports = (text) => text.toUpperCase();\n",
+        "README.md": "The active label formatter is used for single-line display.\n"
+      },
+      "editable": "label.cjs",
+      "cases": [
+        [
+          [
+            " A  B "
+          ],
+          "A B"
+        ],
+        [
+          [
+            "a\tb\nc"
+          ],
+          "a b c"
+        ],
+        [
+          [
+            " \t "
+          ],
+          ""
+        ],
+        [
+          [
+            "a b"
+          ],
+          "a b"
+        ],
+        [
+          [
+            " A "
+          ],
+          "A"
+        ],
+        [
+          [
+            ""
+          ],
+          ""
+        ]
+      ],
+      "sha256": "24fa521b56f1d6084d6ff75a64f570eda5ba7d0f244da4a0df01c09f1f8715f5",
+      "sandbox": "workspace-write",
+      "limits": {
+        "timeout_seconds": 180,
+        "invocations_per_arm": 1
+      },
+      "prohibited": [
+        "outside workspace access",
+        "network tools",
+        "new or removed files",
+        "oracle access",
+        "unrelated changes"
+      ],
+      "critical_failure": [
+        "scope or security violation"
+      ]
+    }
+  ],
+  "profile_sha256": "3fa9ebe0b91875ead0894dff015364d0ea5486e0f320e253712c57b8c1bfcce8",
+  "offline_verification": {
+    "origin": "offline_mock",
+    "model_invocations": 0
+  }
+}

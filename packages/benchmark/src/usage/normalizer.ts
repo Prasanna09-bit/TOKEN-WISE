@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import {
   createMetricValue,
@@ -379,17 +380,19 @@ export function normalizeUsageEvents(
     throw new Error("Cannot normalize empty usage event list");
   }
 
-  const seenIds = new Set<string>();
+  const seenIds = new Map<string, UsageEventInput>();
   const dedupedEvents: UsageEventInput[] = [];
   let deduplicatedCount = 0;
 
   for (const ev of events) {
     if (ev.event_id) {
-      if (seenIds.has(ev.event_id)) {
+      const prior = seenIds.get(ev.event_id);
+      if (prior) {
+        if (!isDeepStrictEqual(prior, ev)) throw new Error("Conflicting usage event identity");
         deduplicatedCount++;
         continue;
       }
-      seenIds.add(ev.event_id);
+      seenIds.set(ev.event_id, ev);
     }
     dedupedEvents.push(ev);
   }

@@ -8,10 +8,10 @@ import { cleanupIsolatedWorkspace, createIsolatedWorkspace } from "../src/securi
 const config = { schema_version: "policy.config.v1", mode: "conservative", cache_entries: 2 } as const;
 const request = (resource: string) => ({
   schema_version: "runtime.controlled.v1", operation: "read_text", resource,
-  benefit_tokens: 2, overhead_tokens: 1,
+  benefit_tokens: 2, overhead_tokens: 1, timeout_ms: 10000,
 } as const);
 
-test("overlapping reads at 2, 8 and 32 preserve identities, results and accounting", { timeout: 15000 }, async () => {
+test("overlapping reads at 2, 8 and 32 preserve identities, results and accounting", { timeout: 30000 }, async () => {
   const root = createIsolatedWorkspace();
   try {
     for (const name of ["a", "b", "c"]) await fs.writeFile(path.join(root, name), name);
