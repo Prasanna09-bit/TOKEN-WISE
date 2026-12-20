@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## 2026-12-20 — Phase 6.6F0 closure
+
+[Decision C](research/phase-6-6f0-closure/PHASE_6_6F0_CLOSURE_REPORT.md) closes the current effectiveness experiment as inconclusive. Three clean replays leave the earlier failure unexplained. Serialized bytes fell 1.74%. Actual token savings remain unknown. F1 stays blocked. Phase 6.6G is recommended for separate review only. Earlier entries below are historical.
+
 **Last Updated:** 2026-12-14
 **Current phase:** Phase 6.5 Stage 1 foundation audit. The Phase 0 notes below are historical.
 **Audited baseline:** 643e0e9 on feat/phase-6-adaptive-learning. See the [Stage 1 audit](qualification/PHASE_6_5_STAGE_1_AUDIT.md).
