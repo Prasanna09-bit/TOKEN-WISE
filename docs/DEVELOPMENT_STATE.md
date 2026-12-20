@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## 2026-12-20 — Phase 7B candidate corpus preparation
+
+The [Phase 7B report](research/phase-7/PHASE_7B_CORPUS_REPORT.md) records 12 development tasks and 18 inactive candidate held-out tasks across five original fixtures. Static recipe and resource checks passed. The local owner-controlled custody folder holds the candidate oracle and the public manifest records its commitment. Independent authorship, owner approval of activation and an implementation-agent information boundary remain outstanding. Phase 7C and held-out treatment execution have not started. Existing verification debt carries forward.
+
 ## 2026-12-20 — Phase 7A protocol preparation
 
 [Phase 7A report](research/phase-7/PHASE_7A_FINAL_REPORT.md): technical feasibility B accepted; owner Windows regression and historical integrity verification complete (owner-reported). Protocol amendments prepared for owner approval; corpus independence and oracle custody unresolved. Publication requires owner action. Phase 7B is corpus/oracle/custody preparation only; implementation belongs to 7C. Phase 7B and later not initiated. No held-out evaluation, experimental model calls, authentication, production changes or adaptive activation. VD-001 BLOCKED; VD-007 and VD-008 PARTIAL. C3, V2, F1 and historical intermittent failure limitations preserved.

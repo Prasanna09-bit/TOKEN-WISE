@@ -1,0 +1,6 @@
+{
+  "observer": false,
+  "dispatcher": true,
+  "delegated": "release:supervised",
+  "direct": "release:standard"
+}

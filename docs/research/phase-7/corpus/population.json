@@ -1,0 +1,645 @@
+{
+  "schema": "phase7b-population-v1",
+  "status": "candidate-inactive",
+  "license": "MIT",
+  "provenance": "original-synthetic",
+  "limits": {
+    "deliveryBytes": 65536,
+    "sourceBytes": 65536,
+    "fileBytes": 32768,
+    "files": 24,
+    "depth": 8,
+    "queryCodeUnits": 512,
+    "attemptsPerArm": 1,
+    "retries": 0,
+    "deadlineMs": 15000
+  },
+  "projects": [
+    {
+      "id": "quay-access",
+      "root": "projects/quay-access",
+      "sourceManifestSha256": "5c2ea16653835ab3941459da302f8c941cc36265ccf73d69e297cd6f0f84d9b2",
+      "files": [
+        {
+          "path": "client/actions.json",
+          "bytes": 92,
+          "sha256": "6d958b8bd848daa8e5fda3134662a4bd072b4a8e1c6d660c07e53ff8f70ab9ae"
+        },
+        {
+          "path": "server/actions.json",
+          "bytes": 114,
+          "sha256": "bf6c78e46bb30117dd6106827bf32805799a9f105a6a0a376ea8793e3aaa3657"
+        },
+        {
+          "path": "server/failures.md",
+          "bytes": 199,
+          "sha256": "058f92d9fd12ccdf596b1fcf2d97f28a88697c69cf27bbcc7996a1b1173a6033"
+        },
+        {
+          "path": "server/roles.json",
+          "bytes": 115,
+          "sha256": "633101d73b4b111d715bdd54244fe0c36aabe7d1c7124a12be61a989ce597e8a"
+        }
+      ]
+    },
+    {
+      "id": "kiln-cli",
+      "root": "projects/kiln-cli",
+      "sourceManifestSha256": "97727ed57d734e6b484d43a389ee85bf42185355f0cad5f0e5abdf4f5b3bfb11",
+      "files": [
+        {
+          "path": "commands/aliases.json",
+          "bytes": 51,
+          "sha256": "b18dbaf3cc47cd63b6dd9bd9d2df6d57f34a2529d6427815c0268cb4db7bb4d7"
+        },
+        {
+          "path": "commands/output.json",
+          "bytes": 53,
+          "sha256": "d519e21407a36ffb2506102090eb94157e2eceba727acaec740db980a0f110ab"
+        },
+        {
+          "path": "commands/precedence.md",
+          "bytes": 117,
+          "sha256": "4f700da502f28fd135d0a0130fc92cb8024a6e610fcb7b7a46ea182b0efaeace"
+        },
+        {
+          "path": "settings/defaults.json",
+          "bytes": 77,
+          "sha256": "33b949f72af69091f0985e484d892156d805d621a1671972760c16bbcda890fa"
+        },
+        {
+          "path": "settings/invocation.json",
+          "bytes": 77,
+          "sha256": "cd520b3ceb1a8fefdc9baa922f29b1cf2b0df1b3f43fc416abbfad39bb3cbef2"
+        },
+        {
+          "path": "settings/profile.json",
+          "bytes": 61,
+          "sha256": "ce3221656e55ae2fb5560a8bfb2933f8e098d0e4e7f0c324ee260f78f682d64e"
+        }
+      ]
+    },
+    {
+      "id": "orchard-dispatch",
+      "root": "projects/orchard-dispatch",
+      "sourceManifestSha256": "0f14976482878fb984fbad4bf551f7ae3da4a4147cd104ec9067de735cdbb61e",
+      "files": [
+        {
+          "path": "intake/flow.json",
+          "bytes": 95,
+          "sha256": "f109be67885439c2fa4c303ef21b434ffd5a956549c6defe2911c89c5f422a20"
+        },
+        {
+          "path": "orchestration/queues.json",
+          "bytes": 79,
+          "sha256": "c25caac4f2afd99e9dc0e1d053e2a29c5dda3507be497d94f30edb93beb90d0d"
+        },
+        {
+          "path": "workers/limits.json",
+          "bytes": 60,
+          "sha256": "fea57b1865e7680c44b0b972d6af52eac05b25447f2888886e1bed213bc25bc2"
+        },
+        {
+          "path": "workers/status.md",
+          "bytes": 124,
+          "sha256": "16ed74e1aeb1cc066d99c84a8c1b8a313c7914a407645bda33ba9137e13ff582"
+        }
+      ]
+    },
+    {
+      "id": "lumen-library",
+      "root": "projects/lumen-library",
+      "sourceManifestSha256": "a7d98396a10761392291a4b4431972ae3d9386527cfa31964756858bdd405ff2",
+      "files": [
+        {
+          "path": "adapters/canvas.json",
+          "bytes": 60,
+          "sha256": "a7553fb76eec60b7f521fe19914b2e771be072dca63cefd8d061d47f170f68cc"
+        },
+        {
+          "path": "adapters/vector.json",
+          "bytes": 58,
+          "sha256": "3d2ab607f0b98238330012c4dc2ca1260066a7c3dad01ef28f5a7f4af613ffab"
+        },
+        {
+          "path": "api/extensions.json",
+          "bytes": 46,
+          "sha256": "a902b59bdb1d425a540dc00a9c59e9c28b754475f050078df2bdcc802a2cb47e"
+        },
+        {
+          "path": "api/interfaces.json",
+          "bytes": 97,
+          "sha256": "ba69fff61872ad033533380aa503a07e7c09f309ffe77e179002947fcb71e903"
+        },
+        {
+          "path": "bindings/registry.json",
+          "bytes": 50,
+          "sha256": "fd1c538c3246a26b36c3a2354ff3ba2846334c4910a41ca9983b6c7ba52186a9"
+        }
+      ]
+    },
+    {
+      "id": "ferry-handbook",
+      "root": "projects/ferry-handbook",
+      "sourceManifestSha256": "90365a665790fed8a1170c234f6e6296906b4cd46c08c109eb9214839d18f4fc",
+      "files": [
+        {
+          "path": "guide/codes.json",
+          "bytes": 83,
+          "sha256": "286ac3e8a87576a27ccf899eb63e47b7d9a577a0fa8175abdc089bc63e82a122"
+        },
+        {
+          "path": "guide/escalation.json",
+          "bytes": 107,
+          "sha256": "54f4dd6be6c916f7759ebdb823eb6ea3aeae08932d13305f4e68739f9037b0c7"
+        },
+        {
+          "path": "guide/intake.md",
+          "bytes": 139,
+          "sha256": "5567eb443c410fcc9b77a5cffdcca2acdfd9ecb95e1d2068d0e08d6cf65bf3e2"
+        },
+        {
+          "path": "guide/maintenance.md",
+          "bytes": 1752,
+          "sha256": "d36f7a0a4f857660958bdc8fa5aca0642bca9300451ca3507fe10c4a70fe3ec8"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "quay-access-lookup",
+      "project": "quay-access",
+      "partition": "development",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "auth"
+      ],
+      "query": "What is the permission for viewing a hold on the server?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "quay-access-closed",
+      "project": "quay-access",
+      "partition": "development",
+      "difficulty": "medium",
+      "categories": [
+        "error handling",
+        "negation"
+      ],
+      "query": "Return the complete Inactive-yard result line for either access route.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "quay-access-observer",
+      "project": "quay-access",
+      "partition": "candidate-held-out",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "auth"
+      ],
+      "query": "Can an observer satisfy the server role check?",
+      "output": {
+        "type": "boolean",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "quay-access-bad-badge",
+      "project": "quay-access",
+      "partition": "candidate-held-out",
+      "difficulty": "medium",
+      "categories": [
+        "error handling",
+        "negation"
+      ],
+      "query": "Return the Badge rejection line when role resolution must be skipped.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "quay-access-server-create",
+      "project": "quay-access",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "auth",
+        "same-name conflict",
+        "distributed evidence"
+      ],
+      "query": "For createHold, report the server permission and the client action label in that order with the configured separator.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      },
+      "scenario": "misleading overlap"
+    },
+    {
+      "id": "quay-access-release",
+      "project": "quay-access",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "auth",
+        "same-name conflict",
+        "distributed evidence"
+      ],
+      "query": "Resolve the server releaseSource against the role table to get the release permission. The client copy uses the same setting name.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "kiln-cli-default-format",
+      "project": "kiln-cli",
+      "partition": "development",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "configuration"
+      ],
+      "query": "Which format is configured as the built-in default?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "kiln-cli-resolved-format",
+      "project": "kiln-cli",
+      "partition": "development",
+      "difficulty": "medium",
+      "categories": [
+        "multi-file dependency",
+        "configuration"
+      ],
+      "query": "Which output format applies to the captured invocation after profile fallback?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "kiln-cli-built-in-retry",
+      "project": "kiln-cli",
+      "partition": "candidate-held-out",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "configuration"
+      ],
+      "query": "How many retries do the built-in settings allow?",
+      "output": {
+        "type": "number",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "kiln-cli-color-override",
+      "project": "kiln-cli",
+      "partition": "candidate-held-out",
+      "difficulty": "medium",
+      "categories": [
+        "multi-file dependency",
+        "configuration",
+        "negation"
+      ],
+      "query": "Is color enabled for the recorded invocation under the precedence rules?",
+      "output": {
+        "type": "boolean",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "kiln-cli-override-retries",
+      "project": "kiln-cli",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "configuration",
+        "negation",
+        "distributed evidence"
+      ],
+      "query": "Resolve the recorded invocation retry count through all three precedence layers, preserving explicit overrides.",
+      "output": {
+        "type": "number",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "kiln-cli-stream",
+      "project": "kiln-cli",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "interface relationships",
+        "lexical stress",
+        "distributed evidence"
+      ],
+      "query": "Follow the invocation shortcut to the command registry and return the final output stream.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      },
+      "scenario": "alias"
+    },
+    {
+      "id": "orchard-dispatch-incoming",
+      "project": "orchard-dispatch",
+      "partition": "development",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup"
+      ],
+      "query": "Which stage accepts newly incoming dispatch items?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "orchard-dispatch-stale",
+      "project": "orchard-dispatch",
+      "partition": "development",
+      "difficulty": "medium",
+      "categories": [
+        "error handling",
+        "negation"
+      ],
+      "query": "Give the Worker stale status line used during replay.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "orchard-dispatch-scheduled-cap",
+      "project": "orchard-dispatch",
+      "partition": "development",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "distributed evidence"
+      ],
+      "query": "Trace the scheduled stage through queue assignment and report the worker concurrency cap.",
+      "output": {
+        "type": "number",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "orchard-dispatch-grading-cap",
+      "project": "orchard-dispatch",
+      "partition": "candidate-held-out",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup"
+      ],
+      "query": "What cap does the worker limit table assign to grading?",
+      "output": {
+        "type": "number",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "orchard-dispatch-replay-queue",
+      "project": "orchard-dispatch",
+      "partition": "candidate-held-out",
+      "difficulty": "medium",
+      "categories": [
+        "multi-file dependency",
+        "distributed evidence"
+      ],
+      "query": "Which queue receives the replay path from intake?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "orchard-dispatch-lane-pair",
+      "project": "orchard-dispatch",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "distributed evidence"
+      ],
+      "query": "Resolve the queues for incoming items and scheduled deliveries. Return their names in that order using the intake delimiter.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "lumen-library-api-encoding",
+      "project": "lumen-library",
+      "partition": "development",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "interface relationships",
+        "same-name conflict"
+      ],
+      "query": "What encoding does the public interface declaration name?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "lumen-library-archive-binding",
+      "project": "lumen-library",
+      "partition": "development",
+      "difficulty": "medium",
+      "categories": [
+        "multi-file dependency",
+        "interface relationships"
+      ],
+      "query": "Which concrete adapter is bound to the archive interface?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "lumen-library-extension",
+      "project": "lumen-library",
+      "partition": "candidate-held-out",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "interface relationships"
+      ],
+      "query": "Which rendering mode is assigned to the ink extension?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "lumen-library-canvas-version",
+      "project": "lumen-library",
+      "partition": "candidate-held-out",
+      "difficulty": "medium",
+      "categories": [
+        "interface relationships",
+        "same-name conflict"
+      ],
+      "query": "Both adapters use version. Report the version declared by canvas.",
+      "output": {
+        "type": "number",
+        "executor": "phase7b-path-aware-v1"
+      },
+      "scenario": "conflicting"
+    },
+    {
+      "id": "lumen-library-renderer-wire",
+      "project": "lumen-library",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "interface relationships",
+        "same-name conflict",
+        "distributed evidence"
+      ],
+      "query": "Resolve the renderer binding and report the selected adapter encoding, accounting for the declaration and the alternative adapter.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "lumen-library-probe-stability",
+      "project": "lumen-library",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "interface relationships",
+        "negation",
+        "distributed evidence"
+      ],
+      "query": "Does the probe interface resolve to a stable adapter? Follow its binding to the adapter declaration.",
+      "output": {
+        "type": "boolean",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "ferry-handbook-ticket",
+      "project": "ferry-handbook",
+      "partition": "development",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "error handling"
+      ],
+      "query": "Return the Ticket status line for maintenance intake.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "ferry-handbook-alarm",
+      "project": "ferry-handbook",
+      "partition": "development",
+      "difficulty": "medium",
+      "categories": [
+        "error handling",
+        "negation"
+      ],
+      "query": "Return the Alarm exception line associated with the pressure alarm warning.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "ferry-handbook-cabinet-desk",
+      "project": "ferry-handbook",
+      "partition": "development",
+      "difficulty": "hard",
+      "categories": [
+        "multi-file dependency",
+        "error handling",
+        "distributed evidence"
+      ],
+      "query": "Resolve the cabinet fault code to its escalation desk.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "ferry-handbook-berth-code",
+      "project": "ferry-handbook",
+      "partition": "candidate-held-out",
+      "difficulty": "easy",
+      "categories": [
+        "single-file lookup",
+        "error handling"
+      ],
+      "query": "What fault code is recorded for a berth incident?",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      }
+    },
+    {
+      "id": "ferry-handbook-fare-topic",
+      "project": "ferry-handbook",
+      "partition": "candidate-held-out",
+      "difficulty": "medium",
+      "categories": [
+        "lexical stress",
+        "negation"
+      ],
+      "query": "Dérogation tarifaire? Return whether the incident index covers this topic.",
+      "output": {
+        "type": "boolean",
+        "executor": "phase7b-path-aware-v1"
+      },
+      "scenario": "no-match topic"
+    },
+    {
+      "id": "ferry-handbook-release-notice",
+      "project": "ferry-handbook",
+      "partition": "candidate-held-out",
+      "difficulty": "hard",
+      "categories": [
+        "error handling",
+        "negation",
+        "lexical stress"
+      ],
+      "query": "Return the Release notice line after the post-repair warning about the panel signal.",
+      "output": {
+        "type": "string",
+        "executor": "phase7b-path-aware-v1"
+      },
+      "scenario": "late evidence, Unicode and CRLF"
+    }
+  ],
+  "taskRecordsSha256": "eb3bf036cc03f5ed707ef42fa66faa50ad7ca4211bb32117c5121fcbdff1c6fa",
+  "candidateOracleCommitment": {
+    "algorithm": "sha256",
+    "digest": "b315763647cfbe8085e4cea6574a82a487f3e461f7964993407b53e65ac1bdba"
+  }
+}

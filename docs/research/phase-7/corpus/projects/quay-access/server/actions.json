@@ -1,0 +1,6 @@
+{
+  "createHold": "hold:write",
+  "viewHold": "hold:read",
+  "releaseSource": "delegated",
+  "separator": " / "
+}
