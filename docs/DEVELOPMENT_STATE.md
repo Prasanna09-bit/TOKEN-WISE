@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## 2026-12-20 — Phase 7B qualification
+
+The [closure report](research/phase-7/PHASE_7B_CLOSURE_REPORT.md) records the methodological audit, verified oracle custody and synthetic access checks. The candidate remains inactive pending owner approval of the internally authored offline research scope and the launch preflight specified by the [implementation handoff](research/phase-7/PHASE_7C_IMPLEMENTATION_HANDOFF.md). Draft PR #7 tracks existing CI. Phase 7C and held-out treatments remain unstarted. VD-001 is blocked, and VD-007 and VD-008 remain partial.
+
 ## 2026-12-20 — Phase 7B candidate corpus preparation
 
 The [Phase 7B report](research/phase-7/PHASE_7B_CORPUS_REPORT.md) records 12 development tasks and 18 inactive candidate held-out tasks across five original fixtures. Static recipe and resource checks passed. The local owner-controlled custody folder holds the candidate oracle and the public manifest records its commitment. Independent authorship, owner approval of activation and an implementation-agent information boundary remain outstanding. Phase 7C and held-out treatment execution have not started. Existing verification debt carries forward.

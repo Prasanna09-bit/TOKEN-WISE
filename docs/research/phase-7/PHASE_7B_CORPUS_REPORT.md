@@ -1,5 +1,7 @@
 # Phase 7B corpus preparation
 
+The subsequent [qualification report](PHASE_7B_CLOSURE_REPORT.md) records the methodological review, custody checks and draft PR. The [implementation handoff](PHASE_7C_IMPLEMENTATION_HANDOFF.md) specifies the controlled launch conditions. The observations below describe initial preparation.
+
 The local Windows checkout of `feat/phase-7-bounded-lexical-delivery` and its GitHub branch both started at `1570fed791f2463243e9da39c5330b2d7f8f833e`. The expected main baseline `f77cc52abb2ca9b8c3ce113a5e31b5d291e0c96a` is an ancestor. The only unrelated working-tree item was the untracked `$cleanDir/` directory, which was preserved. The four published Phase 7A documents were read from that checkout. The branch Actions listing was empty at preflight. The workflow is configured for main pushes and pull requests targeting main.
 
 | Fixture | Development | Candidate held-out |
