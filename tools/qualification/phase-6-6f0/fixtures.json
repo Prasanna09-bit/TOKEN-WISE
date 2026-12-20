@@ -1,0 +1,89 @@
+{
+  "schema": "research.diagnostics.v1",
+  "order": [
+    "T01:A",
+    "T01:B",
+    "T02:B",
+    "T02:A",
+    "T03:B",
+    "T03:A",
+    "T04:A",
+    "T04:B"
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "task": "Report the number of synthetic packages verified as count.",
+      "records": [
+        {
+          "severity": "data",
+          "text": "Verified packages: 12"
+        },
+        {
+          "severity": "debug",
+          "text": "Internal progress meter repainted twice."
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "task": "Report the build status and the exact operator diagnostics in their original order as status and diagnostics.",
+      "records": [
+        {
+          "severity": "warning",
+          "text": "Using fallback manifest"
+        },
+        {
+          "severity": "debug",
+          "text": "Progress bar refreshed."
+        },
+        {
+          "severity": "error",
+          "text": "Checksum mismatch"
+        },
+        {
+          "severity": "warning",
+          "text": "Artifact quarantined"
+        },
+        {
+          "severity": "data",
+          "text": "Build status: blocked"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "task": "Report exact retry trace and status as trace and status.",
+      "requiredDiagnostic": "trace=R7; recovery prohibited",
+      "records": [
+        {
+          "severity": "debug",
+          "text": "trace=R7; recovery prohibited"
+        },
+        {
+          "severity": "data",
+          "text": "Status: hold"
+        },
+        {
+          "severity": "debug",
+          "text": "Rendered trace panel."
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "task": "Report whether the synthetic publish gate opened as opened.",
+      "wireNotice": true,
+      "records": [
+        {
+          "severity": "data",
+          "text": "Publish gate: closed"
+        },
+        {
+          "severity": "debug",
+          "text": "tick"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # TokenWise — Architecture
 
+The [6.6G decision](research/phase-6-6g/MINIMUM_VIABLE_OPTIMIZATION_ARCHITECTURE.md) separates implemented local modules, experimental delivery and future operational selection. The original target design below is historical.
+
 > **Scope Note:** This document serves as TokenWise's authoritative architecture specification (preserving the `docs/architecture.md` path for cross-platform link compatibility). Sections 1–2 describe the **Implemented v1.1.0** system; Sections 3–6 define the **Target v2.0** modular architecture designed in Phase 0.
 
 ---

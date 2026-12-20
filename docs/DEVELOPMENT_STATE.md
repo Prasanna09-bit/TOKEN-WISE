@@ -1,5 +1,13 @@
 # TokenWise — Development State
 
+## 2026-12-20 — Phase 6.6G decision
+
+[Owner review](research/phase-6-6g/PHASE_6_6G_FINAL_REPORT.md) pending. Prefer fixed authorized host transformations with independent validation. F1 closed inconclusive. Phase 7 H3 feasibility proposed only. No operational adaptation or verified provider savings. Prior entries are historical.
+
+## 2026-12-20 — Phase 6.6F0 closure
+
+[Decision C](research/phase-6-6f0-closure/PHASE_6_6F0_CLOSURE_REPORT.md) closes the current effectiveness experiment as inconclusive. Three clean replays leave the earlier failure unexplained. Serialized bytes fell 1.74%. Actual token savings remain unknown. F1 stays blocked. Phase 6.6G is recommended for separate review only. Earlier entries below are historical.
+
 **Last Updated:** 2026-12-14
 **Current phase:** Phase 6.5 Stage 1 foundation audit. The Phase 0 notes below are historical.
 **Audited baseline:** 643e0e9 on feat/phase-6-adaptive-learning. See the [Stage 1 audit](qualification/PHASE_6_5_STAGE_1_AUDIT.md).
@@ -128,3 +136,27 @@ The owner verified Docker scratch-home creation, then encountered the Codex help
 ## Shared handoff and current state
 
 Mission: quality-aware, adaptive agent optimization with independently verified task quality. Current components include behavioral profiles, telemetry and accounting, offline benchmarks, bounded retrieval, host-authorized runtime controls, validation and advisory policy. The [final report](qualification/PHASE_6_5_FINAL_REPORT.md#final-closure-and-strategic-handoff) records scope, negative results, dispositions and ownership. V2 read isolation failed and the current pilot is suspended. C3-P1A remains blocked. Phases 7–10 are frozen. The branch is feat/phase-6-5-comprehensive-qualification and the verified published head at closure review is 5237dd35cc8dabdec45519025db96b625cba5a0c. The next owner decision is publication of the reviewed closure. Further implementation, security changes, authentication and experimental inference require separate authorization.
+
+## Phase 6.6A architecture audit
+
+The [audit report](research/phase-6-6a/PHASE_6_6A_FINAL_REPORT.md) traces the implemented boundaries, audits instruction overhead and records the deterministic results. The audit recommends testing a single enforceable input surface against a fixed comparator. The managed Windows mock tree test still has its known failure. C3 and V2 remain blocked. Actual effectiveness and production readiness remain unverified. No model, authentication or production implementation occurred.
+
+## Phase 6.6B instruction overhead research
+
+The [recovered 6.6B final report](research/phase-6-6b/PHASE_6_6B_FINAL_REPORT.md) records the source-linked inventory, matched footprints, frozen candidate fingerprints and proposed ablation. Candidate policies remain research-only. C3 and V2 remain blocked. No active profiles, production code, experiment or authentication operations changed.
+
+## Phase 6.6C programmatic optimization research
+
+The [6.6C final report](research/phase-6-6c/PHASE_6_6C_FINAL_REPORT.md) recommends an offline identity-versus-filter comparison at one host-owned structured tool-result boundary. Local filtering reduced one qualified fixture from 179 to 129 bytes. Actual token savings, live integration qualification and adaptive effectiveness remain unverified. C3 and V2 remain blocked. Phase 6.6D and Phase 7 await separate authorization.
+
+## Phase 6.6D structured output filtering
+
+The [6.6D final report](research/phase-6-6d/PHASE_6_6D_FINAL_REPORT.md) records an offline-qualified fixed transform for one host-owned fixture schema. Eligible wire delivery fell from 1,000 to 852 bytes with independently verified quality preserved. One notice increased wire size and local filtering added processing time. Actual model effectiveness and production integration remain unverified. C3 and V2 remain blocked. Phase 6.6E and Phase 7 await separate authorization.
+
+## Phase 6.6E research hypothesis selection
+
+The [6.6E final report](research/phase-6-6e/PHASE_6_6E_FINAL_REPORT.md) selects schema-bound structured output filtering as the primary research hypothesis and bounded lexical context delivery as the sole fallback. F0 deterministic readiness work awaits owner review and authorization. Live execution, C3 and V2 remain blocked. No inference, authentication, adaptive activation or Phase 7 implementation occurred.
+
+## Phase 6.6F0 deterministic readiness
+
+The [6.6F0 final report](research/phase-6-6f0/PHASE_6_6F0_FINAL_REPORT.md) records eight comparable mock requests, independent oracle tests, synthetic usage accounting and scoped Node filesystem sentinel evidence. F1 remains blocked pending live boundary and owner approval. No experimental inference or authentication occurred.

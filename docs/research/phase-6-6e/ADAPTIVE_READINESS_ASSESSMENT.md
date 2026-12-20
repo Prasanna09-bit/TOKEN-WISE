@@ -1,0 +1,7 @@
+# Adaptive readiness and verification debt
+
+Do not activate adaptation. The advisory arm matched fixed lexical on the held-out replay, and the structured filter's quality contract is different from retrieval. Offline mechanism maturity cannot substitute for comparable strategy evidence.
+
+Before evaluating adaptation, qualify at least two fixed strategies on the same approved tasks, with common quality gates and an independently held-out evaluation corpus. Freeze a reliable task classifier and decision rule without access to validation expectations. Predefine sample size from observed stable variation in replicated fixed arms. Measure strategy-selection latency, context and tool costs separately and in all-attempt token totals. Measure coverage and misclassification. Require a safe fixed fallback, explicit treatment versioning, common failure handling and independent oracle custody. Compare against the strongest qualified fixed strategy and abstain where authority or evidence is missing. Activation would require separate approval and replication.
+
+[Verification-debt register](../../qualification/VERIFICATION_DEBT_REGISTER.md) retains VD-001 blocked, VD-007 partial and VD-008 partial. Phase 6.6D adds reproducible scoped net-wire and oracle evidence. It neither supplies actual agent token/quality measurement, independent generalization, nor a repeatable runtime or adaptive benefit. Historical counts and register remain unchanged. C3 and V2 remain blocked.

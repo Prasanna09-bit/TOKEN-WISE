@@ -1,5 +1,7 @@
 # TokenWise — Project Vision
 
+The mission remains quality-aware adaptive AI token optimization. [Current evidence](research/phase-6-6g/CONSOLIDATED_EVIDENCE_MATRIX.md) supports scoped measurement and offline effects only. Foundation targets below remain aspirational.
+
 **Status:** Active (Phase 0 Foundation)  
 **License:** MIT  
 **Repository:** `https://github.com/Prasanna09-bit/TOKEN-WISE`

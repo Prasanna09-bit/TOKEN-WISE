@@ -1,0 +1,66 @@
+[
+  {
+    "slot": "T01:A",
+    "bytes": 606,
+    "sha256": "6533539600ff7e1f4e51cb639bf45221e105eff592b710af471d5af53e81d518",
+    "disposition": "identity",
+    "diagnosticWireBytes": 135,
+    "masked": "a79ab6f5ff83290c995853d4b86478ec8f21318825b51931951cafa5eb7d6580"
+  },
+  {
+    "slot": "T01:B",
+    "bytes": 527,
+    "sha256": "3be87b49da707dc44d28982c8663e2bf2dfdf15e9e1ba5fdb9b1ac3aa512202d",
+    "disposition": "filtered",
+    "diagnosticWireBytes": 64,
+    "masked": "a79ab6f5ff83290c995853d4b86478ec8f21318825b51931951cafa5eb7d6580"
+  },
+  {
+    "slot": "T02:B",
+    "bytes": 759,
+    "sha256": "fb67de862e518f2fb433fd502e00e15450ccaf80b04ee08f62938a5b95ff0dac",
+    "disposition": "filtered",
+    "diagnosticWireBytes": 221,
+    "masked": "312cb9590f6d4230ea45053b5acf5a844bad50f57b098c6dacef262a94578653"
+  },
+  {
+    "slot": "T02:A",
+    "bytes": 821,
+    "sha256": "a08d1e989523de6e0078aae1d4ce3df2434d5dbf13264b2bde49549692d5423c",
+    "disposition": "identity",
+    "diagnosticWireBytes": 275,
+    "masked": "312cb9590f6d4230ea45053b5acf5a844bad50f57b098c6dacef262a94578653"
+  },
+  {
+    "slot": "T03:B",
+    "bytes": 644,
+    "sha256": "af2c6e1b6c14c01a43d671882c30750e286d14bd275f6fc79a37c634f71ea24e",
+    "disposition": "bypassed",
+    "diagnosticWireBytes": 167,
+    "masked": "b528ac14643875ba08679b09ee2c9d2a918b1140466363e7eaf90a543b3f9092"
+  },
+  {
+    "slot": "T03:A",
+    "bytes": 644,
+    "sha256": "af2c6e1b6c14c01a43d671882c30750e286d14bd275f6fc79a37c634f71ea24e",
+    "disposition": "identity",
+    "diagnosticWireBytes": 167,
+    "masked": "b528ac14643875ba08679b09ee2c9d2a918b1140466363e7eaf90a543b3f9092"
+  },
+  {
+    "slot": "T04:A",
+    "bytes": 570,
+    "sha256": "fb14521e04c007f9b32205a836434c3048d488d891725d0cc22de7aa6d1505f1",
+    "disposition": "identity",
+    "diagnosticWireBytes": 98,
+    "masked": "a355255683d61bf80a0998ce961765f1c1cd98c459d875f2625c69a3721ec93b"
+  },
+  {
+    "slot": "T04:B",
+    "bytes": 665,
+    "sha256": "8bc6c1a3c4a94150b6c568090fdc5f5e912cba07e8ab1487edae125009c4230d",
+    "disposition": "filtered",
+    "diagnosticWireBytes": 197,
+    "masked": "a355255683d61bf80a0998ce961765f1c1cd98c459d875f2625c69a3721ec93b"
+  }
+]

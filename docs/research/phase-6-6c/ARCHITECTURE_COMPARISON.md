@@ -1,0 +1,10 @@
+# Architecture alternatives
+
+| Option | Enforceability and overhead | Quality and security | Integration, reuse and measurement | Maintenance and adoption |
+|---|---|---|---|---|
+| A existing instructions | Advisory. Lite 1,580 bytes, Core 28,723, Full 54,283 in the audited formats. Minimal host compute. | Model may disregard guidance. Platform controls remain authoritative. | Portable prompt insertion and pack reuse. Delivered prompt bytes observable; behavioral and total usage effects unqualified. | Low integration friction, larger rule precedence burden. |
+| B minimal instructions | Advisory. Research C 453 bytes, D 569 bytes. Minimal compute. | Omitted guidance may reduce quality. Independent ablation required. | Existing frozen conditions and accounting reusable. Experimental labels remain. | Easy to adopt after evidence, keep outside the programmatic pilot. |
+| C one host-owned deterministic boundary | Enforces which approved bytes that host releases. Bounded parse, validation and serialization. | Specific contract and reject/identity policy. Host access remains explicit. | Reuse existing filter and quality/accounting evidence. Requires a cooperating caller and sink. Controlled delivery gives strongest direct byte attribution. | Narrow adapter and one schema. Adopt offline, then separately qualify live use. |
+| D hybrid with evidence-gated adaptive policy | Can enforce controlled transforms; policy selection adds compute and state. | Policy drift and misselection add interactions. Gains must beat fixed comparators under unchanged hard gates. | More integration, attribution and maintenance across strategies. Current advisory replay matched fixed lexical. | Defer until individual transforms qualify and a held-out adaptive gain is repeatable. |
+
+Choose C as the smallest path toward the original quality-aware adaptive optimization mission. It creates an enforceable measurement point for a fixed strategy. An adaptive layer earns adoption only after deterministic effects and independent quality have been established.

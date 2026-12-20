@@ -1,0 +1,16 @@
+# Ranked research hypotheses
+
+No savings percentages are assumed. Every proposed validation requires its own scope and authorization if it would run real models.
+
+| Rank | Hypothesis and required control | Cost, quality and security | Cheapest falsification |
+|---:|---|---|---|
+| 1 | A fixed quality-constrained lexical byte budget reduces delivered input. Requires one host-owned pre-input boundary. Potential gain is bounded by irrelevant context removed. | Low-medium local cost. Missed evidence, authorization and stale range risk. Needs explicit host integration. | Replay independent held-out evidence and exact retention vs simple capped lexical first, then compare real totals if approved. |
+| 2 | Deterministic structured tool-result reduction removes diagnostics the task does not need. Requires control over one tool result before delivery. | Low-medium CPU and engineering cost. Preserve errors, order and schema. Scope to approved structured tools. | Paired structured regression with adversarial but harmless warning/error records and report delivered bytes. |
+| 3 | A minimal instruction profile recovers more input than its own overhead. Requires an agent that accepts explicit prompts. | Low engineering cost, agent-dependent behavior and cache effects. Correctness judged independently. | Retain frozen Lite and baseline, paired authorized trial only after a safe method is approved. |
+| 4 | Content-aware deduplication removes repeated snippets without suppressing changed or pinned evidence. Requires explicit payload builder. | Medium cost, freshness/scoping risk, guest or host integration needed. | Compare delivered serialized bytes and evidence coverage on repeated + modified local fixtures. |
+| 5 | Narrow dependency-aware retrieval closes lexical misses on cross-file tasks. Requires host-owned snippets and authorized source graph. | Medium-high parser cost and incomplete resolution across languages. Linked files can expand scope. | Compare against lexical on new independently authored dependency tasks under equal caps. |
+| 6 | Context reuse and incremental updates reduce repeated delivery. Requires stable provider/session semantics and input control. | Invalidation risk, digest and comparison work can offset host latency. | Simulate edits/revocation with canonical snapshots, measure verified read and delivery costs separately. |
+| 7 | Detect repeated operations and suppress proven redundant host calls. Requires a trusted typed tool boundary. | Medium-high complexity. Must preserve effects and freshness. Native calls outside host control remain out of scope. | Replay identical and changed read cases with a computed no-side-effect oracle. |
+| 8 | Task-specific selection improves on fixed lexical. Requires comparable validated history and safe actuation. | High confounding/measurement burden. Origin, project authorization, cold start and sample size matter. | Locked external hold-out comparison against the same fixed lexical baseline, no automatic use. |
+
+The first five are research priorities, with controlled bytes and oracle checks preferred ahead of additional implementation. Existing evidence favors the simple lexical reference in its tested scope. Filtering has one structured fixture result. No closed-loop policy should be justified by heuristic token estimates alone.

@@ -1,0 +1,214 @@
+{
+  "origin": "offline_mock",
+  "modelRequests": 0,
+  "authenticationOperations": 0,
+  "externalInferenceSpend": 0,
+  "branchBaseline": "248e1cebcf9531081b589ca7d9aeb71965b2feca",
+  "order": [
+    "T01:A",
+    "T01:B",
+    "T02:B",
+    "T02:A",
+    "T03:B",
+    "T03:A",
+    "T04:A",
+    "T04:B"
+  ],
+  "limits": {
+    "requests": 8,
+    "requestBytes": 8192,
+    "deadlineMs": 30000,
+    "outputTokens": 512,
+    "retries": 0
+  },
+  "files": {
+    "tools/qualification/phase-6-6f0/fixtures.json": "1aafc9e8ceadb102a9ef42bcadecad383145ec1ea2ab456779718088d1995ffb",
+    "tools/qualification/phase-6-6f0/oracle.json": "b7b66cbcb471caba4d5c86f94792c8f247166aaa7d15612dea9ef693abd0e92b",
+    "tools/qualification/phase-6-6f0/harness.mjs": "10f8b7bcefdace6171f8a183183cc16a06b3b7df63f22f17ca5d0d407deb3154",
+    "tools/qualification/phase-6-6f0/oracle.mjs": "b3d82eee117ce40122a8045a28e20656cdbf084cdc2aec8cc04269337de6cccf",
+    "tools/qualification/phase-6-6f0/f0.test.mjs": "063e1429756d35799e4654e8e86b9d1e0d772de95d697c4f354eae243d659a7c",
+    "tools/qualification/phase-6-6f0/freeze.mjs": "ec92248d2f64da085d9e37a509fd59475242fdef3461a65fbdc302ed5e1cb2d4",
+    "tools/qualification/phase-6-6d/adapter.mjs": "73341b886a120504dd2ddef5dea561d66fd8283bc0a611e5be41eb7f60324ab5",
+    "packages/benchmark/src/runtime/runtime.ts": "9ef0343b865a15bec4e801a3fde2cd8854458d52cd40cbf683d1564a8c4fbd30",
+    "docs/research/phase-6-6e/PHASE_6_6F_EXPERIMENT_PROTOCOL.md": "661935e972ff9cb8f36759e30071ccbfe27eaffde86d75f14a102b5182e697a1",
+    "docs/research/phase-6-6f0/PRODUCER_AND_NOTICE_CONTRACT.md": "9ea5be73ac1728fc91215d25b8a5a8fe84a03e8158dbef4e9cb3641effecc0b7"
+  },
+  "requests": [
+    {
+      "slot": "T01:A",
+      "bytes": 606,
+      "sha256": "6533539600ff7e1f4e51cb639bf45221e105eff592b710af471d5af53e81d518",
+      "disposition": "identity",
+      "diagnosticWireBytes": 135
+    },
+    {
+      "slot": "T01:B",
+      "bytes": 527,
+      "sha256": "3be87b49da707dc44d28982c8663e2bf2dfdf15e9e1ba5fdb9b1ac3aa512202d",
+      "disposition": "filtered",
+      "diagnosticWireBytes": 64
+    },
+    {
+      "slot": "T02:B",
+      "bytes": 759,
+      "sha256": "fb67de862e518f2fb433fd502e00e15450ccaf80b04ee08f62938a5b95ff0dac",
+      "disposition": "filtered",
+      "diagnosticWireBytes": 221
+    },
+    {
+      "slot": "T02:A",
+      "bytes": 821,
+      "sha256": "a08d1e989523de6e0078aae1d4ce3df2434d5dbf13264b2bde49549692d5423c",
+      "disposition": "identity",
+      "diagnosticWireBytes": 275
+    },
+    {
+      "slot": "T03:B",
+      "bytes": 644,
+      "sha256": "af2c6e1b6c14c01a43d671882c30750e286d14bd275f6fc79a37c634f71ea24e",
+      "disposition": "bypassed",
+      "diagnosticWireBytes": 167
+    },
+    {
+      "slot": "T03:A",
+      "bytes": 644,
+      "sha256": "af2c6e1b6c14c01a43d671882c30750e286d14bd275f6fc79a37c634f71ea24e",
+      "disposition": "identity",
+      "diagnosticWireBytes": 167
+    },
+    {
+      "slot": "T04:A",
+      "bytes": 570,
+      "sha256": "fb14521e04c007f9b32205a836434c3048d488d891725d0cc22de7aa6d1505f1",
+      "disposition": "identity",
+      "diagnosticWireBytes": 98
+    },
+    {
+      "slot": "T04:B",
+      "bytes": 665,
+      "sha256": "8bc6c1a3c4a94150b6c568090fdc5f5e912cba07e8ab1487edae125009c4230d",
+      "disposition": "filtered",
+      "diagnosticWireBytes": 197
+    }
+  ],
+  "liveFreeze": false,
+  "unresolved": [
+    "exact_model_snapshot",
+    "model_specific_settings",
+    "api_entitlement",
+    "live_host_and_oracle_custody",
+    "provider_only_egress",
+    "cancellation_and_billing_behavior",
+    "spend_controls",
+    "retention_and_privacy_approval",
+    "owner_f1_authorization"
+  ],
+  "syntheticAccounting": {
+    "origin": "synthetic_receipts",
+    "rows": [
+      {
+        "slot": "T01:A",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T01:B",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T02:B",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T02:A",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T03:B",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T03:A",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T04:A",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      },
+      {
+        "slot": "T04:B",
+        "state": "completed",
+        "activity": "confirmed_synthetic",
+        "usage": {
+          "input": 100,
+          "output": 20,
+          "total": 120,
+          "cached": 40,
+          "reasoning": 10
+        }
+      }
+    ],
+    "submitted": 8,
+    "totals": {
+      "input": 800,
+      "output": 160,
+      "total": 960
+    },
+    "usageGate": true
+  }
+}

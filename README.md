@@ -1,5 +1,7 @@
 # TokenWise
 
+**Research status.** TokenWise supports behavioral profiles, offline comparisons and scoped Codex trace import. A cooperating host can test fixed transformations on synthetic inputs. Autonomous integration, operational adaptive selection and live savings remain unverified. [Architecture decision](docs/research/phase-6-6g/PHASE_6_6G_FINAL_REPORT.md)
+
 > **TokenWise — Minimum sufficient tokens for maximum useful work.**
 
 TokenWise is an open-source AI-agent skill that teaches agents to use the **minimum sufficient

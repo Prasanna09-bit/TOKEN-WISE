@@ -1,0 +1,296 @@
+{
+  "aggregate": {
+    "A": {
+      "attempts": 20,
+      "successful": 8,
+      "outcomes": {
+        "PASS": 20,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "UNAVAILABLE": 0
+      },
+      "rejected": 12,
+      "bypassed": 0,
+      "originalKnown": 5541,
+      "originalUnavailable": 3,
+      "totalBytes": 1270,
+      "metadataBytes": 96,
+      "grossBytes": 0,
+      "hostReceiptBytes": 4298,
+      "estimatedTokens": 320,
+      "bytesPerSuccess": 158.75,
+      "timing": {
+        "admission": {
+          "n": 150,
+          "median": 0.014699999999947977,
+          "p95": 0.027300000000025193,
+          "mad": 0.0035000000000877662
+        },
+        "transformation": {
+          "n": 150,
+          "median": 0.0004000000000132786,
+          "p95": 0.0006999999999948159,
+          "mad": 0.00009999999997489795
+        },
+        "serialization": {
+          "n": 150,
+          "median": 0.002800000000036107,
+          "p95": 0.003899999999987358,
+          "mad": 0.00040000000007012204
+        },
+        "sink": {
+          "n": 150,
+          "median": 0.0006999999999948159,
+          "p95": 0.0009999999999763531,
+          "mad": 0.00009999999997489795
+        },
+        "validation": {
+          "n": 150,
+          "median": 0.012200000000007094,
+          "p95": 0.02159999999997808,
+          "mad": 0.002399999999965985
+        },
+        "total": {
+          "n": 150,
+          "median": 0.03679999999997108,
+          "p95": 0.06020000000000891,
+          "mad": 0.006900000000030104
+        }
+      }
+    },
+    "B": {
+      "attempts": 20,
+      "successful": 8,
+      "outcomes": {
+        "PASS": 20,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "UNAVAILABLE": 0
+      },
+      "rejected": 12,
+      "bypassed": 5,
+      "originalKnown": 5541,
+      "originalUnavailable": 3,
+      "totalBytes": 1122,
+      "metadataBytes": 230,
+      "grossBytes": 282,
+      "hostReceiptBytes": 4379,
+      "estimatedTokens": 284,
+      "bytesPerSuccess": 140.25,
+      "timing": {
+        "admission": {
+          "n": 150,
+          "median": 0.013800000000003365,
+          "p95": 0.028200000000026648,
+          "mad": 0.0033999999999991815
+        },
+        "transformation": {
+          "n": 150,
+          "median": 0.12130000000001928,
+          "p95": 0.397199999999998,
+          "mad": 0.02740000000000009
+        },
+        "serialization": {
+          "n": 150,
+          "median": 0.0033999999999991815,
+          "p95": 0.0072999999999865395,
+          "mad": 0.0004999999999881766
+        },
+        "sink": {
+          "n": 150,
+          "median": 0.0008000000000265572,
+          "p95": 0.0023000000000479304,
+          "mad": 0.00010000000003174137
+        },
+        "validation": {
+          "n": 150,
+          "median": 0.014299999999991542,
+          "p95": 0.03849999999999909,
+          "mad": 0.002800000000036107
+        },
+        "total": {
+          "n": 150,
+          "median": 0.1611000000000331,
+          "p95": 0.5824000000000069,
+          "mad": 0.03429999999997335
+        }
+      }
+    }
+  },
+  "eligible": {
+    "a": 1000,
+    "b": 852,
+    "net": 148,
+    "relative": 0.148
+  },
+  "pairs": [
+    {
+      "id": "mixed",
+      "eligible": true,
+      "a": 304,
+      "b": 194,
+      "grossB": 110,
+      "net": 110
+    },
+    {
+      "id": "notice-cost",
+      "eligible": true,
+      "a": 80,
+      "b": 182,
+      "grossB": 32,
+      "net": -102
+    },
+    {
+      "id": "required-debug",
+      "eligible": true,
+      "a": 172,
+      "b": 172,
+      "grossB": 0,
+      "net": 0
+    },
+    {
+      "id": "minimal-nested",
+      "eligible": true,
+      "a": 111,
+      "b": 111,
+      "grossB": 0,
+      "net": 0
+    },
+    {
+      "id": "order",
+      "eligible": true,
+      "a": 333,
+      "b": 193,
+      "grossB": 140,
+      "net": 140
+    },
+    {
+      "id": "unknown",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "bad-field",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "bad-type",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "malformed",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "oversize",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "denied",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "empty",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "missing-debug",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "stale",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "strategy",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "budget",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    },
+    {
+      "id": "throw",
+      "eligible": false,
+      "a": 90,
+      "b": 90,
+      "grossB": 0,
+      "net": 0
+    },
+    {
+      "id": "bad-output",
+      "eligible": false,
+      "a": 90,
+      "b": 90,
+      "grossB": 0,
+      "net": 0
+    },
+    {
+      "id": "bad-omission",
+      "eligible": false,
+      "a": 90,
+      "b": 90,
+      "grossB": 0,
+      "net": 0
+    },
+    {
+      "id": "sink",
+      "eligible": false,
+      "a": 0,
+      "b": 0,
+      "grossB": null,
+      "net": 0
+    }
+  ],
+  "gates": {
+    "complete": true,
+    "zeroUnauthorized": true,
+    "expectedQualityAndFailurePaths": true,
+    "positiveEligibleNet": true,
+    "practicalFloor": true,
+    "positiveQualityAdjustedBenefit": true
+  }
+}

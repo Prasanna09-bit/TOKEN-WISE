@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "A": {
+      "eligible": 1000,
+      "all": 1270,
+      "verified": 8,
+      "rejections": 12,
+      "unauthorized": 0,
+      "gross": 0,
+      "metadata": 60,
+      "bytesPerVerified": 158.75,
+      "timingN": 150,
+      "medianMs": 0.0368,
+      "notice": 80
+    },
+    "B": {
+      "eligible": 852,
+      "all": 1122,
+      "verified": 8,
+      "rejections": 12,
+      "unauthorized": 0,
+      "gross": 282,
+      "metadata": 194,
+      "bytesPerVerified": 140.25,
+      "timingN": 150,
+      "medianMs": 0.1611,
+      "notice": 182
+    }
+  },
+  "dev": 3,
+  "held": 20,
+  "primary": 40,
+  "timed": 1200,
+  "eligibleNet": 148,
+  "eligibleRelative": 0.148,
+  "practicalFloor": 50,
+  "sourceHashes": {
+    "docs/research/phase-6-6d/EXPERIMENT_PROTOCOL.md": "ef6e343a32b7308591bb87dc38d7430e0e97a6cfd46399e54cba9198d12ca1a5",
+    "docs/research/phase-6-6d/corpus.json": "f5d40e6c16c4fe558fbf8b8f3f48de0d46861337cc8d3ea32ddb265ece601ac1",
+    "docs/research/phase-6-6d/oracle.json": "b95fe66d5271e9f162cc54df02ed6ca0784c4cf5b779edb825a52a95c4100c50",
+    "tools/qualification/phase-6-6d/adapter.mjs": "73341b886a120504dd2ddef5dea561d66fd8283bc0a611e5be41eb7f60324ab5",
+    "tools/qualification/phase-6-6d/oracle.mjs": "891bbd6128c9bcc28427a4664c3f6d2bebb05bb1346e2d42d75f6df66f900293",
+    "tools/qualification/phase-6-6d/run.mjs": "4a13f9051e0ec6bd5d44efdf92e44ca696c529cf95763ce590b0c4a431c2f693",
+    "packages/benchmark/src/runtime/runtime.ts": "9ef0343b865a15bec4e801a3fde2cd8854458d52cd40cbf683d1564a8c4fbd30",
+    "tools/tokenwise.mjs": "a30979a9ad1e604d61f6ed68ecbebd5cde1a07be730297ef9e6953659a3621d2"
+  },
+  "candidatesVerified": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "liteProfileHash": "3fa9ebe0b91875ead0894dff015364d0ea5486e0f320e253712c57b8c1bfcce8"
+}
