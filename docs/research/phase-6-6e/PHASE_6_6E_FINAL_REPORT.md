@@ -40,7 +40,7 @@ Review and authorize F0 separately. Do not execute F1 before qualifying the host
 Scoped staging exited 128 because the managed workspace denied creation of `.git/index.lock`. There is no Phase 6.6E commit or push. After reviewing the files in ordinary Windows CMD, use:
 
 ```cmd
-cd /d "C:\Users\PRASANNA B BAKALE\OneDrive\Desktop\TOKEN-WISE"
+cd /d "%USERPROFILE%\OneDrive\Desktop\TOKEN-WISE"
 git status --short --branch
 git add -- docs/DEVELOPMENT_STATE.md docs/research/phase-6-6e
 git diff --cached --check

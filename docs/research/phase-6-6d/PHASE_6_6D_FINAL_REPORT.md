@@ -24,7 +24,7 @@ Review the exact producer and notice contract before considering any next experi
 The scoped staging command exited 128 because the managed checkout denied creation of `.git/index.lock`. No commit or push occurred. In ordinary Windows CMD, confirm the branch and review the staged diff before committing:
 
 ```cmd
-cd /d "C:\Users\PRASANNA B BAKALE\OneDrive\Desktop\TOKEN-WISE"
+cd /d "%USERPROFILE%\OneDrive\Desktop\TOKEN-WISE"
 git status --short --branch
 git add -- docs/DEVELOPMENT_STATE.md docs/research/phase-6-6d tools/qualification/phase-6-6d
 git diff --cached --check

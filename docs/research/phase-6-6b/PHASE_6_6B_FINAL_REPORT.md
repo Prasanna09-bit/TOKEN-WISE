@@ -69,7 +69,7 @@ The Markdown and JSON were reopened from disk. The repository validator checked 
 The scoped staging attempt exited 128 because the managed environment denied creation of `.git/index.lock`. There was no commit or push. In ordinary Windows CMD, verify the branch and staged scope before committing:
 
 ```cmd
-cd /d "C:\Users\PRASANNA B BAKALE\OneDrive\Desktop\TOKEN-WISE"
+cd /d "%USERPROFILE%\OneDrive\Desktop\TOKEN-WISE"
 git status --short --branch
 git branch --show-current
 git add -- docs/DEVELOPMENT_STATE.md docs/research/phase-6-6b

@@ -48,7 +48,7 @@ The research documents were reopened from disk in small batches. The first conte
 Technical research and artifact validation are complete. Scoped staging exited 128 because the managed checkout denied creation of `.git/index.lock`. No commit or push occurred. The tracked diff contained only the development-state update, and the new research directory contained ten Markdown files. In ordinary Windows CMD, verify the branch and cached diff before publishing:
 
 ```cmd
-cd /d "C:\Users\PRASANNA B BAKALE\OneDrive\Desktop\TOKEN-WISE"
+cd /d "%USERPROFILE%\OneDrive\Desktop\TOKEN-WISE"
 git status --short --branch
 git branch --show-current
 git add -- docs/DEVELOPMENT_STATE.md docs/research/phase-6-6c

@@ -33,7 +33,7 @@ Next review the existing host option and owner decision sheet. No new infrastruc
 Managed Git staging exited 128 because it could not create `.git/index.lock`. No commit or push occurred. In ordinary Windows CMD:
 
 ```cmd
-cd /d "C:\Users\PRASANNA B BAKALE\OneDrive\Desktop\TOKEN-WISE"
+cd /d "%USERPROFILE%\OneDrive\Desktop\TOKEN-WISE"
 git status --short --branch
 git add -- docs/DEVELOPMENT_STATE.md docs/research/phase-6-6f0 tools/qualification/phase-6-6f0
 git diff --cached --check
