@@ -1,5 +1,7 @@
 # TokenWise — Implementation Roadmap
 
+The [proposed Phase 7–10 sequence](research/phase-6-6g/REVISED_DEVELOPMENT_ROADMAP.md) prioritizes a fixed comparison before live integration or adaptation. The original plan below remains historical. No phase is authorized.
+
 Phases execute sequentially. **No phase begins until the prior phase's acceptance criteria are verified and authorized.**
 
 ---

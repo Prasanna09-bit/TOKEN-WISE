@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## 2026-12-20 — Phase 6.6G decision
+
+[Owner review](research/phase-6-6g/PHASE_6_6G_FINAL_REPORT.md) pending. Prefer fixed authorized host transformations with independent validation. F1 closed inconclusive. Phase 7 H3 feasibility proposed only. No operational adaptation or verified provider savings. Prior entries are historical.
+
 ## 2026-12-20 — Phase 6.6F0 closure
 
 [Decision C](research/phase-6-6f0-closure/PHASE_6_6F0_CLOSURE_REPORT.md) closes the current effectiveness experiment as inconclusive. Three clean replays leave the earlier failure unexplained. Serialized bytes fell 1.74%. Actual token savings remain unknown. F1 stays blocked. Phase 6.6G is recommended for separate review only. Earlier entries below are historical.

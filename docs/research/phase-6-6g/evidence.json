@@ -1,0 +1,20 @@
+[
+  {
+    "arm": "A",
+    "D_attempts": 20,
+    "D_eligible_wire_bytes": 1000,
+    "D_all_wire_bytes": 1270,
+    "F0_mock_request_bytes": 2641,
+    "provider_tokens": null,
+    "monetary_savings": null
+  },
+  {
+    "arm": "B",
+    "D_attempts": 20,
+    "D_eligible_wire_bytes": 852,
+    "D_all_wire_bytes": 1122,
+    "F0_mock_request_bytes": 2595,
+    "provider_tokens": null,
+    "monetary_savings": null
+  }
+]

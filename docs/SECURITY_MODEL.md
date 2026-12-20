@@ -1,5 +1,7 @@
 # TokenWise — Security & Privacy Model
 
+[Current boundaries](research/phase-6-6g/VERIFICATION_DEBT_RECONCILIATION.md) include tested local controls. Protected reads and nested live-agent isolation remain unresolved. Historical plans below grant no authority to run tools or expose data.
+
 **Status:** Threat Model Defined (Phase 0); Baseline Symlink/Secret Controls Implemented; Runtime Controls Planned (Phases 2–9)
 
 ---
