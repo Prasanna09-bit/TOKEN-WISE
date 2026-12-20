@@ -1,5 +1,10 @@
 # TokenWise — Development State
 
+## 2026-12-20 — Phase 7A protocol preparation
+
+[Phase 7A report](research/phase-7/PHASE_7A_FINAL_REPORT.md): technical feasibility B accepted; owner Windows regression and historical integrity verification complete (owner-reported). Protocol amendments prepared for owner approval; corpus independence and oracle custody unresolved. Publication requires owner action. Phase 7B is corpus/oracle/custody preparation only; implementation belongs to 7C. Phase 7B and later not initiated. No held-out evaluation, experimental model calls, authentication, production changes or adaptive activation. VD-001 BLOCKED; VD-007 and VD-008 PARTIAL. C3, V2, F1 and historical intermittent failure limitations preserved.
+
+
 ## 2026-12-20 — Phase 6.6G decision
 
 [Owner review](research/phase-6-6g/PHASE_6_6G_FINAL_REPORT.md) pending. Prefer fixed authorized host transformations with independent validation. F1 closed inconclusive. Phase 7 H3 feasibility proposed only. No operational adaptation or verified provider savings. Prior entries are historical.
