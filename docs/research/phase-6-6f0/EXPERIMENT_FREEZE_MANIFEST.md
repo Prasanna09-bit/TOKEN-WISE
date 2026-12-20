@@ -1,0 +1,5 @@
+# Offline freeze and reproduction
+
+[Machine-readable freeze](freeze.json) contains LF-normalized source hashes covering producer, schema reference, fixtures, oracle, serializer, deterministic filter, harness, mock and accounting. It also captures the inherited acceptance gates through their exact protocol digest, limits, ordering, exact UTF-8 representation fingerprints and synthetic receipt reconciliation. It intentionally contains no credentials, network implementation or live model ID. Run node tools/qualification/phase-6-6f0/freeze.mjs and compare the resulting JSON to the committed manifest. Run node --test tools/qualification/phase-6-6f0/f0.test.mjs after existing benchmark compilation.
+
+This freezes only the offline design. Exact model snapshot and settings, API entitlement, real host/oracle custody, provider-only egress, cancellation/billing behavior, spend control, retention and privacy, and F1 authorization remain unresolved fields. Rerender and approve exact bytes before any model inference.

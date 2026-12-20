@@ -1,0 +1,5 @@
+# Owner decision sheet
+
+Review the synthetic producer, unwanted notice inflation, output format and exact exposure inventory. Identify an existing disposable host with isolated oracle and usage storage and provider-only egress, and approve its qualification evidence. Provide owner-confirmed API capability and a supported immutable snapshot with pinned configuration. Confirm retention and enforceable spend controls or explicitly accepted funding limits without sharing credentials. ChatGPT subscription does not establish API entitlement. Approve the exact new live fixture digests, request bounds (eight maximum, no retries/recovery, 8,192 bytes, proposed 512 output tokens and 30-second client deadline), stop conditions and privacy inventory before granting separate F1 authorization.
+
+The F1 effectiveness gates remain lower aggregate input, at least 5% lower aggregate input plus output, all eight valid usage records, at least three A passes, no lost A-passing task and zero critical evidence or security failures. No telemetry-only or adaptive claim follows from this work.

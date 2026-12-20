@@ -148,3 +148,7 @@ The [6.6D final report](research/phase-6-6d/PHASE_6_6D_FINAL_REPORT.md) records 
 ## Phase 6.6E research hypothesis selection
 
 The [6.6E final report](research/phase-6-6e/PHASE_6_6E_FINAL_REPORT.md) selects schema-bound structured output filtering as the primary research hypothesis and bounded lexical context delivery as the sole fallback. F0 deterministic readiness work awaits owner review and authorization. Live execution, C3 and V2 remain blocked. No inference, authentication, adaptive activation or Phase 7 implementation occurred.
+
+## Phase 6.6F0 deterministic readiness
+
+The [6.6F0 final report](research/phase-6-6f0/PHASE_6_6F0_FINAL_REPORT.md) records eight comparable mock requests, independent oracle tests, synthetic usage accounting and scoped Node filesystem sentinel evidence. F1 remains blocked pending live boundary and owner approval. No experimental inference or authentication occurred.

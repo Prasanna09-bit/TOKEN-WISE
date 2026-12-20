@@ -1,0 +1,5 @@
+# Corpus and independent oracle
+
+Four newly authored synthetic tasks use the preassigned T01 A/B, T02 B/A, T03 B/A, T04 A/B order. Expected outcomes are respectively exact count 12, status blocked with the original ordered three operator diagnostics, exact retry-trace text with hold status, and publish gate closed. Any extra action field, alternate value, omission, malformed JSON, duplicate key or wrong ordering fails. The evaluator compares against separately stored expected objects and does not import filter code. Both request arms explicitly ask for one compact JSON object without formatting whitespace outside strings.
+
+The host receives the critical diagnostic retention constraint on T03 as contract data. It does not receive expected answers. Oracle and fixtures are internally authored, with no independent external dataset. Future evaluator should receive opaque presentation labels and keep the task/arm mapping host-only. Four pairs can report descriptive differences, not generalizable effectiveness; output randomness can change both quality and token counts even when input and settings match. [Producer contract](PRODUCER_AND_NOTICE_CONTRACT.md)

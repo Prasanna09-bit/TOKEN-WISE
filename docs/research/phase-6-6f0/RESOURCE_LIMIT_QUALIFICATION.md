@@ -1,0 +1,5 @@
+# Offline resource controls
+
+The one-shot mock accepts the eight ordered preassigned slots and rejects duplicates, unknown or out-of-order slots. Invalid capture validation and payloads over 8,192 UTF-8 bytes reject before reservation. A simulated atomic-capture failure produces no submitted request, clears reservation and stops the run. The deterministic 30-second elapsed threshold marks a submitted timeout with unknown provider activity and stops subsequent submissions; neither a timeout nor simulated response failure schedules retries, recovery or probes. This is logical clock simulation, not a live network timer. No total token or spend ceiling was inferred from UTF-8 bytes.
+
+The exact mock request includes max_output_tokens 512, subject to approved model support and provider enforcement in F1. No verified hard provider input-token ceiling, bill shutdown guarantee or API project spend control is available. If owner requires a hard financial ceiling, verify it with the approved billing setup before any F1 permission.
