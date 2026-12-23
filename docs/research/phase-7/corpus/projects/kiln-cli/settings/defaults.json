@@ -1,0 +1,6 @@
+{
+  "format": "table",
+  "color": true,
+  "retries": 2,
+  "separator": "@"
+}

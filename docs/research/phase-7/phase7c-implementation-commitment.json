@@ -1,0 +1,98 @@
+{
+  "schema": "phase7c-commitment-v1",
+  "classification": "transparent internal exploratory offline research",
+  "configuration": {
+    "version": "phase7c-delivery-v1",
+    "evaluator": "phase7c-path-aware-v1",
+    "A": "identity",
+    "B": "ascii-overlap-2-neighbors-20-lines-greedy-path",
+    "C": "distinct-term-overlap-greedy-whole-file",
+    "limits": {
+      "deliveryBytes": 65536,
+      "sourceBytes": 65536,
+      "fileBytes": 32768,
+      "files": 24,
+      "depth": 8,
+      "queryCodeUnits": 512,
+      "attemptsPerArm": 1,
+      "retries": 0,
+      "fallbacks": 0,
+      "deadlineMs": 15000,
+      "scanMs": 5000,
+      "scanEntries": 8192
+    },
+    "order": [
+      "ABC",
+      "BCA",
+      "CAB"
+    ]
+  },
+  "configurationSha256": "afa626cc0517097c5d61c0f7ed488b76dd4bad93c50fdbf1a60514968dbb009d",
+  "implementation": [
+    {
+      "name": "phase7c-delivery.mjs",
+      "sha256": "98deb88df163c82962c905c68ab754a742bb0e2aa273f8f90cbe0faae60fde65"
+    },
+    {
+      "name": "phase7c-evaluator.mjs",
+      "sha256": "056862f5c0d31dcf8275d1925010754c4ff7f296a45907d0a982c99efbc60530"
+    },
+    {
+      "name": "phase7c-development.mjs",
+      "sha256": "fe0fdb334e686f23a528c104cdf25b32b0cca0ddb5e07d6730fc7d54f3975a30"
+    }
+  ],
+  "implementationHashEncoding": "UTF-8 with LF line endings",
+  "populationCommitment": "eb3bf036cc03f5ed707ef42fa66faa50ad7ca4211bb32117c5121fcbdff1c6fa",
+  "candidateOracleCommitment": {
+    "algorithm": "sha256",
+    "digest": "b315763647cfbe8085e4cea6574a82a487f3e461f7964993407b53e65ac1bdba"
+  },
+  "projectionSha256": "32cd805c89d88efe6216341afd8ac2c36e2d6b1033d8b3b1c2321beab2b6f520",
+  "sources": [
+    {
+      "id": "quay-access",
+      "sha256": "5c2ea16653835ab3941459da302f8c941cc36265ccf73d69e297cd6f0f84d9b2"
+    },
+    {
+      "id": "kiln-cli",
+      "sha256": "97727ed57d734e6b484d43a389ee85bf42185355f0cad5f0e5abdf4f5b3bfb11"
+    },
+    {
+      "id": "orchard-dispatch",
+      "sha256": "0f14976482878fb984fbad4bf551f7ae3da4a4147cd104ec9067de735cdbb61e"
+    },
+    {
+      "id": "lumen-library",
+      "sha256": "a7d98396a10761392291a4b4431972ae3d9386527cfa31964756858bdd405ff2"
+    },
+    {
+      "id": "ferry-handbook",
+      "sha256": "90365a665790fed8a1170c234f6e6296906b4cd46c08c109eb9214839d18f4fc"
+    }
+  ],
+  "toolchain": {
+    "node": "v24.19.0",
+    "v8": "13.6.233.17-node.51",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "acceptance": {
+    "projects": 5,
+    "total": 30,
+    "development": 12,
+    "candidates": 18,
+    "validCandidateIdentity": 18,
+    "minBaselinePasses": 15,
+    "minPassesPerProject": 1,
+    "minBReduction": 0.3,
+    "criticalRetention": 1,
+    "lostBaselinePasses": 0,
+    "unauthorizedReads": 0,
+    "oracleLeakage": 0,
+    "completeAccounting": true,
+    "deterministicReproducibility": true,
+    "measuredPreparationOverhead": true
+  },
+  "candidateActive": false
+}

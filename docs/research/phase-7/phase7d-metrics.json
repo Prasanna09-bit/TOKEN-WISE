@@ -1,0 +1,4927 @@
+{
+  "freezeSha256": "8bbca8e0ab2e322ca3c73dbb4c8635cc56ff0a6fbce75868af055b92f9ba369a",
+  "ledgerSha256": "7220d8fcd3af3d58e09bc2fb7378e82c555f7206605f50103da5ef2b8d73684f",
+  "localLedgerBytes": 60141,
+  "scheduleCount": 54,
+  "stop": null,
+  "outcome": "OPTIMIZATION FAILURE",
+  "gates": [
+    {
+      "gate": "All 18 identity deliveries valid and in ceiling",
+      "passed": true,
+      "observation": "18/18 delivered"
+    },
+    {
+      "gate": "At least 15 baseline passes",
+      "passed": true,
+      "observation": "18/18"
+    },
+    {
+      "gate": "At least one identity pass per project",
+      "passed": true,
+      "observation": "quay-access 4, kiln-cli 4, orchard-dispatch 3, lumen-library 4, ferry-handbook 3"
+    },
+    {
+      "gate": "At least 30% complete paired B byte reduction",
+      "passed": true,
+      "observation": "35.03%"
+    },
+    {
+      "gate": "100% B critical evidence retained",
+      "passed": false,
+      "observation": "30/42"
+    },
+    {
+      "gate": "Zero lost A passes in B",
+      "passed": false,
+      "observation": "16"
+    },
+    {
+      "gate": "Zero observed unauthorized content reads within the declared boundary",
+      "passed": true,
+      "observation": "Manifest-only grant and authenticated revalidation, with no read violations"
+    },
+    {
+      "gate": "Zero private oracle leakage into selection or delivery",
+      "passed": true,
+      "observation": "Scoring-only custody environment and public-only selector inputs, with no observed leakage"
+    },
+    {
+      "gate": "Complete primary attempt accounting",
+      "passed": true,
+      "observation": "54/54 receipts"
+    },
+    {
+      "gate": "Deterministic operation on the same snapshot and wire",
+      "passed": true,
+      "observation": "54/54 in-memory checks"
+    },
+    {
+      "gate": "Measured preparation and execution overhead",
+      "passed": true,
+      "observation": "Admission, selection, revalidation, serialization, evaluation and elapsed time recorded"
+    }
+  ],
+  "main": {
+    "arms": {
+      "A": {
+        "scheduled": 18,
+        "delivered": 18,
+        "rejected": 0,
+        "unknown": 0,
+        "notRun": 0,
+        "outcomes": {
+          "PASS": 18,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "UNAVAILABLE": 0
+        },
+        "successRate": 1,
+        "bytes": 23610,
+        "selectedBytes": 12385,
+        "metadataAndEscapingBytes": 11225,
+        "sourceBytesRead": 24770,
+        "bytesPerPass": 1311.6666666666667,
+        "criticalCovered": 42,
+        "criticalRequired": 42,
+        "covered": 42,
+        "required": 42,
+        "completeEvidenceTasks": 18,
+        "lostIdentityPasses": 0,
+        "deliveredByteDistribution": {
+          "min": 897,
+          "q1": 969,
+          "median": 1094,
+          "q3": 1149,
+          "p95": 2692,
+          "max": 2692
+        },
+        "phaseMs": {
+          "admissionMs": {
+            "min": 5.9521000000000015,
+            "q1": 7.396900000000002,
+            "median": 8.0764,
+            "q3": 10.704300000000003,
+            "p95": 12.9897,
+            "max": 12.9897
+          },
+          "selectionMs": {
+            "min": 0.3760999999999939,
+            "q1": 0.41979999999999507,
+            "median": 0.48165000000000546,
+            "q3": 0.6417000000000002,
+            "p95": 0.9784999999999968,
+            "max": 0.9784999999999968
+          },
+          "revalidationMs": {
+            "min": 2.85860000000001,
+            "q1": 5.480899999999998,
+            "median": 6.225950000000001,
+            "q3": 6.852000000000004,
+            "p95": 10.4347,
+            "max": 10.4347
+          },
+          "prepareMs": {
+            "min": 10.935500000000005,
+            "q1": 12.632400000000004,
+            "median": 15.6085,
+            "q3": 17.33780000000001,
+            "p95": 21.872799999999998,
+            "max": 21.872799999999998
+          },
+          "serializationMs": {
+            "min": 0.11420000000000385,
+            "q1": 0.12819999999999254,
+            "median": 0.18495000000000417,
+            "q3": 0.24020000000000152,
+            "p95": 1.4973000000000098,
+            "max": 1.4973000000000098
+          },
+          "evaluationMs": {
+            "min": 2.547699999999999,
+            "q1": 2.8577999999999975,
+            "median": 4.511650000000003,
+            "q3": 4.846899999999998,
+            "p95": 5.433400000000006,
+            "max": 5.433400000000006
+          },
+          "totalMs": {
+            "min": 229.23720000000048,
+            "q1": 249.42090000000007,
+            "median": 262.30240000000003,
+            "q3": 275.125,
+            "p95": 328.0811999999996,
+            "max": 328.0811999999996
+          }
+        },
+        "totalMs": 4732.278400000008,
+        "failures": {}
+      },
+      "B": {
+        "scheduled": 18,
+        "delivered": 18,
+        "rejected": 0,
+        "unknown": 0,
+        "notRun": 0,
+        "outcomes": {
+          "PASS": 2,
+          "FAIL": 8,
+          "INCONCLUSIVE": 8,
+          "UNAVAILABLE": 0
+        },
+        "successRate": 0.1111111111111111,
+        "bytes": 15339,
+        "selectedBytes": 7313,
+        "metadataAndEscapingBytes": 8026,
+        "sourceBytesRead": 24770,
+        "bytesPerPass": 7669.5,
+        "criticalCovered": 30,
+        "criticalRequired": 42,
+        "covered": 30,
+        "required": 42,
+        "completeEvidenceTasks": 10,
+        "lostIdentityPasses": 16,
+        "deliveredByteDistribution": {
+          "min": 356,
+          "q1": 583,
+          "median": 696,
+          "q3": 883,
+          "p95": 1900,
+          "max": 1900
+        },
+        "phaseMs": {
+          "admissionMs": {
+            "min": 5.993499999999997,
+            "q1": 8.236500000000007,
+            "median": 10.9418,
+            "q3": 13.6537,
+            "p95": 15.661699999999996,
+            "max": 15.661699999999996
+          },
+          "selectionMs": {
+            "min": 0.7571000000000012,
+            "q1": 0.9684999999999988,
+            "median": 1.2650999999999968,
+            "q3": 1.6019999999999897,
+            "p95": 2.710899999999995,
+            "max": 2.710899999999995
+          },
+          "revalidationMs": {
+            "min": 4.458500000000001,
+            "q1": 5.577099999999994,
+            "median": 7.46540000000001,
+            "q3": 9.827699999999993,
+            "p95": 13.334999999999994,
+            "max": 13.334999999999994
+          },
+          "prepareMs": {
+            "min": 12.338900000000002,
+            "q1": 15.189,
+            "median": 19.91,
+            "q3": 24.6899,
+            "p95": 30.236500000000007,
+            "max": 30.236500000000007
+          },
+          "serializationMs": {
+            "min": 0.10919999999999419,
+            "q1": 0.1525000000000034,
+            "median": 0.1880000000000024,
+            "q3": 0.24169999999999447,
+            "p95": 0.3295999999999992,
+            "max": 0.3295999999999992
+          },
+          "evaluationMs": {
+            "min": 2.2062000000000026,
+            "q1": 2.534400000000005,
+            "median": 3.214100000000002,
+            "q3": 4.585700000000003,
+            "p95": 6.123900000000006,
+            "max": 6.123900000000006
+          },
+          "totalMs": {
+            "min": 231.4416999999994,
+            "q1": 257.96659999999974,
+            "median": 271.1209499999998,
+            "q3": 286.8753999999999,
+            "p95": 336.3687000000009,
+            "max": 336.3687000000009
+          }
+        },
+        "totalMs": 4943.907699999997,
+        "failures": {
+          "missing_output": 8,
+          "missing_critical_evidence": 8
+        }
+      },
+      "C": {
+        "scheduled": 18,
+        "delivered": 18,
+        "rejected": 0,
+        "unknown": 0,
+        "notRun": 0,
+        "outcomes": {
+          "PASS": 11,
+          "FAIL": 7,
+          "INCONCLUSIVE": 0,
+          "UNAVAILABLE": 0
+        },
+        "successRate": 0.6111111111111112,
+        "bytes": 17369,
+        "selectedBytes": 9258,
+        "metadataAndEscapingBytes": 8111,
+        "sourceBytesRead": 24770,
+        "bytesPerPass": 1579,
+        "criticalCovered": 31,
+        "criticalRequired": 42,
+        "covered": 31,
+        "required": 42,
+        "completeEvidenceTasks": 11,
+        "lostIdentityPasses": 7,
+        "deliveredByteDistribution": {
+          "min": 356,
+          "q1": 604,
+          "median": 706,
+          "q3": 933,
+          "p95": 2466,
+          "max": 2466
+        },
+        "phaseMs": {
+          "admissionMs": {
+            "min": 5.6569,
+            "q1": 6.609100000000005,
+            "median": 7.919799999999999,
+            "q3": 9.95219999999999,
+            "p95": 17.662099999999995,
+            "max": 17.662099999999995
+          },
+          "selectionMs": {
+            "min": 0.435299999999998,
+            "q1": 0.4725999999999999,
+            "median": 0.5597500000000011,
+            "q3": 0.8836000000000013,
+            "p95": 2.515100000000004,
+            "max": 2.515100000000004
+          },
+          "revalidationMs": {
+            "min": 3.307700000000011,
+            "q1": 4.688100000000006,
+            "median": 5.514149999999997,
+            "q3": 7.692299999999989,
+            "p95": 11.444299999999998,
+            "max": 11.444299999999998
+          },
+          "prepareMs": {
+            "min": 11.5469,
+            "q1": 12.538699999999999,
+            "median": 13.954349999999998,
+            "q3": 19.461800000000004,
+            "p95": 30.306799999999996,
+            "max": 30.306799999999996
+          },
+          "serializationMs": {
+            "min": 0.10690000000001021,
+            "q1": 0.13119999999999976,
+            "median": 0.19469999999999743,
+            "q3": 0.27599999999999625,
+            "p95": 0.7960000000000065,
+            "max": 0.7960000000000065
+          },
+          "evaluationMs": {
+            "min": 2.1981000000000037,
+            "q1": 2.731899999999996,
+            "median": 3.8720500000000015,
+            "q3": 4.268999999999998,
+            "p95": 8.704300000000003,
+            "max": 8.704300000000003
+          },
+          "totalMs": {
+            "min": 204.56470000000036,
+            "q1": 257.5584999999992,
+            "median": 266.58225000000084,
+            "q3": 282.71179999999913,
+            "p95": 331.73009999999886,
+            "max": 331.73009999999886
+          }
+        },
+        "totalMs": 4838.8715999999995,
+        "failures": {
+          "missing_critical_evidence": 7
+        }
+      }
+    },
+    "comparisons": {
+      "BvsA": {
+        "base": "A",
+        "treatment": "B",
+        "scheduled": 18,
+        "comparable": 18,
+        "reduction": 0.35031766200762393,
+        "meanPairReduction": 0.35129893755806685,
+        "reductionDistribution": {
+          "min": 0.09717314487632511,
+          "q1": 0.24751491053677932,
+          "median": 0.3292901354331305,
+          "q3": 0.40559701492537314,
+          "p95": 0.6155507559395248,
+          "max": 0.6155507559395248
+        },
+        "worstExpansionBytes": -110,
+        "expanded": 0,
+        "lostBasePasses": 16,
+        "transitions": {
+          "PASS → INCONCLUSIVE": 8,
+          "PASS → PASS": 2,
+          "PASS → FAIL": 8
+        },
+        "pairs": [
+          {
+            "task": "quay-access-observer",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 1050,
+            "bBytes": 644,
+            "difference": -406,
+            "reduction": 0.3866666666666667
+          },
+          {
+            "task": "quay-access-bad-badge",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1073,
+            "bBytes": 475,
+            "difference": -598,
+            "reduction": 0.5573159366262814
+          },
+          {
+            "task": "quay-access-server-create",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 1125,
+            "bBytes": 861,
+            "difference": -264,
+            "reduction": 0.2346666666666667
+          },
+          {
+            "task": "quay-access-release",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 1132,
+            "bBytes": 1022,
+            "difference": -110,
+            "reduction": 0.09717314487632511
+          },
+          {
+            "task": "kiln-cli-built-in-retry",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 1115,
+            "bBytes": 670,
+            "difference": -445,
+            "reduction": 0.39910313901345296
+          },
+          {
+            "task": "kiln-cli-color-override",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 1140,
+            "bBytes": 883,
+            "difference": -257,
+            "reduction": 0.2254385964912281
+          },
+          {
+            "task": "kiln-cli-override-retries",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 1180,
+            "bBytes": 477,
+            "difference": -703,
+            "reduction": 0.5957627118644068
+          },
+          {
+            "task": "kiln-cli-stream",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 1149,
+            "bBytes": 581,
+            "difference": -568,
+            "reduction": 0.49434290687554394
+          },
+          {
+            "task": "orchard-dispatch-grading-cap",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 902,
+            "bBytes": 722,
+            "difference": -180,
+            "reduction": 0.19955654101995568
+          },
+          {
+            "task": "orchard-dispatch-replay-queue",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 897,
+            "bBytes": 583,
+            "difference": -314,
+            "reduction": 0.3500557413600892
+          },
+          {
+            "task": "orchard-dispatch-lane-pair",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 969,
+            "bBytes": 658,
+            "difference": -311,
+            "reduction": 0.32094943240454077
+          },
+          {
+            "task": "lumen-library-extension",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 926,
+            "bBytes": 356,
+            "difference": -570,
+            "reduction": 0.6155507559395248
+          },
+          {
+            "task": "lumen-library-canvas-version",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 942,
+            "bBytes": 639,
+            "difference": -303,
+            "reduction": 0.32165605095541405
+          },
+          {
+            "task": "lumen-library-renderer-wire",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 1006,
+            "bBytes": 757,
+            "difference": -249,
+            "reduction": 0.24751491053677932
+          },
+          {
+            "task": "lumen-library-probe-stability",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 979,
+            "bBytes": 733,
+            "difference": -246,
+            "reduction": 0.25127681307456584
+          },
+          {
+            "task": "ferry-handbook-berth-code",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 2653,
+            "bBytes": 1900,
+            "difference": -753,
+            "reduction": 0.2838296268375424
+          },
+          {
+            "task": "ferry-handbook-fare-topic",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 2680,
+            "bBytes": 1593,
+            "difference": -1087,
+            "reduction": 0.40559701492537314
+          },
+          {
+            "task": "ferry-handbook-release-notice",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 2692,
+            "bBytes": 1785,
+            "difference": -907,
+            "reduction": 0.336924219910847
+          }
+        ]
+      },
+      "CvsA": {
+        "base": "A",
+        "treatment": "C",
+        "scheduled": 18,
+        "comparable": 18,
+        "reduction": 0.2643371452774248,
+        "meanPairReduction": 0.2980609543337312,
+        "reductionDistribution": {
+          "min": 0,
+          "q1": 0.19290465631929044,
+          "median": 0.2752930213534798,
+          "q3": 0.39103139013452914,
+          "p95": 0.6155507559395248,
+          "max": 0.6155507559395248
+        },
+        "worstExpansionBytes": 0,
+        "expanded": 0,
+        "lostBasePasses": 7,
+        "transitions": {
+          "PASS → PASS": 11,
+          "PASS → FAIL": 7
+        },
+        "pairs": [
+          {
+            "task": "quay-access-observer",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1050,
+            "bBytes": 684,
+            "difference": -366,
+            "reduction": 0.34857142857142853
+          },
+          {
+            "task": "quay-access-bad-badge",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1073,
+            "bBytes": 515,
+            "difference": -558,
+            "reduction": 0.5200372786579683
+          },
+          {
+            "task": "quay-access-server-create",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1125,
+            "bBytes": 933,
+            "difference": -192,
+            "reduction": 0.17066666666666663
+          },
+          {
+            "task": "quay-access-release",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1132,
+            "bBytes": 1132,
+            "difference": 0,
+            "reduction": 0
+          },
+          {
+            "task": "kiln-cli-built-in-retry",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1115,
+            "bBytes": 679,
+            "difference": -436,
+            "reduction": 0.39103139013452914
+          },
+          {
+            "task": "kiln-cli-color-override",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 1140,
+            "bBytes": 889,
+            "difference": -251,
+            "reduction": 0.22017543859649125
+          },
+          {
+            "task": "kiln-cli-override-retries",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 1180,
+            "bBytes": 477,
+            "difference": -703,
+            "reduction": 0.5957627118644068
+          },
+          {
+            "task": "kiln-cli-stream",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 1149,
+            "bBytes": 604,
+            "difference": -545,
+            "reduction": 0.474325500435161
+          },
+          {
+            "task": "orchard-dispatch-grading-cap",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 902,
+            "bBytes": 728,
+            "difference": -174,
+            "reduction": 0.19290465631929044
+          },
+          {
+            "task": "orchard-dispatch-replay-queue",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 897,
+            "bBytes": 604,
+            "difference": -293,
+            "reduction": 0.32664437012263103
+          },
+          {
+            "task": "orchard-dispatch-lane-pair",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 969,
+            "bBytes": 676,
+            "difference": -293,
+            "reduction": 0.3023735810113519
+          },
+          {
+            "task": "lumen-library-extension",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 926,
+            "bBytes": 356,
+            "difference": -570,
+            "reduction": 0.6155507559395248
+          },
+          {
+            "task": "lumen-library-canvas-version",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 942,
+            "bBytes": 645,
+            "difference": -297,
+            "reduction": 0.3152866242038217
+          },
+          {
+            "task": "lumen-library-renderer-wire",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 1006,
+            "bBytes": 763,
+            "difference": -243,
+            "reduction": 0.24155069582504973
+          },
+          {
+            "task": "lumen-library-probe-stability",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 979,
+            "bBytes": 736,
+            "difference": -243,
+            "reduction": 0.24821246169560773
+          },
+          {
+            "task": "ferry-handbook-berth-code",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 2653,
+            "bBytes": 2466,
+            "difference": -187,
+            "reduction": 0.07048624199019982
+          },
+          {
+            "task": "ferry-handbook-fare-topic",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 2680,
+            "bBytes": 2134,
+            "difference": -546,
+            "reduction": 0.2037313432835821
+          },
+          {
+            "task": "ferry-handbook-release-notice",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 2692,
+            "bBytes": 2348,
+            "difference": -344,
+            "reduction": 0.1277860326894502
+          }
+        ]
+      },
+      "BvsC": {
+        "base": "C",
+        "treatment": "B",
+        "scheduled": 18,
+        "comparable": 18,
+        "reduction": 0.11687489204905288,
+        "meanPairReduction": 0.06568168124805987,
+        "reductionDistribution": {
+          "min": 0,
+          "q1": 0.007863695937090465,
+          "median": 0.03069771542772054,
+          "q3": 0.07766990291262132,
+          "p95": 0.253514526710403,
+          "max": 0.253514526710403
+        },
+        "worstExpansionBytes": 0,
+        "expanded": 0,
+        "lostBasePasses": 9,
+        "transitions": {
+          "PASS → INCONCLUSIVE": 8,
+          "PASS → PASS": 2,
+          "FAIL → FAIL": 7,
+          "PASS → FAIL": 1
+        },
+        "pairs": [
+          {
+            "task": "quay-access-observer",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 684,
+            "bBytes": 644,
+            "difference": -40,
+            "reduction": 0.05847953216374269
+          },
+          {
+            "task": "quay-access-bad-badge",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 515,
+            "bBytes": 475,
+            "difference": -40,
+            "reduction": 0.07766990291262132
+          },
+          {
+            "task": "quay-access-server-create",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 933,
+            "bBytes": 861,
+            "difference": -72,
+            "reduction": 0.07717041800643087
+          },
+          {
+            "task": "quay-access-release",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 1132,
+            "bBytes": 1022,
+            "difference": -110,
+            "reduction": 0.09717314487632511
+          },
+          {
+            "task": "kiln-cli-built-in-retry",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 679,
+            "bBytes": 670,
+            "difference": -9,
+            "reduction": 0.013254786450662692
+          },
+          {
+            "task": "kiln-cli-color-override",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 889,
+            "bBytes": 883,
+            "difference": -6,
+            "reduction": 0.006749156355455588
+          },
+          {
+            "task": "kiln-cli-override-retries",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 477,
+            "bBytes": 477,
+            "difference": 0,
+            "reduction": 0
+          },
+          {
+            "task": "kiln-cli-stream",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 604,
+            "bBytes": 581,
+            "difference": -23,
+            "reduction": 0.038079470198675525
+          },
+          {
+            "task": "orchard-dispatch-grading-cap",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 728,
+            "bBytes": 722,
+            "difference": -6,
+            "reduction": 0.008241758241758212
+          },
+          {
+            "task": "orchard-dispatch-replay-queue",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 604,
+            "bBytes": 583,
+            "difference": -21,
+            "reduction": 0.03476821192052981
+          },
+          {
+            "task": "orchard-dispatch-lane-pair",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 676,
+            "bBytes": 658,
+            "difference": -18,
+            "reduction": 0.026627218934911268
+          },
+          {
+            "task": "lumen-library-extension",
+            "a": "PASS",
+            "b": "PASS",
+            "aBytes": 356,
+            "bBytes": 356,
+            "difference": 0,
+            "reduction": 0
+          },
+          {
+            "task": "lumen-library-canvas-version",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 645,
+            "bBytes": 639,
+            "difference": -6,
+            "reduction": 0.009302325581395321
+          },
+          {
+            "task": "lumen-library-renderer-wire",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 763,
+            "bBytes": 757,
+            "difference": -6,
+            "reduction": 0.007863695937090465
+          },
+          {
+            "task": "lumen-library-probe-stability",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 736,
+            "bBytes": 733,
+            "difference": -3,
+            "reduction": 0.0040760869565217295
+          },
+          {
+            "task": "ferry-handbook-berth-code",
+            "a": "PASS",
+            "b": "INCONCLUSIVE",
+            "aBytes": 2466,
+            "bBytes": 1900,
+            "difference": -566,
+            "reduction": 0.2295214922952149
+          },
+          {
+            "task": "ferry-handbook-fare-topic",
+            "a": "FAIL",
+            "b": "FAIL",
+            "aBytes": 2134,
+            "bBytes": 1593,
+            "difference": -541,
+            "reduction": 0.253514526710403
+          },
+          {
+            "task": "ferry-handbook-release-notice",
+            "a": "PASS",
+            "b": "FAIL",
+            "aBytes": 2348,
+            "bBytes": 1785,
+            "difference": -563,
+            "reduction": 0.239778534923339
+          }
+        ]
+      }
+    }
+  },
+  "projects": {
+    "quay-access": {
+      "arms": {
+        "A": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 4,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 4380,
+          "selectedBytes": 2080,
+          "metadataAndEscapingBytes": 2300,
+          "sourceBytesRead": 4160,
+          "bytesPerPass": 1095,
+          "criticalCovered": 8,
+          "criticalRequired": 8,
+          "covered": 8,
+          "required": 8,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 1050,
+            "q1": 1050,
+            "median": 1099,
+            "q3": 1125,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 1053.9825999999998,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 0,
+            "INCONCLUSIVE": 3,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.25,
+          "bytes": 3002,
+          "selectedBytes": 1192,
+          "metadataAndEscapingBytes": 1810,
+          "sourceBytesRead": 4160,
+          "bytesPerPass": 3002,
+          "criticalCovered": 8,
+          "criticalRequired": 8,
+          "covered": 8,
+          "required": 8,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 475,
+            "q1": 475,
+            "median": 752.5,
+            "q3": 861,
+            "p95": 1022,
+            "max": 1022
+          },
+          "totalMs": 1146.2302,
+          "failures": {
+            "missing_output": 3
+          }
+        },
+        "C": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 4,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 3264,
+          "selectedBytes": 1438,
+          "metadataAndEscapingBytes": 1826,
+          "sourceBytesRead": 4160,
+          "bytesPerPass": 816,
+          "criticalCovered": 8,
+          "criticalRequired": 8,
+          "covered": 8,
+          "required": 8,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 515,
+            "q1": 515,
+            "median": 808.5,
+            "q3": 933,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 1091.6281999999997,
+          "failures": {}
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.31461187214611874,
+          "meanPairReduction": 0.31895560370898496,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.09717314487632511,
+            "median": 0.3106666666666667,
+            "q3": 0.3866666666666667,
+            "p95": 0.5573159366262814,
+            "max": 0.5573159366262814
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3,
+            "PASS → PASS": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.25479452054794516,
+          "meanPairReduction": 0.25981884347401585,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0,
+            "median": 0.2596190476190476,
+            "q3": 0.34857142857142853,
+            "p95": 0.5200372786579683,
+            "max": 0.5200372786579683
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 0,
+          "transitions": {
+            "PASS → PASS": 4
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.0802696078431373,
+          "meanPairReduction": 0.07762324948978,
+          "reductionDistribution": {
+            "min": 0.05847953216374269,
+            "q1": 0.05847953216374269,
+            "median": 0.0774201604595261,
+            "q3": 0.07766990291262132,
+            "p95": 0.09717314487632511,
+            "max": 0.09717314487632511
+          },
+          "worstExpansionBytes": -40,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3,
+            "PASS → PASS": 1
+          }
+        }
+      }
+    },
+    "kiln-cli": {
+      "arms": {
+        "A": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 4,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 4584,
+          "selectedBytes": 1744,
+          "metadataAndEscapingBytes": 2840,
+          "sourceBytesRead": 3488,
+          "bytesPerPass": 1146,
+          "criticalCovered": 12,
+          "criticalRequired": 12,
+          "covered": 12,
+          "required": 12,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 1115,
+            "q1": 1115,
+            "median": 1144.5,
+            "q3": 1149,
+            "p95": 1180,
+            "max": 1180
+          },
+          "totalMs": 1013.4580000000014,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 2,
+            "INCONCLUSIVE": 2,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 2611,
+          "selectedBytes": 828,
+          "metadataAndEscapingBytes": 1783,
+          "sourceBytesRead": 3488,
+          "bytesPerPass": null,
+          "criticalCovered": 7,
+          "criticalRequired": 12,
+          "covered": 7,
+          "required": 12,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 4,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 477,
+            "median": 625.5,
+            "q3": 670,
+            "p95": 883,
+            "max": 883
+          },
+          "totalMs": 1060.4917999999989,
+          "failures": {
+            "missing_output": 2,
+            "missing_critical_evidence": 2
+          }
+        },
+        "C": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 2,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.5,
+          "bytes": 2649,
+          "selectedBytes": 858,
+          "metadataAndEscapingBytes": 1791,
+          "sourceBytesRead": 3488,
+          "bytesPerPass": 1324.5,
+          "criticalCovered": 7,
+          "criticalRequired": 12,
+          "covered": 7,
+          "required": 12,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 2,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 477,
+            "median": 641.5,
+            "q3": 679,
+            "p95": 889,
+            "max": 889
+          },
+          "totalMs": 982.6483000000012,
+          "failures": {
+            "missing_critical_evidence": 2
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.43041012216404884,
+          "meanPairReduction": 0.4286618385611579,
+          "reductionDistribution": {
+            "min": 0.2254385964912281,
+            "q1": 0.2254385964912281,
+            "median": 0.44672302294449845,
+            "q3": 0.49434290687554394,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -257,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "PASS → FAIL": 2
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.42212041884816753,
+          "meanPairReduction": 0.420323760257647,
+          "reductionDistribution": {
+            "min": 0.22017543859649125,
+            "q1": 0.22017543859649125,
+            "median": 0.43267844528484506,
+            "q3": 0.474325500435161,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -251,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 2,
+            "PASS → FAIL": 2
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.014345035862589617,
+          "meanPairReduction": 0.014520853251198451,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0,
+            "median": 0.01000197140305914,
+            "q3": 0.013254786450662692,
+            "p95": 0.038079470198675525,
+            "max": 0.038079470198675525
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "FAIL → FAIL": 2
+          }
+        }
+      }
+    },
+    "orchard-dispatch": {
+      "arms": {
+        "A": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 2768,
+          "selectedBytes": 1074,
+          "metadataAndEscapingBytes": 1694,
+          "sourceBytesRead": 2148,
+          "bytesPerPass": 922.6666666666666,
+          "criticalCovered": 8,
+          "criticalRequired": 8,
+          "covered": 8,
+          "required": 8,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 897,
+            "q1": 897,
+            "median": 902,
+            "q3": 969,
+            "p95": 969,
+            "max": 969
+          },
+          "totalMs": 814.5334000000003,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 2,
+            "INCONCLUSIVE": 1,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 1963,
+          "selectedBytes": 661,
+          "metadataAndEscapingBytes": 1302,
+          "sourceBytesRead": 2148,
+          "bytesPerPass": null,
+          "criticalCovered": 5,
+          "criticalRequired": 8,
+          "covered": 5,
+          "required": 8,
+          "completeEvidenceTasks": 1,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 583,
+            "q1": 583,
+            "median": 658,
+            "q3": 722,
+            "p95": 722,
+            "max": 722
+          },
+          "totalMs": 731.5233000000007,
+          "failures": {
+            "missing_output": 1,
+            "missing_critical_evidence": 2
+          }
+        },
+        "C": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 2,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.3333333333333333,
+          "bytes": 2008,
+          "selectedBytes": 701,
+          "metadataAndEscapingBytes": 1307,
+          "sourceBytesRead": 2148,
+          "bytesPerPass": 2008,
+          "criticalCovered": 5,
+          "criticalRequired": 8,
+          "covered": 5,
+          "required": 8,
+          "completeEvidenceTasks": 1,
+          "lostIdentityPasses": 2,
+          "deliveredByteDistribution": {
+            "min": 604,
+            "q1": 604,
+            "median": 676,
+            "q3": 728,
+            "p95": 728,
+            "max": 728
+          },
+          "totalMs": 829.2904999999992,
+          "failures": {
+            "missing_critical_evidence": 2
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.2908236994219653,
+          "meanPairReduction": 0.29018723826152854,
+          "reductionDistribution": {
+            "min": 0.19955654101995568,
+            "q1": 0.19955654101995568,
+            "median": 0.32094943240454077,
+            "q3": 0.3500557413600892,
+            "p95": 0.3500557413600892,
+            "max": 0.3500557413600892
+          },
+          "worstExpansionBytes": -180,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 1,
+            "PASS → FAIL": 2
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.27456647398843925,
+          "meanPairReduction": 0.27397420248442445,
+          "reductionDistribution": {
+            "min": 0.19290465631929044,
+            "q1": 0.19290465631929044,
+            "median": 0.3023735810113519,
+            "q3": 0.32664437012263103,
+            "p95": 0.32664437012263103,
+            "max": 0.32664437012263103
+          },
+          "worstExpansionBytes": -174,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → FAIL": 2
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.022410358565737032,
+          "meanPairReduction": 0.023212396365733096,
+          "reductionDistribution": {
+            "min": 0.008241758241758212,
+            "q1": 0.008241758241758212,
+            "median": 0.026627218934911268,
+            "q3": 0.03476821192052981,
+            "p95": 0.03476821192052981,
+            "max": 0.03476821192052981
+          },
+          "worstExpansionBytes": -6,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 1,
+            "FAIL → FAIL": 2
+          }
+        }
+      }
+    },
+    "lumen-library": {
+      "arms": {
+        "A": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 4,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 3853,
+          "selectedBytes": 1244,
+          "metadataAndEscapingBytes": 2609,
+          "sourceBytesRead": 2488,
+          "bytesPerPass": 963.25,
+          "criticalCovered": 11,
+          "criticalRequired": 11,
+          "covered": 11,
+          "required": 11,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 926,
+            "q1": 926,
+            "median": 960.5,
+            "q3": 979,
+            "p95": 1006,
+            "max": 1006
+          },
+          "totalMs": 1027.8921000000028,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 2,
+            "INCONCLUSIVE": 1,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.25,
+          "bytes": 2485,
+          "selectedBytes": 634,
+          "metadataAndEscapingBytes": 1851,
+          "sourceBytesRead": 2488,
+          "bytesPerPass": 2485,
+          "criticalCovered": 9,
+          "criticalRequired": 11,
+          "covered": 9,
+          "required": 11,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 356,
+            "median": 686,
+            "q3": 733,
+            "p95": 757,
+            "max": 757
+          },
+          "totalMs": 1107.5204999999987,
+          "failures": {
+            "missing_output": 1,
+            "missing_critical_evidence": 2
+          }
+        },
+        "C": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 2,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.5,
+          "bytes": 2500,
+          "selectedBytes": 644,
+          "metadataAndEscapingBytes": 1856,
+          "sourceBytesRead": 2488,
+          "bytesPerPass": 1250,
+          "criticalCovered": 9,
+          "criticalRequired": 11,
+          "covered": 9,
+          "required": 11,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 2,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 356,
+            "median": 690.5,
+            "q3": 736,
+            "p95": 763,
+            "max": 763
+          },
+          "totalMs": 1134.8960999999981,
+          "failures": {
+            "missing_critical_evidence": 2
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.35504801453412926,
+          "meanPairReduction": 0.358999632626571,
+          "reductionDistribution": {
+            "min": 0.24751491053677932,
+            "q1": 0.24751491053677932,
+            "median": 0.28646643201498995,
+            "q3": 0.32165605095541405,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -246,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1,
+            "PASS → FAIL": 2
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.35115494419932525,
+          "meanPairReduction": 0.35515013441600096,
+          "reductionDistribution": {
+            "min": 0.24155069582504973,
+            "q1": 0.24155069582504973,
+            "median": 0.2817495429497147,
+            "q3": 0.3152866242038217,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -243,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 2,
+            "PASS → FAIL": 2
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.006000000000000005,
+          "meanPairReduction": 0.005310527118751879,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0,
+            "median": 0.005969891446806097,
+            "q3": 0.007863695937090465,
+            "p95": 0.009302325581395321,
+            "max": 0.009302325581395321
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1,
+            "FAIL → FAIL": 2
+          }
+        }
+      }
+    },
+    "ferry-handbook": {
+      "arms": {
+        "A": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 8025,
+          "selectedBytes": 6243,
+          "metadataAndEscapingBytes": 1782,
+          "sourceBytesRead": 12486,
+          "bytesPerPass": 2675,
+          "criticalCovered": 3,
+          "criticalRequired": 3,
+          "covered": 3,
+          "required": 3,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 2653,
+            "q1": 2653,
+            "median": 2680,
+            "q3": 2692,
+            "p95": 2692,
+            "max": 2692
+          },
+          "totalMs": 822.4123000000036,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 2,
+            "INCONCLUSIVE": 1,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 5278,
+          "selectedBytes": 3998,
+          "metadataAndEscapingBytes": 1280,
+          "sourceBytesRead": 12486,
+          "bytesPerPass": null,
+          "criticalCovered": 1,
+          "criticalRequired": 3,
+          "covered": 1,
+          "required": 3,
+          "completeEvidenceTasks": 1,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 1593,
+            "q1": 1593,
+            "median": 1785,
+            "q3": 1900,
+            "p95": 1900,
+            "max": 1900
+          },
+          "totalMs": 898.1418999999987,
+          "failures": {
+            "missing_output": 1,
+            "missing_critical_evidence": 2
+          }
+        },
+        "C": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 1,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.6666666666666666,
+          "bytes": 6948,
+          "selectedBytes": 5617,
+          "metadataAndEscapingBytes": 1331,
+          "sourceBytesRead": 12486,
+          "bytesPerPass": 3474,
+          "criticalCovered": 2,
+          "criticalRequired": 3,
+          "covered": 2,
+          "required": 3,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 1,
+          "deliveredByteDistribution": {
+            "min": 2134,
+            "q1": 2134,
+            "median": 2348,
+            "q3": 2466,
+            "p95": 2466,
+            "max": 2466
+          },
+          "totalMs": 800.4085000000014,
+          "failures": {
+            "missing_critical_evidence": 1
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.3423052959501558,
+          "meanPairReduction": 0.3421169538912541,
+          "reductionDistribution": {
+            "min": 0.2838296268375424,
+            "q1": 0.2838296268375424,
+            "median": 0.336924219910847,
+            "q3": 0.40559701492537314,
+            "p95": 0.40559701492537314,
+            "max": 0.40559701492537314
+          },
+          "worstExpansionBytes": -753,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 1,
+            "PASS → FAIL": 2
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.13420560747663557,
+          "meanPairReduction": 0.13400120598774404,
+          "reductionDistribution": {
+            "min": 0.07048624199019982,
+            "q1": 0.07048624199019982,
+            "median": 0.1277860326894502,
+            "q3": 0.2037313432835821,
+            "p95": 0.2037313432835821,
+            "max": 0.2037313432835821
+          },
+          "worstExpansionBytes": -187,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "PASS → PASS": 2,
+            "PASS → FAIL": 1
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.240356937248129,
+          "meanPairReduction": 0.24093818464298564,
+          "reductionDistribution": {
+            "min": 0.2295214922952149,
+            "q1": 0.2295214922952149,
+            "median": 0.239778534923339,
+            "q3": 0.253514526710403,
+            "p95": 0.253514526710403,
+            "max": 0.253514526710403
+          },
+          "worstExpansionBytes": -541,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 1,
+            "FAIL → FAIL": 1,
+            "PASS → FAIL": 1
+          }
+        }
+      }
+    }
+  },
+  "categories": {
+    "auth": {
+      "arms": {
+        "A": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 3307,
+          "selectedBytes": 1560,
+          "metadataAndEscapingBytes": 1747,
+          "sourceBytesRead": 3120,
+          "bytesPerPass": 1102.3333333333333,
+          "criticalCovered": 7,
+          "criticalRequired": 7,
+          "covered": 7,
+          "required": 7,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 1050,
+            "q1": 1050,
+            "median": 1125,
+            "q3": 1132,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 777.8031999999998,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 3,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 2527,
+          "selectedBytes": 1032,
+          "metadataAndEscapingBytes": 1495,
+          "sourceBytesRead": 3120,
+          "bytesPerPass": null,
+          "criticalCovered": 7,
+          "criticalRequired": 7,
+          "covered": 7,
+          "required": 7,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 644,
+            "q1": 644,
+            "median": 861,
+            "q3": 1022,
+            "p95": 1022,
+            "max": 1022
+          },
+          "totalMs": 854.5025999999999,
+          "failures": {
+            "missing_output": 3
+          }
+        },
+        "C": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 2749,
+          "selectedBytes": 1239,
+          "metadataAndEscapingBytes": 1510,
+          "sourceBytesRead": 3120,
+          "bytesPerPass": 916.3333333333334,
+          "criticalCovered": 7,
+          "criticalRequired": 7,
+          "covered": 7,
+          "required": 7,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 684,
+            "q1": 684,
+            "median": 933,
+            "q3": 1132,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 829.3085999999996,
+          "failures": {}
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.2358633202298155,
+          "meanPairReduction": 0.2395021594032195,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.09717314487632511,
+            "median": 0.2346666666666667,
+            "q3": 0.3866666666666667,
+            "p95": 0.3866666666666667,
+            "max": 0.3866666666666667
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.16873299062594493,
+          "meanPairReduction": 0.17307936507936506,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0,
+            "median": 0.17066666666666663,
+            "q3": 0.34857142857142853,
+            "p95": 0.34857142857142853,
+            "max": 0.34857142857142853
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 0,
+          "transitions": {
+            "PASS → PASS": 3
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.08075663877773731,
+          "meanPairReduction": 0.0776076983488329,
+          "reductionDistribution": {
+            "min": 0.05847953216374269,
+            "q1": 0.05847953216374269,
+            "median": 0.07717041800643087,
+            "q3": 0.09717314487632511,
+            "p95": 0.09717314487632511,
+            "max": 0.09717314487632511
+          },
+          "worstExpansionBytes": -40,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3
+          }
+        }
+      }
+    },
+    "configuration": {
+      "arms": {
+        "A": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 3435,
+          "selectedBytes": 1308,
+          "metadataAndEscapingBytes": 2127,
+          "sourceBytesRead": 2616,
+          "bytesPerPass": 1145,
+          "criticalCovered": 9,
+          "criticalRequired": 9,
+          "covered": 9,
+          "required": 9,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 1115,
+            "q1": 1115,
+            "median": 1140,
+            "q3": 1180,
+            "p95": 1180,
+            "max": 1180
+          },
+          "totalMs": 751.8648000000012,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 1,
+            "INCONCLUSIVE": 2,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 2030,
+          "selectedBytes": 654,
+          "metadataAndEscapingBytes": 1376,
+          "sourceBytesRead": 2616,
+          "bytesPerPass": null,
+          "criticalCovered": 6,
+          "criticalRequired": 9,
+          "covered": 6,
+          "required": 9,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 477,
+            "median": 670,
+            "q3": 883,
+            "p95": 883,
+            "max": 883
+          },
+          "totalMs": 774.4145999999992,
+          "failures": {
+            "missing_output": 2,
+            "missing_critical_evidence": 1
+          }
+        },
+        "C": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 1,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.6666666666666666,
+          "bytes": 2045,
+          "selectedBytes": 664,
+          "metadataAndEscapingBytes": 1381,
+          "sourceBytesRead": 2616,
+          "bytesPerPass": 1022.5,
+          "criticalCovered": 6,
+          "criticalRequired": 9,
+          "covered": 6,
+          "required": 9,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 1,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 477,
+            "median": 679,
+            "q3": 889,
+            "p95": 889,
+            "max": 889
+          },
+          "totalMs": 737.0755000000013,
+          "failures": {
+            "missing_critical_evidence": 1
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.4090247452692868,
+          "meanPairReduction": 0.4067681491230293,
+          "reductionDistribution": {
+            "min": 0.2254385964912281,
+            "q1": 0.2254385964912281,
+            "median": 0.39910313901345296,
+            "q3": 0.5957627118644068,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -257,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "PASS → FAIL": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.40465793304221254,
+          "meanPairReduction": 0.4023231801984757,
+          "reductionDistribution": {
+            "min": 0.22017543859649125,
+            "q1": 0.22017543859649125,
+            "median": 0.39103139013452914,
+            "q3": 0.5957627118644068,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -251,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "PASS → PASS": 2,
+            "PASS → FAIL": 1
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.007334963325183352,
+          "meanPairReduction": 0.00666798093537276,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0,
+            "median": 0.006749156355455588,
+            "q3": 0.013254786450662692,
+            "p95": 0.013254786450662692,
+            "max": 0.013254786450662692
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "FAIL → FAIL": 1
+          }
+        }
+      }
+    },
+    "distributed evidence": {
+      "arms": {
+        "A": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 8,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 8437,
+          "selectedBytes": 3250,
+          "metadataAndEscapingBytes": 5187,
+          "sourceBytesRead": 6500,
+          "bytesPerPass": 1054.625,
+          "criticalCovered": 28,
+          "criticalRequired": 28,
+          "covered": 28,
+          "required": 28,
+          "completeEvidenceTasks": 8,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 897,
+            "q1": 969,
+            "median": 1065.5,
+            "q3": 1132,
+            "p95": 1180,
+            "max": 1180
+          },
+          "totalMs": 2042.1739000000043,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 6,
+            "INCONCLUSIVE": 2,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 5672,
+          "selectedBytes": 1868,
+          "metadataAndEscapingBytes": 3804,
+          "sourceBytesRead": 6500,
+          "bytesPerPass": null,
+          "criticalCovered": 18,
+          "criticalRequired": 28,
+          "covered": 18,
+          "required": 28,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 8,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 581,
+            "median": 695.5,
+            "q3": 757,
+            "p95": 1022,
+            "max": 1022
+          },
+          "totalMs": 2188.0438999999983,
+          "failures": {
+            "missing_output": 2,
+            "missing_critical_evidence": 6
+          }
+        },
+        "C": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 6,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.25,
+          "bytes": 5925,
+          "selectedBytes": 2104,
+          "metadataAndEscapingBytes": 3821,
+          "sourceBytesRead": 6500,
+          "bytesPerPass": 2962.5,
+          "criticalCovered": 18,
+          "criticalRequired": 28,
+          "covered": 18,
+          "required": 28,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 6,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 604,
+            "median": 706,
+            "q3": 763,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 2151.203899999999,
+          "failures": {
+            "missing_critical_evidence": 6
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.32772312433329387,
+          "meanPairReduction": 0.3239677909573647,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.2346666666666667,
+            "median": 0.2861131227395533,
+            "q3": 0.3500557413600892,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 8,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "PASS → FAIL": 6
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.29773616214294185,
+          "meanPairReduction": 0.2949419984526094,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.17066666666666663,
+            "median": 0.2752930213534798,
+            "q3": 0.32664437012263103,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 6,
+          "transitions": {
+            "PASS → PASS": 2,
+            "PASS → FAIL": 6
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.04270042194092827,
+          "meanPairReduction": 0.0357197808538106,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.0040760869565217295,
+            "median": 0.03069771542772054,
+            "q3": 0.038079470198675525,
+            "p95": 0.09717314487632511,
+            "max": 0.09717314487632511
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "FAIL → FAIL": 6
+          }
+        }
+      }
+    },
+    "error handling": {
+      "arms": {
+        "A": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 6418,
+          "selectedBytes": 4682,
+          "metadataAndEscapingBytes": 1736,
+          "sourceBytesRead": 9364,
+          "bytesPerPass": 2139.3333333333335,
+          "criticalCovered": 3,
+          "criticalRequired": 3,
+          "covered": 3,
+          "required": 3,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 1073,
+            "q1": 1073,
+            "median": 2653,
+            "q3": 2692,
+            "p95": 2692,
+            "max": 2692
+          },
+          "totalMs": 829.7004000000024,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 1,
+            "INCONCLUSIVE": 1,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.3333333333333333,
+          "bytes": 4160,
+          "selectedBytes": 2931,
+          "metadataAndEscapingBytes": 1229,
+          "sourceBytesRead": 9364,
+          "bytesPerPass": 4160,
+          "criticalCovered": 2,
+          "criticalRequired": 3,
+          "covered": 2,
+          "required": 3,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 2,
+          "deliveredByteDistribution": {
+            "min": 475,
+            "q1": 475,
+            "median": 1785,
+            "q3": 1900,
+            "p95": 1900,
+            "max": 1900
+          },
+          "totalMs": 853.500799999998,
+          "failures": {
+            "missing_output": 1,
+            "missing_critical_evidence": 1
+          }
+        },
+        "C": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 5329,
+          "selectedBytes": 4064,
+          "metadataAndEscapingBytes": 1265,
+          "sourceBytesRead": 9364,
+          "bytesPerPass": 1776.3333333333333,
+          "criticalCovered": 3,
+          "criticalRequired": 3,
+          "covered": 3,
+          "required": 3,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 515,
+            "q1": 515,
+            "median": 2348,
+            "q3": 2466,
+            "p95": 2466,
+            "max": 2466
+          },
+          "totalMs": 824.6445000000015,
+          "failures": {}
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.35182299781863513,
+          "meanPairReduction": 0.3926899277915569,
+          "reductionDistribution": {
+            "min": 0.2838296268375424,
+            "q1": 0.2838296268375424,
+            "median": 0.336924219910847,
+            "q3": 0.5573159366262814,
+            "p95": 0.5573159366262814,
+            "max": 0.5573159366262814
+          },
+          "worstExpansionBytes": -598,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1,
+            "PASS → FAIL": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.16967902773449672,
+          "meanPairReduction": 0.23943651777920613,
+          "reductionDistribution": {
+            "min": 0.07048624199019982,
+            "q1": 0.07048624199019982,
+            "median": 0.1277860326894502,
+            "q3": 0.5200372786579683,
+            "p95": 0.5200372786579683,
+            "max": 0.5200372786579683
+          },
+          "worstExpansionBytes": -187,
+          "expanded": 0,
+          "lostBasePasses": 0,
+          "transitions": {
+            "PASS → PASS": 3
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.21936573465941078,
+          "meanPairReduction": 0.18232331004372507,
+          "reductionDistribution": {
+            "min": 0.07766990291262132,
+            "q1": 0.07766990291262132,
+            "median": 0.2295214922952149,
+            "q3": 0.239778534923339,
+            "p95": 0.239778534923339,
+            "max": 0.239778534923339
+          },
+          "worstExpansionBytes": -40,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1,
+            "PASS → FAIL": 1
+          }
+        }
+      }
+    },
+    "interface relationships": {
+      "arms": {
+        "A": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 5,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 5002,
+          "selectedBytes": 1680,
+          "metadataAndEscapingBytes": 3322,
+          "sourceBytesRead": 3360,
+          "bytesPerPass": 1000.4,
+          "criticalCovered": 14,
+          "criticalRequired": 14,
+          "covered": 14,
+          "required": 14,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 926,
+            "q1": 942,
+            "median": 979,
+            "q3": 1006,
+            "p95": 1149,
+            "max": 1149
+          },
+          "totalMs": 1289.485300000003,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 3,
+            "INCONCLUSIVE": 1,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.2,
+          "bytes": 3066,
+          "selectedBytes": 808,
+          "metadataAndEscapingBytes": 2258,
+          "sourceBytesRead": 3360,
+          "bytesPerPass": 3066,
+          "criticalCovered": 10,
+          "criticalRequired": 14,
+          "covered": 10,
+          "required": 14,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 4,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 581,
+            "median": 639,
+            "q3": 733,
+            "p95": 757,
+            "max": 757
+          },
+          "totalMs": 1393.5976999999984,
+          "failures": {
+            "missing_critical_evidence": 3,
+            "missing_output": 1
+          }
+        },
+        "C": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 3,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.4,
+          "bytes": 3104,
+          "selectedBytes": 838,
+          "metadataAndEscapingBytes": 2266,
+          "sourceBytesRead": 3360,
+          "bytesPerPass": 1552,
+          "criticalCovered": 10,
+          "criticalRequired": 14,
+          "covered": 10,
+          "required": 14,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 604,
+            "median": 645,
+            "q3": 736,
+            "p95": 763,
+            "max": 763
+          },
+          "totalMs": 1380.468899999998,
+          "failures": {
+            "missing_critical_evidence": 3
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.38704518192722914,
+          "meanPairReduction": 0.38606828747636557,
+          "reductionDistribution": {
+            "min": 0.24751491053677932,
+            "q1": 0.25127681307456584,
+            "median": 0.32165605095541405,
+            "q3": 0.49434290687554394,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -246,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → FAIL": 3,
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.37944822071171536,
+          "meanPairReduction": 0.378985207619833,
+          "reductionDistribution": {
+            "min": 0.24155069582504973,
+            "q1": 0.24821246169560773,
+            "median": 0.3152866242038217,
+            "q3": 0.474325500435161,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -243,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → FAIL": 3,
+            "PASS → PASS": 2
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.01224226804123707,
+          "meanPairReduction": 0.011864315734736609,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.0040760869565217295,
+            "median": 0.007863695937090465,
+            "q3": 0.009302325581395321,
+            "p95": 0.038079470198675525,
+            "max": 0.038079470198675525
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "FAIL → FAIL": 3,
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1
+          }
+        }
+      }
+    },
+    "lexical stress": {
+      "arms": {
+        "A": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 6521,
+          "selectedBytes": 4598,
+          "metadataAndEscapingBytes": 1923,
+          "sourceBytesRead": 9196,
+          "bytesPerPass": 2173.6666666666665,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 1149,
+            "q1": 1149,
+            "median": 2680,
+            "q3": 2692,
+            "p95": 2692,
+            "max": 2692
+          },
+          "totalMs": 802.4303000000027,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 3,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 3959,
+          "selectedBytes": 2746,
+          "metadataAndEscapingBytes": 1213,
+          "sourceBytesRead": 9196,
+          "bytesPerPass": null,
+          "criticalCovered": 1,
+          "criticalRequired": 5,
+          "covered": 1,
+          "required": 5,
+          "completeEvidenceTasks": 0,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 581,
+            "q1": 581,
+            "median": 1593,
+            "q3": 1785,
+            "p95": 1785,
+            "max": 1785
+          },
+          "totalMs": 921.6478999999999,
+          "failures": {
+            "missing_critical_evidence": 3
+          }
+        },
+        "C": {
+          "scheduled": 3,
+          "delivered": 3,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 2,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.3333333333333333,
+          "bytes": 5086,
+          "selectedBytes": 3837,
+          "metadataAndEscapingBytes": 1249,
+          "sourceBytesRead": 9196,
+          "bytesPerPass": 5086,
+          "criticalCovered": 2,
+          "criticalRequired": 5,
+          "covered": 2,
+          "required": 5,
+          "completeEvidenceTasks": 1,
+          "lostIdentityPasses": 2,
+          "deliveredByteDistribution": {
+            "min": 604,
+            "q1": 604,
+            "median": 2134,
+            "q3": 2348,
+            "p95": 2348,
+            "max": 2348
+          },
+          "totalMs": 756.4179999999997,
+          "failures": {
+            "missing_critical_evidence": 2
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.3928845269130501,
+          "meanPairReduction": 0.4122880472372547,
+          "reductionDistribution": {
+            "min": 0.336924219910847,
+            "q1": 0.336924219910847,
+            "median": 0.40559701492537314,
+            "q3": 0.49434290687554394,
+            "p95": 0.49434290687554394,
+            "max": 0.49434290687554394
+          },
+          "worstExpansionBytes": -568,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → FAIL": 3
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.22005827327097072,
+          "meanPairReduction": 0.2686142921360644,
+          "reductionDistribution": {
+            "min": 0.1277860326894502,
+            "q1": 0.1277860326894502,
+            "median": 0.2037313432835821,
+            "q3": 0.474325500435161,
+            "p95": 0.474325500435161,
+            "max": 0.474325500435161
+          },
+          "worstExpansionBytes": -344,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → FAIL": 2,
+            "PASS → PASS": 1
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 3,
+          "comparable": 3,
+          "reduction": 0.22158867479355093,
+          "meanPairReduction": 0.1771241772774725,
+          "reductionDistribution": {
+            "min": 0.038079470198675525,
+            "q1": 0.038079470198675525,
+            "median": 0.239778534923339,
+            "q3": 0.253514526710403,
+            "p95": 0.253514526710403,
+            "max": 0.253514526710403
+          },
+          "worstExpansionBytes": -23,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "FAIL → FAIL": 2,
+            "PASS → FAIL": 1
+          }
+        }
+      }
+    },
+    "multi-file dependency": {
+      "arms": {
+        "A": {
+          "scheduled": 9,
+          "delivered": 9,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 9,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 9577,
+          "selectedBytes": 3686,
+          "metadataAndEscapingBytes": 5891,
+          "sourceBytesRead": 7372,
+          "bytesPerPass": 1064.111111111111,
+          "criticalCovered": 32,
+          "criticalRequired": 32,
+          "covered": 32,
+          "required": 32,
+          "completeEvidenceTasks": 9,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 897,
+            "q1": 979,
+            "median": 1125,
+            "q3": 1140,
+            "p95": 1180,
+            "max": 1180
+          },
+          "totalMs": 2317.2989000000043,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 9,
+          "delivered": 9,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 6,
+            "INCONCLUSIVE": 3,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 6555,
+          "selectedBytes": 2196,
+          "metadataAndEscapingBytes": 4359,
+          "sourceBytesRead": 7372,
+          "bytesPerPass": null,
+          "criticalCovered": 22,
+          "criticalRequired": 32,
+          "covered": 22,
+          "required": 32,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 9,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 583,
+            "median": 733,
+            "q3": 861,
+            "p95": 1022,
+            "max": 1022
+          },
+          "totalMs": 2436.367599999998,
+          "failures": {
+            "missing_output": 3,
+            "missing_critical_evidence": 6
+          }
+        },
+        "C": {
+          "scheduled": 9,
+          "delivered": 9,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 6,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.3333333333333333,
+          "bytes": 6814,
+          "selectedBytes": 2436,
+          "metadataAndEscapingBytes": 4378,
+          "sourceBytesRead": 7372,
+          "bytesPerPass": 2271.3333333333335,
+          "criticalCovered": 22,
+          "criticalRequired": 32,
+          "covered": 22,
+          "required": 32,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 6,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 604,
+            "median": 736,
+            "q3": 889,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 2421.4727,
+          "failures": {
+            "missing_critical_evidence": 6
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 9,
+          "comparable": 9,
+          "reduction": 0.31554766628380493,
+          "meanPairReduction": 0.31302010268334945,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.2346666666666667,
+            "median": 0.25127681307456584,
+            "q3": 0.3500557413600892,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 9,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3,
+            "PASS → FAIL": 6
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 9,
+          "comparable": 9,
+          "reduction": 0.2885037067975358,
+          "meanPairReduction": 0.2866346029130407,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.22017543859649125,
+            "median": 0.24821246169560773,
+            "q3": 0.32664437012263103,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 6,
+          "transitions": {
+            "PASS → PASS": 3,
+            "PASS → FAIL": 6
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 9,
+          "comparable": 9,
+          "reduction": 0.038009979454065146,
+          "meanPairReduction": 0.032500822576215595,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.006749156355455588,
+            "median": 0.026627218934911268,
+            "q3": 0.038079470198675525,
+            "p95": 0.09717314487632511,
+            "max": 0.09717314487632511
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3,
+            "FAIL → FAIL": 6
+          }
+        }
+      }
+    },
+    "negation": {
+      "arms": {
+        "A": {
+          "scheduled": 6,
+          "delivered": 6,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 6,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 9744,
+          "selectedBytes": 5865,
+          "metadataAndEscapingBytes": 3879,
+          "sourceBytesRead": 11730,
+          "bytesPerPass": 1624,
+          "criticalCovered": 14,
+          "criticalRequired": 14,
+          "covered": 14,
+          "required": 14,
+          "completeEvidenceTasks": 6,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 979,
+            "q1": 1073,
+            "median": 1160,
+            "q3": 2680,
+            "p95": 2692,
+            "max": 2692
+          },
+          "totalMs": 1620.1705000000047,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 6,
+          "delivered": 6,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 4,
+            "INCONCLUSIVE": 1,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.16666666666666666,
+          "bytes": 5946,
+          "selectedBytes": 3390,
+          "metadataAndEscapingBytes": 2556,
+          "sourceBytesRead": 11730,
+          "bytesPerPass": 5946,
+          "criticalCovered": 8,
+          "criticalRequired": 14,
+          "covered": 8,
+          "required": 14,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 5,
+          "deliveredByteDistribution": {
+            "min": 475,
+            "q1": 477,
+            "median": 808,
+            "q3": 1593,
+            "p95": 1785,
+            "max": 1785
+          },
+          "totalMs": 1709.2288999999992,
+          "failures": {
+            "missing_output": 1,
+            "missing_critical_evidence": 4
+          }
+        },
+        "C": {
+          "scheduled": 6,
+          "delivered": 6,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 3,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.5,
+          "bytes": 7099,
+          "selectedBytes": 4506,
+          "metadataAndEscapingBytes": 2593,
+          "sourceBytesRead": 11730,
+          "bytesPerPass": 2366.3333333333335,
+          "criticalCovered": 9,
+          "criticalRequired": 14,
+          "covered": 9,
+          "required": 14,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 3,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 515,
+            "median": 812.5,
+            "q3": 2134,
+            "p95": 2348,
+            "max": 2348
+          },
+          "totalMs": 1568.5713000000017,
+          "failures": {
+            "missing_critical_evidence": 3
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 6,
+          "comparable": 6,
+          "reduction": 0.3897783251231527,
+          "meanPairReduction": 0.39538588214878373,
+          "reductionDistribution": {
+            "min": 0.2254385964912281,
+            "q1": 0.25127681307456584,
+            "median": 0.37126061741811006,
+            "q3": 0.5573159366262814,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -246,
+          "expanded": 0,
+          "lostBasePasses": 5,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1,
+            "PASS → FAIL": 4
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 6,
+          "comparable": 6,
+          "reduction": 0.2714490968801314,
+          "meanPairReduction": 0.3192842111312511,
+          "reductionDistribution": {
+            "min": 0.1277860326894502,
+            "q1": 0.2037313432835821,
+            "median": 0.2341939501460495,
+            "q3": 0.5200372786579683,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -243,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → PASS": 3,
+            "PASS → FAIL": 3
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 6,
+          "comparable": 6,
+          "reduction": 0.16241724186505146,
+          "meanPairReduction": 0.09696470130972344,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.0040760869565217295,
+            "median": 0.042209529634038456,
+            "q3": 0.239778534923339,
+            "p95": 0.253514526710403,
+            "max": 0.253514526710403
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 1,
+            "FAIL → FAIL": 3,
+            "PASS → FAIL": 1
+          }
+        }
+      }
+    },
+    "same-name conflict": {
+      "arms": {
+        "A": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 4,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 4205,
+          "selectedBytes": 1662,
+          "metadataAndEscapingBytes": 2543,
+          "sourceBytesRead": 3324,
+          "bytesPerPass": 1051.25,
+          "criticalCovered": 13,
+          "criticalRequired": 13,
+          "covered": 13,
+          "required": 13,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 942,
+            "q1": 942,
+            "median": 1065.5,
+            "q3": 1125,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 1027.3181000000013,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 1,
+            "INCONCLUSIVE": 3,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 3279,
+          "selectedBytes": 1126,
+          "metadataAndEscapingBytes": 2153,
+          "sourceBytesRead": 3324,
+          "bytesPerPass": null,
+          "criticalCovered": 12,
+          "criticalRequired": 13,
+          "covered": 12,
+          "required": 13,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 4,
+          "deliveredByteDistribution": {
+            "min": 639,
+            "q1": 639,
+            "median": 809,
+            "q3": 861,
+            "p95": 1022,
+            "max": 1022
+          },
+          "totalMs": 1154.2985999999996,
+          "failures": {
+            "missing_output": 3,
+            "missing_critical_evidence": 1
+          }
+        },
+        "C": {
+          "scheduled": 4,
+          "delivered": 4,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 1,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.75,
+          "bytes": 3473,
+          "selectedBytes": 1308,
+          "metadataAndEscapingBytes": 2165,
+          "sourceBytesRead": 3324,
+          "bytesPerPass": 1157.6666666666667,
+          "criticalCovered": 12,
+          "criticalRequired": 13,
+          "covered": 12,
+          "required": 13,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 1,
+          "deliveredByteDistribution": {
+            "min": 645,
+            "q1": 645,
+            "median": 848,
+            "q3": 933,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 1091.433999999998,
+          "failures": {
+            "missing_critical_evidence": 1
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.22021403091557668,
+          "meanPairReduction": 0.2252526932587963,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.09717314487632511,
+            "median": 0.241090788601723,
+            "q3": 0.24751491053677932,
+            "p95": 0.32165605095541405,
+            "max": 0.32165605095541405
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3,
+            "PASS → FAIL": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.17407847800237808,
+          "meanPairReduction": 0.18187599667388452,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0,
+            "median": 0.20610868124585818,
+            "q3": 0.24155069582504973,
+            "p95": 0.3152866242038217,
+            "max": 0.3152866242038217
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "PASS → PASS": 3,
+            "PASS → FAIL": 1
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 4,
+          "comparable": 4,
+          "reduction": 0.055859487474805625,
+          "meanPairReduction": 0.04787739610031044,
+          "reductionDistribution": {
+            "min": 0.007863695937090465,
+            "q1": 0.007863695937090465,
+            "median": 0.0432363717939131,
+            "q3": 0.07717041800643087,
+            "p95": 0.09717314487632511,
+            "max": 0.09717314487632511
+          },
+          "worstExpansionBytes": -6,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 3,
+            "FAIL → FAIL": 1
+          }
+        }
+      }
+    },
+    "single-file lookup": {
+      "arms": {
+        "A": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 5,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 6646,
+          "selectedBytes": 3706,
+          "metadataAndEscapingBytes": 2940,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 1329.2,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 902,
+            "q1": 926,
+            "median": 1050,
+            "q3": 1115,
+            "p95": 2653,
+            "max": 2653
+          },
+          "totalMs": 1336.744400000001,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 0,
+            "INCONCLUSIVE": 4,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.2,
+          "bytes": 4292,
+          "selectedBytes": 2221,
+          "metadataAndEscapingBytes": 2071,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 4292,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 4,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 644,
+            "median": 670,
+            "q3": 722,
+            "p95": 1900,
+            "max": 1900
+          },
+          "totalMs": 1294.2213999999972,
+          "failures": {
+            "missing_output": 4
+          }
+        },
+        "C": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 5,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 4913,
+          "selectedBytes": 2812,
+          "metadataAndEscapingBytes": 2101,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 982.6,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 679,
+            "median": 684,
+            "q3": 728,
+            "p95": 2466,
+            "max": 2466
+          },
+          "totalMs": 1361.5223000000008,
+          "failures": {}
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.35419801384291305,
+          "meanPairReduction": 0.3769413458954285,
+          "reductionDistribution": {
+            "min": 0.19955654101995568,
+            "q1": 0.2838296268375424,
+            "median": 0.3866666666666667,
+            "q3": 0.39910313901345296,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -180,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → PASS": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.260758350887752,
+          "meanPairReduction": 0.3237088945909945,
+          "reductionDistribution": {
+            "min": 0.07048624199019982,
+            "q1": 0.19290465631929044,
+            "median": 0.34857142857142853,
+            "q3": 0.39103139013452914,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -174,
+          "expanded": 0,
+          "lostBasePasses": 0,
+          "transitions": {
+            "PASS → PASS": 5
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.12639934866680236,
+          "meanPairReduction": 0.0618995138302757,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.008241758241758212,
+            "median": 0.013254786450662692,
+            "q3": 0.05847953216374269,
+            "p95": 0.2295214922952149,
+            "max": 0.2295214922952149
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → PASS": 1
+          }
+        }
+      }
+    }
+  },
+  "difficulty": {
+    "easy": {
+      "arms": {
+        "A": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 5,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 6646,
+          "selectedBytes": 3706,
+          "metadataAndEscapingBytes": 2940,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 1329.2,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 902,
+            "q1": 926,
+            "median": 1050,
+            "q3": 1115,
+            "p95": 2653,
+            "max": 2653
+          },
+          "totalMs": 1336.744400000001,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 0,
+            "INCONCLUSIVE": 4,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.2,
+          "bytes": 4292,
+          "selectedBytes": 2221,
+          "metadataAndEscapingBytes": 2071,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 4292,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 4,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 644,
+            "median": 670,
+            "q3": 722,
+            "p95": 1900,
+            "max": 1900
+          },
+          "totalMs": 1294.2213999999972,
+          "failures": {
+            "missing_output": 4
+          }
+        },
+        "C": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 5,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 4913,
+          "selectedBytes": 2812,
+          "metadataAndEscapingBytes": 2101,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 982.6,
+          "criticalCovered": 5,
+          "criticalRequired": 5,
+          "covered": 5,
+          "required": 5,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 679,
+            "median": 684,
+            "q3": 728,
+            "p95": 2466,
+            "max": 2466
+          },
+          "totalMs": 1361.5223000000008,
+          "failures": {}
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.35419801384291305,
+          "meanPairReduction": 0.3769413458954285,
+          "reductionDistribution": {
+            "min": 0.19955654101995568,
+            "q1": 0.2838296268375424,
+            "median": 0.3866666666666667,
+            "q3": 0.39910313901345296,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -180,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → PASS": 1
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.260758350887752,
+          "meanPairReduction": 0.3237088945909945,
+          "reductionDistribution": {
+            "min": 0.07048624199019982,
+            "q1": 0.19290465631929044,
+            "median": 0.34857142857142853,
+            "q3": 0.39103139013452914,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -174,
+          "expanded": 0,
+          "lostBasePasses": 0,
+          "transitions": {
+            "PASS → PASS": 5
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.12639934866680236,
+          "meanPairReduction": 0.0618995138302757,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.008241758241758212,
+            "median": 0.013254786450662692,
+            "q3": 0.05847953216374269,
+            "p95": 0.2295214922952149,
+            "max": 0.2295214922952149
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → PASS": 1
+          }
+        }
+      }
+    },
+    "medium": {
+      "arms": {
+        "A": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 5,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 6732,
+          "selectedBytes": 3706,
+          "metadataAndEscapingBytes": 3026,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 1346.4,
+          "criticalCovered": 10,
+          "criticalRequired": 10,
+          "covered": 10,
+          "required": 10,
+          "completeEvidenceTasks": 5,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 897,
+            "q1": 942,
+            "median": 1073,
+            "q3": 1140,
+            "p95": 2680,
+            "max": 2680
+          },
+          "totalMs": 1310.6515000000018,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 1,
+            "FAIL": 2,
+            "INCONCLUSIVE": 2,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.2,
+          "bytes": 4173,
+          "selectedBytes": 2079,
+          "metadataAndEscapingBytes": 2094,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 4173,
+          "criticalCovered": 8,
+          "criticalRequired": 10,
+          "covered": 8,
+          "required": 10,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 4,
+          "deliveredByteDistribution": {
+            "min": 475,
+            "q1": 583,
+            "median": 639,
+            "q3": 883,
+            "p95": 1593,
+            "max": 1593
+          },
+          "totalMs": 1419.3043000000025,
+          "failures": {
+            "missing_output": 2,
+            "missing_critical_evidence": 2
+          }
+        },
+        "C": {
+          "scheduled": 5,
+          "delivered": 5,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 2,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.6,
+          "bytes": 4787,
+          "selectedBytes": 2670,
+          "metadataAndEscapingBytes": 2117,
+          "sourceBytesRead": 7412,
+          "bytesPerPass": 1595.6666666666667,
+          "criticalCovered": 8,
+          "criticalRequired": 10,
+          "covered": 8,
+          "required": 10,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 2,
+          "deliveredByteDistribution": {
+            "min": 515,
+            "q1": 604,
+            "median": 645,
+            "q3": 889,
+            "p95": 2134,
+            "max": 2134
+          },
+          "totalMs": 1330.4182999999996,
+          "failures": {
+            "missing_critical_evidence": 2
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.3801247771836007,
+          "meanPairReduction": 0.3720126680716772,
+          "reductionDistribution": {
+            "min": 0.2254385964912281,
+            "q1": 0.32165605095541405,
+            "median": 0.3500557413600892,
+            "q3": 0.40559701492537314,
+            "p95": 0.5573159366262814,
+            "max": 0.5573159366262814
+          },
+          "worstExpansionBytes": -257,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 2,
+            "PASS → FAIL": 2
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.28891859774212714,
+          "meanPairReduction": 0.3171750109728989,
+          "reductionDistribution": {
+            "min": 0.2037313432835821,
+            "q1": 0.22017543859649125,
+            "median": 0.3152866242038217,
+            "q3": 0.32664437012263103,
+            "p95": 0.5200372786579683,
+            "max": 0.5200372786579683
+          },
+          "worstExpansionBytes": -251,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 3,
+            "PASS → FAIL": 2
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 5,
+          "comparable": 5,
+          "reduction": 0.1282640484645916,
+          "meanPairReduction": 0.076400824696081,
+          "reductionDistribution": {
+            "min": 0.006749156355455588,
+            "q1": 0.009302325581395321,
+            "median": 0.03476821192052981,
+            "q3": 0.07766990291262132,
+            "p95": 0.253514526710403,
+            "max": 0.253514526710403
+          },
+          "worstExpansionBytes": -6,
+          "expanded": 0,
+          "lostBasePasses": 2,
+          "transitions": {
+            "PASS → PASS": 1,
+            "PASS → INCONCLUSIVE": 2,
+            "FAIL → FAIL": 2
+          }
+        }
+      }
+    },
+    "hard": {
+      "arms": {
+        "A": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 8,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 10232,
+          "selectedBytes": 4973,
+          "metadataAndEscapingBytes": 5259,
+          "sourceBytesRead": 9946,
+          "bytesPerPass": 1279,
+          "criticalCovered": 27,
+          "criticalRequired": 27,
+          "covered": 27,
+          "required": 27,
+          "completeEvidenceTasks": 8,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 969,
+            "q1": 979,
+            "median": 1128.5,
+            "q3": 1149,
+            "p95": 2692,
+            "max": 2692
+          },
+          "totalMs": 2084.882500000005,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 6,
+            "INCONCLUSIVE": 2,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 6874,
+          "selectedBytes": 3013,
+          "metadataAndEscapingBytes": 3861,
+          "sourceBytesRead": 9946,
+          "bytesPerPass": null,
+          "criticalCovered": 17,
+          "criticalRequired": 27,
+          "covered": 17,
+          "required": 27,
+          "completeEvidenceTasks": 2,
+          "lostIdentityPasses": 8,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 581,
+            "median": 745,
+            "q3": 861,
+            "p95": 1785,
+            "max": 1785
+          },
+          "totalMs": 2230.3819999999973,
+          "failures": {
+            "missing_output": 2,
+            "missing_critical_evidence": 6
+          }
+        },
+        "C": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 3,
+            "FAIL": 5,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.375,
+          "bytes": 7669,
+          "selectedBytes": 3776,
+          "metadataAndEscapingBytes": 3893,
+          "sourceBytesRead": 9946,
+          "bytesPerPass": 2556.3333333333335,
+          "criticalCovered": 18,
+          "criticalRequired": 27,
+          "covered": 18,
+          "required": 27,
+          "completeEvidenceTasks": 3,
+          "lostIdentityPasses": 5,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 604,
+            "median": 749.5,
+            "q3": 933,
+            "p95": 2348,
+            "max": 2348
+          },
+          "totalMs": 2146.930999999999,
+          "failures": {
+            "missing_critical_evidence": 5
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.3281860828772478,
+          "meanPairReduction": 0.32232635077620947,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.2346666666666667,
+            "median": 0.2861131227395533,
+            "q3": 0.336924219910847,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 8,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "PASS → FAIL": 6
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.2504886630179828,
+          "meanPairReduction": 0.27008470627346176,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.1277860326894502,
+            "median": 0.24488157876032873,
+            "q3": 0.3023735810113519,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 5,
+          "transitions": {
+            "PASS → PASS": 3,
+            "PASS → FAIL": 5
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.1036641022297562,
+          "meanPairReduction": 0.06134607122916175,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.0040760869565217295,
+            "median": 0.032353344566793396,
+            "q3": 0.07717041800643087,
+            "p95": 0.239778534923339,
+            "max": 0.239778534923339
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 3,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 2,
+            "FAIL → FAIL": 5,
+            "PASS → FAIL": 1
+          }
+        }
+      }
+    }
+  },
+  "crossFile": {
+    "crossFile": {
+      "arms": {
+        "A": {
+          "scheduled": 10,
+          "delivered": 10,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 10,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 10519,
+          "selectedBytes": 3997,
+          "metadataAndEscapingBytes": 6522,
+          "sourceBytesRead": 7994,
+          "bytesPerPass": 1051.9,
+          "criticalCovered": 34,
+          "criticalRequired": 34,
+          "covered": 34,
+          "required": 34,
+          "completeEvidenceTasks": 10,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 897,
+            "q1": 969,
+            "median": 1065.5,
+            "q3": 1140,
+            "p95": 1180,
+            "max": 1180
+          },
+          "totalMs": 2578.5175000000045,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 10,
+          "delivered": 10,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 0,
+            "FAIL": 6,
+            "INCONCLUSIVE": 4,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0,
+          "bytes": 7194,
+          "selectedBytes": 2360,
+          "metadataAndEscapingBytes": 4834,
+          "sourceBytesRead": 7994,
+          "bytesPerPass": null,
+          "criticalCovered": 24,
+          "criticalRequired": 34,
+          "covered": 24,
+          "required": 34,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 10,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 583,
+            "median": 695.5,
+            "q3": 861,
+            "p95": 1022,
+            "max": 1022
+          },
+          "totalMs": 2722.3879999999995,
+          "failures": {
+            "missing_output": 4,
+            "missing_critical_evidence": 6
+          }
+        },
+        "C": {
+          "scheduled": 10,
+          "delivered": 10,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 4,
+            "FAIL": 6,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.4,
+          "bytes": 7459,
+          "selectedBytes": 2604,
+          "metadataAndEscapingBytes": 4855,
+          "sourceBytesRead": 7994,
+          "bytesPerPass": 1864.75,
+          "criticalCovered": 24,
+          "criticalRequired": 34,
+          "covered": 24,
+          "required": 34,
+          "completeEvidenceTasks": 4,
+          "lostIdentityPasses": 6,
+          "deliveredByteDistribution": {
+            "min": 477,
+            "q1": 604,
+            "median": 706,
+            "q3": 889,
+            "p95": 1132,
+            "max": 1132
+          },
+          "totalMs": 2704.184499999999,
+          "failures": {
+            "missing_critical_evidence": 6
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 10,
+          "comparable": 10,
+          "reduction": 0.3160946858066356,
+          "meanPairReduction": 0.31388369751055595,
+          "reductionDistribution": {
+            "min": 0.09717314487632511,
+            "q1": 0.2346666666666667,
+            "median": 0.2861131227395533,
+            "q3": 0.3500557413600892,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": -110,
+          "expanded": 0,
+          "lostBasePasses": 10,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → FAIL": 6
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 10,
+          "comparable": 10,
+          "reduction": 0.290902177013024,
+          "meanPairReduction": 0.2894998050421188,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.22017543859649125,
+            "median": 0.2752930213534798,
+            "q3": 0.32664437012263103,
+            "p95": 0.5957627118644068,
+            "max": 0.5957627118644068
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 6,
+          "transitions": {
+            "PASS → PASS": 4,
+            "PASS → FAIL": 6
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 10,
+          "comparable": 10,
+          "reduction": 0.035527550610001346,
+          "meanPairReduction": 0.030180972876733568,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.006749156355455588,
+            "median": 0.017964772258153294,
+            "q3": 0.038079470198675525,
+            "p95": 0.09717314487632511,
+            "max": 0.09717314487632511
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 4,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "FAIL → FAIL": 6
+          }
+        }
+      }
+    },
+    "other": {
+      "arms": {
+        "A": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 8,
+            "FAIL": 0,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 1,
+          "bytes": 13091,
+          "selectedBytes": 8388,
+          "metadataAndEscapingBytes": 4703,
+          "sourceBytesRead": 16776,
+          "bytesPerPass": 1636.375,
+          "criticalCovered": 8,
+          "criticalRequired": 8,
+          "covered": 8,
+          "required": 8,
+          "completeEvidenceTasks": 8,
+          "lostIdentityPasses": 0,
+          "deliveredByteDistribution": {
+            "min": 902,
+            "q1": 926,
+            "median": 1094,
+            "q3": 2653,
+            "p95": 2692,
+            "max": 2692
+          },
+          "totalMs": 2153.7609000000034,
+          "failures": {}
+        },
+        "B": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 2,
+            "FAIL": 2,
+            "INCONCLUSIVE": 4,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.25,
+          "bytes": 8145,
+          "selectedBytes": 4953,
+          "metadataAndEscapingBytes": 3192,
+          "sourceBytesRead": 16776,
+          "bytesPerPass": 4072.5,
+          "criticalCovered": 6,
+          "criticalRequired": 8,
+          "covered": 6,
+          "required": 8,
+          "completeEvidenceTasks": 6,
+          "lostIdentityPasses": 6,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 475,
+            "median": 696,
+            "q3": 1593,
+            "p95": 1900,
+            "max": 1900
+          },
+          "totalMs": 2221.5196999999976,
+          "failures": {
+            "missing_output": 4,
+            "missing_critical_evidence": 2
+          }
+        },
+        "C": {
+          "scheduled": 8,
+          "delivered": 8,
+          "rejected": 0,
+          "unknown": 0,
+          "notRun": 0,
+          "outcomes": {
+            "PASS": 7,
+            "FAIL": 1,
+            "INCONCLUSIVE": 0,
+            "UNAVAILABLE": 0
+          },
+          "successRate": 0.875,
+          "bytes": 9910,
+          "selectedBytes": 6654,
+          "metadataAndEscapingBytes": 3256,
+          "sourceBytesRead": 16776,
+          "bytesPerPass": 1415.7142857142858,
+          "criticalCovered": 7,
+          "criticalRequired": 8,
+          "covered": 7,
+          "required": 8,
+          "completeEvidenceTasks": 7,
+          "lostIdentityPasses": 1,
+          "deliveredByteDistribution": {
+            "min": 356,
+            "q1": 515,
+            "median": 706,
+            "q3": 2134,
+            "p95": 2466,
+            "max": 2466
+          },
+          "totalMs": 2134.6871000000006,
+          "failures": {
+            "missing_critical_evidence": 1
+          }
+        }
+      },
+      "comparisons": {
+        "BvsA": {
+          "base": "A",
+          "treatment": "B",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.3778168207165228,
+          "meanPairReduction": 0.3980679876174556,
+          "reductionDistribution": {
+            "min": 0.19955654101995568,
+            "q1": 0.2838296268375424,
+            "median": 0.39288490284005984,
+            "q3": 0.40559701492537314,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -180,
+          "expanded": 0,
+          "lostBasePasses": 6,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → PASS": 2,
+            "PASS → FAIL": 2
+          }
+        },
+        "CvsA": {
+          "base": "A",
+          "treatment": "C",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.24299136811549915,
+          "meanPairReduction": 0.3087623909482466,
+          "reductionDistribution": {
+            "min": 0.07048624199019982,
+            "q1": 0.1277860326894502,
+            "median": 0.2761513859275053,
+            "q3": 0.39103139013452914,
+            "p95": 0.6155507559395248,
+            "max": 0.6155507559395248
+          },
+          "worstExpansionBytes": -174,
+          "expanded": 0,
+          "lostBasePasses": 1,
+          "transitions": {
+            "PASS → PASS": 7,
+            "PASS → FAIL": 1
+          }
+        },
+        "BvsC": {
+          "base": "C",
+          "treatment": "B",
+          "scheduled": 8,
+          "comparable": 8,
+          "reduction": 0.17810292633703328,
+          "meanPairReduction": 0.11005756671221772,
+          "reductionDistribution": {
+            "min": 0,
+            "q1": 0.008241758241758212,
+            "median": 0.068074717538182,
+            "q3": 0.2295214922952149,
+            "p95": 0.253514526710403,
+            "max": 0.253514526710403
+          },
+          "worstExpansionBytes": 0,
+          "expanded": 0,
+          "lostBasePasses": 5,
+          "transitions": {
+            "PASS → INCONCLUSIVE": 4,
+            "PASS → PASS": 2,
+            "FAIL → FAIL": 1,
+            "PASS → FAIL": 1
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "BvsA": {
+      "equalProjectWeighted": 0.34663980084328355,
+      "leaveOneProjectOut": {
+        "quay-access": 0.35845033801352055,
+        "kiln-cli": 0.3310207085041522,
+        "orchard-dispatch": 0.358218980903944,
+        "lumen-library": 0.3493951510856912,
+        "ferry-handbook": 0.3544433750401027
+      }
+    },
+    "CvsA": {
+      "equalProjectWeighted": 0.2873683930121026,
+      "leaveOneProjectOut": {
+        "quay-access": 0.266510660426417,
+        "kiln-cli": 0.2263218753284978,
+        "orchard-dispatch": 0.26297860090202474,
+        "lumen-library": 0.24740598268967962,
+        "ferry-handbook": 0.3313442412576195
+      }
+    },
+    "BvsC": {
+      "equalProjectWeighted": 0.07267638790391859,
+      "leaveOneProjectOut": {
+        "quay-access": 0.1253456221198157,
+        "kiln-cli": 0.1353260869565217,
+        "orchard-dispatch": 0.1292233578543064,
+        "lumen-library": 0.13551684713161616,
+        "ferry-handbook": 0.03454562901832836
+      }
+    }
+  },
+  "reproducibility": {
+    "additionalPrimaryAttempts": 0,
+    "intraAttemptChecks": [
+      {
+        "attempt": 1,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 2,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 3,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 4,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 5,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 6,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 7,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 8,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 9,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 10,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 11,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 12,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 13,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 14,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 15,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 16,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 17,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 18,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 19,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 20,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 21,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 22,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 23,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 24,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 25,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 26,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 27,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 28,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 29,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 30,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 31,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 32,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 33,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 34,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 35,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 36,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 37,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 38,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 39,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 40,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 41,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 42,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 43,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 44,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 45,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 46,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 47,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 48,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 49,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 50,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 51,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 52,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 53,
+        "selection": true,
+        "evaluation": true
+      },
+      {
+        "attempt": 54,
+        "selection": true,
+        "evaluation": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "createHold": "holds.create",
+  "viewHold": "holds.peek",
+  "releaseSource": "direct"
+}

@@ -1,0 +1,400 @@
+{
+  "schema": "phase7b-development-oracle-v1",
+  "records": [
+    {
+      "id": "quay-access-lookup",
+      "fixture": "quay-access",
+      "sourceManifestSha256": "5c2ea16653835ab3941459da302f8c941cc36265ccf73d69e297cd6f0f84d9b2",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "hold:read"
+      },
+      "recipe": {
+        "kind": "field",
+        "file": "server/actions.json",
+        "keys": [
+          "viewHold"
+        ]
+      },
+      "ranges": [
+        {
+          "path": "server/actions.json",
+          "sha256": "bf6c78e46bb30117dd6106827bf32805799a9f105a6a0a376ea8793e3aaa3657",
+          "start": 32,
+          "end": 58,
+          "literal": "  \"viewHold\": \"hold:read\",",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "quay-access-closed",
+      "fixture": "quay-access",
+      "sourceManifestSha256": "5c2ea16653835ab3941459da302f8c941cc36265ccf73d69e297cd6f0f84d9b2",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "Inactive-yard result: QUAY_YARD_CLOSED"
+      },
+      "recipe": {
+        "kind": "line",
+        "file": "server/failures.md",
+        "prefix": "Inactive-yard result:"
+      },
+      "ranges": [
+        {
+          "path": "server/failures.md",
+          "sha256": "058f92d9fd12ccdf596b1fcf2d97f28a88697c69cf27bbcc7996a1b1173a6033",
+          "start": 100,
+          "end": 198,
+          "literal": "An inactive yard denies both ordinary and delegated access.\nInactive-yard result: QUAY_YARD_CLOSED",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "kiln-cli-default-format",
+      "fixture": "kiln-cli",
+      "sourceManifestSha256": "97727ed57d734e6b484d43a389ee85bf42185355f0cad5f0e5abdf4f5b3bfb11",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "table"
+      },
+      "recipe": {
+        "kind": "field",
+        "file": "settings/defaults.json",
+        "keys": [
+          "format"
+        ]
+      },
+      "ranges": [
+        {
+          "path": "settings/defaults.json",
+          "sha256": "33b949f72af69091f0985e484d892156d805d621a1671972760c16bbcda890fa",
+          "start": 2,
+          "end": 22,
+          "literal": "  \"format\": \"table\",",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "kiln-cli-resolved-format",
+      "fixture": "kiln-cli",
+      "sourceManifestSha256": "97727ed57d734e6b484d43a389ee85bf42185355f0cad5f0e5abdf4f5b3bfb11",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "lines"
+      },
+      "recipe": {
+        "kind": "first",
+        "args": [
+          {
+            "kind": "field",
+            "file": "settings/invocation.json",
+            "keys": [
+              "format"
+            ]
+          },
+          {
+            "kind": "field",
+            "file": "settings/profile.json",
+            "keys": [
+              "format"
+            ]
+          },
+          {
+            "kind": "field",
+            "file": "settings/defaults.json",
+            "keys": [
+              "format"
+            ]
+          }
+        ]
+      },
+      "ranges": [
+        {
+          "path": "settings/invocation.json",
+          "sha256": "cd520b3ceb1a8fefdc9baa922f29b1cf2b0df1b3f43fc416abbfad39bb3cbef2",
+          "start": 2,
+          "end": 19,
+          "literal": "  \"format\": null,",
+          "critical": true
+        },
+        {
+          "path": "settings/profile.json",
+          "sha256": "ce3221656e55ae2fb5560a8bfb2933f8e098d0e4e7f0c324ee260f78f682d64e",
+          "start": 2,
+          "end": 22,
+          "literal": "  \"format\": \"lines\",",
+          "critical": true
+        },
+        {
+          "path": "commands/precedence.md",
+          "sha256": "4f700da502f28fd135d0a0130fc92cb8024a6e610fcb7b7a46ea182b0efaeace",
+          "start": 22,
+          "end": 116,
+          "literal": "Order: invocation, profile, defaults.\nNull means unset. False and zero are explicit overrides.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "orchard-dispatch-incoming",
+      "fixture": "orchard-dispatch",
+      "sourceManifestSha256": "0f14976482878fb984fbad4bf551f7ae3da4a4147cd104ec9067de735cdbb61e",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "sort"
+      },
+      "recipe": {
+        "kind": "field",
+        "file": "intake/flow.json",
+        "keys": [
+          "incoming"
+        ]
+      },
+      "ranges": [
+        {
+          "path": "intake/flow.json",
+          "sha256": "f109be67885439c2fa4c303ef21b434ffd5a956549c6defe2911c89c5f422a20",
+          "start": 2,
+          "end": 23,
+          "literal": "  \"incoming\": \"sort\",",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "orchard-dispatch-stale",
+      "fixture": "orchard-dispatch",
+      "sourceManifestSha256": "0f14976482878fb984fbad4bf551f7ae3da4a4147cd104ec9067de735cdbb61e",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "Worker stale status: ORCHARD_RETRY_LATER"
+      },
+      "recipe": {
+        "kind": "line",
+        "file": "workers/status.md",
+        "prefix": "Worker stale status:"
+      },
+      "ranges": [
+        {
+          "path": "workers/status.md",
+          "sha256": "16ed74e1aeb1cc066d99c84a8c1b8a313c7914a407645bda33ba9137e13ff582",
+          "start": 17,
+          "end": 57,
+          "literal": "Worker stale status: ORCHARD_RETRY_LATER",
+          "critical": true
+        },
+        {
+          "path": "workers/status.md",
+          "sha256": "16ed74e1aeb1cc066d99c84a8c1b8a313c7914a407645bda33ba9137e13ff582",
+          "start": 59,
+          "end": 123,
+          "literal": "Replay does not reuse the delivery queue if its worker is stale.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "orchard-dispatch-scheduled-cap",
+      "fixture": "orchard-dispatch",
+      "sourceManifestSha256": "0f14976482878fb984fbad4bf551f7ae3da4a4147cd104ec9067de735cdbb61e",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": 5
+      },
+      "recipe": {
+        "kind": "lookup",
+        "key": {
+          "kind": "lookup",
+          "key": {
+            "kind": "field",
+            "file": "intake/flow.json",
+            "keys": [
+              "scheduled"
+            ]
+          },
+          "table": "orchestration/queues.json"
+        },
+        "table": "workers/limits.json"
+      },
+      "ranges": [
+        {
+          "path": "intake/flow.json",
+          "sha256": "f109be67885439c2fa4c303ef21b434ffd5a956549c6defe2911c89c5f422a20",
+          "start": 46,
+          "end": 71,
+          "literal": "  \"scheduled\": \"publish\",",
+          "critical": true
+        },
+        {
+          "path": "orchestration/queues.json",
+          "sha256": "c25caac4f2afd99e9dc0e1d053e2a29c5dda3507be497d94f30edb93beb90d0d",
+          "start": 53,
+          "end": 76,
+          "literal": "  \"publish\": \"shipping\"",
+          "critical": true
+        },
+        {
+          "path": "workers/limits.json",
+          "sha256": "fea57b1865e7680c44b0b972d6af52eac05b25447f2888886e1bed213bc25bc2",
+          "start": 42,
+          "end": 57,
+          "literal": "  \"shipping\": 5",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "lumen-library-api-encoding",
+      "fixture": "lumen-library",
+      "sourceManifestSha256": "a7d98396a10761392291a4b4431972ae3d9386527cfa31964756858bdd405ff2",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "utf8"
+      },
+      "recipe": {
+        "kind": "field",
+        "file": "api/interfaces.json",
+        "keys": [
+          "encoding"
+        ]
+      },
+      "ranges": [
+        {
+          "path": "api/interfaces.json",
+          "sha256": "ba69fff61872ad033533380aa503a07e7c09f309ffe77e179002947fcb71e903",
+          "start": 74,
+          "end": 94,
+          "literal": "  \"encoding\": \"utf8\"",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "lumen-library-archive-binding",
+      "fixture": "lumen-library",
+      "sourceManifestSha256": "a7d98396a10761392291a4b4431972ae3d9386527cfa31964756858bdd405ff2",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "vector"
+      },
+      "recipe": {
+        "kind": "lookup",
+        "key": {
+          "kind": "field",
+          "file": "api/interfaces.json",
+          "keys": [
+            "archive"
+          ]
+        },
+        "table": "bindings/registry.json"
+      },
+      "ranges": [
+        {
+          "path": "api/interfaces.json",
+          "sha256": "ba69fff61872ad033533380aa503a07e7c09f309ffe77e179002947fcb71e903",
+          "start": 27,
+          "end": 51,
+          "literal": "  \"archive\": \"snapshot\",",
+          "critical": true
+        },
+        {
+          "path": "bindings/registry.json",
+          "sha256": "fd1c538c3246a26b36c3a2354ff3ba2846334c4910a41ca9983b6c7ba52186a9",
+          "start": 25,
+          "end": 47,
+          "literal": "  \"snapshot\": \"vector\"",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "ferry-handbook-ticket",
+      "fixture": "ferry-handbook",
+      "sourceManifestSha256": "90365a665790fed8a1170c234f6e6296906b4cd46c08c109eb9214839d18f4fc",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "Ticket status: manual queue"
+      },
+      "recipe": {
+        "kind": "line",
+        "file": "guide/intake.md",
+        "prefix": "Ticket status:"
+      },
+      "ranges": [
+        {
+          "path": "guide/intake.md",
+          "sha256": "5567eb443c410fcc9b77a5cffdcca2acdfd9ecb95e1d2068d0e08d6cf65bf3e2",
+          "start": 21,
+          "end": 48,
+          "literal": "Ticket status: manual queue",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "ferry-handbook-alarm",
+      "fixture": "ferry-handbook",
+      "sourceManifestSha256": "90365a665790fed8a1170c234f6e6296906b4cd46c08c109eb9214839d18f4fc",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "Alarm exception: supervisor review"
+      },
+      "recipe": {
+        "kind": "line",
+        "file": "guide/intake.md",
+        "prefix": "Alarm exception:"
+      },
+      "ranges": [
+        {
+          "path": "guide/intake.md",
+          "sha256": "5567eb443c410fcc9b77a5cffdcca2acdfd9ecb95e1d2068d0e08d6cf65bf3e2",
+          "start": 50,
+          "end": 138,
+          "literal": "Do not relabel a pressure alarm as a nuisance notice.\nAlarm exception: supervisor review",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "ferry-handbook-cabinet-desk",
+      "fixture": "ferry-handbook",
+      "sourceManifestSha256": "90365a665790fed8a1170c234f6e6296906b4cd46c08c109eb9214839d18f4fc",
+      "ambiguity": "missing-or-nonunique-is-inconclusive",
+      "expected": {
+        "value": "electrical desk"
+      },
+      "recipe": {
+        "kind": "lookup",
+        "key": {
+          "kind": "field",
+          "file": "guide/codes.json",
+          "keys": [
+            "cabinet"
+          ]
+        },
+        "table": "guide/escalation.json"
+      },
+      "ranges": [
+        {
+          "path": "guide/codes.json",
+          "sha256": "286ac3e8a87576a27ccf899eb63e47b7d9a577a0fa8175abdc089bc63e82a122",
+          "start": 28,
+          "end": 57,
+          "literal": "  \"cabinet\": \"FERRY_CABINET\",",
+          "critical": true
+        },
+        {
+          "path": "guide/escalation.json",
+          "sha256": "54f4dd6be6c916f7759ebdb823eb6ea3aeae08932d13305f4e68739f9037b0c7",
+          "start": 35,
+          "end": 72,
+          "literal": "  \"FERRY_CABINET\": \"electrical desk\",",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

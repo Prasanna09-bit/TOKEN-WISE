@@ -1,0 +1,9 @@
+# Corpus provenance
+
+All five fixture trees and all 30 task records are original synthetic material authored by the Phase 7B agent for TOKEN-WISE. The population schema version is `phase7b-population-v1`. The fixtures and public scoring material are contributed under the [repository MIT license](../../../LICENSE). No third-party source or data was acquired, and no production identifier, real account, credential or service endpoint is needed.
+
+Quay models server and client access conditions. Kiln models CLI precedence and command registry lookups. Orchard models dispatch between intake, orchestration and workers. Lumen models interface bindings and adapter properties. Ferry models operations documentation and escalation. JSON and Markdown are the fixture source of record, including the exact UTF-8 bytes of the CRLF handbook. Fixture code execution is unnecessary.
+
+Development and candidate records share project trees by design. Some tasks reuse registries or adjacent settings, which reduces their independence. Direct default and resolution tasks for the same Kiln setting family stay within one partition. Candidate queries and source are public and can be solved by someone reading them. A future selector author should work from the development slice only and avoid candidate queries, source inspection for candidate purposes, and all private materials. The shared sources, public publication and this author's exposure limit any claim of blindness.
+
+The same agent authored the source, queries, outcome recipes, expected outputs and evidence annotations. Internal separation of scoring logic does not establish independent authorship or replication. The candidates are inactive. Any eventual result would require disclosure of authorship, shared-source exposure and the practical limits of the information boundary.

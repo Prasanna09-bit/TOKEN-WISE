@@ -1,5 +1,26 @@
 # TokenWise — Development State
 
+## Phase 7D internal exploratory optimization evaluation
+
+The [Phase 7D report](research/phase-7/PHASE_7D_FINAL_REPORT.md) records a valid 54-attempt evaluation with failed primary optimization gates. Arm B reduced complete bytes by 35.03%, retained 30 of 42 critical ranges and lost 16 identity passes. Identity had the lowest measured bytes per verified success. Arm B is rejected as the primary optimizer, and Arm C remains a separate comparator. The exploratory scope and historical limitations carry forward. VD-001 is blocked and VD-007 and VD-008 remain partial. Phase 7E has not started.
+
+## 2026-12-23 — Phase 7C transparent exploratory implementation
+
+The [approved redesign](research/phase-7/PHASE_7_RESEARCH_DESIGN_AMENDMENT.md) preserves the original restricted-launch failure and permits transparent internal exploratory research. The [implementation report](research/phase-7/PHASE_7C_IMPLEMENTATION_REPORT.md) covers the fixed three-arm adapter and separate deterministic evaluator. The [development results](research/phase-7/PHASE_7C_DEVELOPMENT_RESULTS.md) record 36 primary attempts and paired losses. Candidates remain inactive, and any freeze or evaluation requires separate authorization. VD-001 is blocked and VD-007 and VD-008 remain partial.
+
+## 2026-12-20 — Phase 7B qualification
+
+The [closure report](research/phase-7/PHASE_7B_CLOSURE_REPORT.md) records the methodological audit, verified oracle custody and synthetic access checks. The candidate remains inactive pending owner approval of the internally authored offline research scope and the launch preflight specified by the [implementation handoff](research/phase-7/PHASE_7C_IMPLEMENTATION_HANDOFF.md). Draft PR #7 tracks existing CI. Phase 7C and held-out treatments remain unstarted. VD-001 is blocked, and VD-007 and VD-008 remain partial.
+
+## 2026-12-20 — Phase 7B candidate corpus preparation
+
+The [Phase 7B report](research/phase-7/PHASE_7B_CORPUS_REPORT.md) records 12 development tasks and 18 inactive candidate held-out tasks across five original fixtures. Static recipe and resource checks passed. The local owner-controlled custody folder holds the candidate oracle and the public manifest records its commitment. Independent authorship, owner approval of activation and an implementation-agent information boundary remain outstanding. Phase 7C and held-out treatment execution have not started. Existing verification debt carries forward.
+
+## 2026-12-20 — Phase 7A protocol preparation
+
+[Phase 7A report](research/phase-7/PHASE_7A_FINAL_REPORT.md): technical feasibility B accepted; owner Windows regression and historical integrity verification complete (owner-reported). Protocol amendments prepared for owner approval; corpus independence and oracle custody unresolved. Publication requires owner action. Phase 7B is corpus/oracle/custody preparation only; implementation belongs to 7C. Phase 7B and later not initiated. No held-out evaluation, experimental model calls, authentication, production changes or adaptive activation. VD-001 BLOCKED; VD-007 and VD-008 PARTIAL. C3, V2, F1 and historical intermittent failure limitations preserved.
+
+
 ## 2026-12-20 — Phase 6.6G decision
 
 [Owner review](research/phase-6-6g/PHASE_6_6G_FINAL_REPORT.md) pending. Prefer fixed authorized host transformations with independent validation. F1 closed inconclusive. Phase 7 H3 feasibility proposed only. No operational adaptation or verified provider savings. Prior entries are historical.
