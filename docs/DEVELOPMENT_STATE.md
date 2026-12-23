@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## 2026-12-23 — Phase 7C transparent exploratory implementation
+
+The [approved redesign](research/phase-7/PHASE_7_RESEARCH_DESIGN_AMENDMENT.md) preserves the original restricted-launch failure and permits transparent internal exploratory research. The [implementation report](research/phase-7/PHASE_7C_IMPLEMENTATION_REPORT.md) covers the fixed three-arm adapter and separate deterministic evaluator. The [development results](research/phase-7/PHASE_7C_DEVELOPMENT_RESULTS.md) record 36 primary attempts and paired losses. Candidates remain inactive, and any freeze or evaluation requires separate authorization. VD-001 is blocked and VD-007 and VD-008 remain partial.
+
 ## 2026-12-20 — Phase 7B qualification
 
 The [closure report](research/phase-7/PHASE_7B_CLOSURE_REPORT.md) records the methodological audit, verified oracle custody and synthetic access checks. The candidate remains inactive pending owner approval of the internally authored offline research scope and the launch preflight specified by the [implementation handoff](research/phase-7/PHASE_7C_IMPLEMENTATION_HANDOFF.md). Draft PR #7 tracks existing CI. Phase 7C and held-out treatments remain unstarted. VD-001 is blocked, and VD-007 and VD-008 remain partial.
