@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## Phase 7D internal exploratory optimization evaluation
+
+The [Phase 7D report](research/phase-7/PHASE_7D_FINAL_REPORT.md) records a valid 54-attempt evaluation with failed primary optimization gates. Arm B reduced complete bytes by 35.03%, retained 30 of 42 critical ranges and lost 16 identity passes. Identity had the lowest measured bytes per verified success. Arm B is rejected as the primary optimizer, and Arm C remains a separate comparator. The exploratory scope and historical limitations carry forward. VD-001 is blocked and VD-007 and VD-008 remain partial. Phase 7E has not started.
+
 ## 2026-12-23 — Phase 7C transparent exploratory implementation
 
 The [approved redesign](research/phase-7/PHASE_7_RESEARCH_DESIGN_AMENDMENT.md) preserves the original restricted-launch failure and permits transparent internal exploratory research. The [implementation report](research/phase-7/PHASE_7C_IMPLEMENTATION_REPORT.md) covers the fixed three-arm adapter and separate deterministic evaluator. The [development results](research/phase-7/PHASE_7C_DEVELOPMENT_RESULTS.md) record 36 primary attempts and paired losses. Candidates remain inactive, and any freeze or evaluation requires separate authorization. VD-001 is blocked and VD-007 and VD-008 remain partial.

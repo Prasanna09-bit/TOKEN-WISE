@@ -1,0 +1,388 @@
+{
+  "schema": "phase7d-final-freeze-v1",
+  "frozenAt": "2026-12-23T14:35:21.702Z",
+  "implementationCommit": "9edf0c81e0fb9e4bd0da948fe08fec087e4dd89c",
+  "classification": "transparent internally authored controlled offline exploratory research",
+  "publicPopulationSha256": "eb3bf036cc03f5ed707ef42fa66faa50ad7ca4211bb32117c5121fcbdff1c6fa",
+  "oracleCommitment": {
+    "algorithm": "sha256",
+    "digest": "b315763647cfbe8085e4cea6574a82a487f3e461f7964993407b53e65ac1bdba"
+  },
+  "custody": {
+    "commitmentVerified": true,
+    "records": 18,
+    "ranges": 42
+  },
+  "phase7cConfigurationSha256": "afa626cc0517097c5d61c0f7ed488b76dd4bad93c50fdbf1a60514968dbb009d",
+  "implementation": [
+    {
+      "name": "phase7c-delivery.mjs",
+      "sha256": "98deb88df163c82962c905c68ab754a742bb0e2aa273f8f90cbe0faae60fde65"
+    },
+    {
+      "name": "phase7c-evaluator.mjs",
+      "sha256": "056862f5c0d31dcf8275d1925010754c4ff7f296a45907d0a982c99efbc60530"
+    },
+    {
+      "name": "phase7c-development.mjs",
+      "sha256": "fe0fdb334e686f23a528c104cdf25b32b0cca0ddb5e07d6730fc7d54f3975a30"
+    }
+  ],
+  "phase7dCoordinatorSha256": "b261bd007a868361054cbec11927648dcd4e74c3088ab366d618a582040411fb",
+  "sources": [
+    {
+      "id": "quay-access",
+      "sha256": "5c2ea16653835ab3941459da302f8c941cc36265ccf73d69e297cd6f0f84d9b2"
+    },
+    {
+      "id": "kiln-cli",
+      "sha256": "97727ed57d734e6b484d43a389ee85bf42185355f0cad5f0e5abdf4f5b3bfb11"
+    },
+    {
+      "id": "orchard-dispatch",
+      "sha256": "0f14976482878fb984fbad4bf551f7ae3da4a4147cd104ec9067de735cdbb61e"
+    },
+    {
+      "id": "lumen-library",
+      "sha256": "a7d98396a10761392291a4b4431972ae3d9386527cfa31964756858bdd405ff2"
+    },
+    {
+      "id": "ferry-handbook",
+      "sha256": "90365a665790fed8a1170c234f6e6296906b4cd46c08c109eb9214839d18f4fc"
+    }
+  ],
+  "configuration": {
+    "version": "phase7c-delivery-v1",
+    "evaluator": "phase7c-path-aware-v1",
+    "A": "identity",
+    "B": "ascii-overlap-2-neighbors-20-lines-greedy-path",
+    "C": "distinct-term-overlap-greedy-whole-file",
+    "limits": {
+      "deliveryBytes": 65536,
+      "sourceBytes": 65536,
+      "fileBytes": 32768,
+      "files": 24,
+      "depth": 8,
+      "queryCodeUnits": 512,
+      "attemptsPerArm": 1,
+      "retries": 0,
+      "fallbacks": 0,
+      "deadlineMs": 15000,
+      "scanMs": 5000,
+      "scanEntries": 8192
+    },
+    "order": [
+      "ABC",
+      "BCA",
+      "CAB"
+    ]
+  },
+  "acceptance": {
+    "projects": 5,
+    "total": 30,
+    "development": 12,
+    "candidates": 18,
+    "validCandidateIdentity": 18,
+    "minBaselinePasses": 15,
+    "minPassesPerProject": 1,
+    "minBReduction": 0.3,
+    "criticalRetention": 1,
+    "lostBaselinePasses": 0,
+    "unauthorizedReads": 0,
+    "oracleLeakage": 0,
+    "completeAccounting": true,
+    "deterministicReproducibility": true,
+    "measuredPreparationOverhead": true
+  },
+  "runtime": {
+    "node": "v24.19.0",
+    "v8": "13.6.233.17-node.51",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "schedule": [
+    {
+      "task": "quay-access-observer",
+      "project": "quay-access",
+      "arm": "A"
+    },
+    {
+      "task": "quay-access-observer",
+      "project": "quay-access",
+      "arm": "B"
+    },
+    {
+      "task": "quay-access-observer",
+      "project": "quay-access",
+      "arm": "C"
+    },
+    {
+      "task": "quay-access-bad-badge",
+      "project": "quay-access",
+      "arm": "B"
+    },
+    {
+      "task": "quay-access-bad-badge",
+      "project": "quay-access",
+      "arm": "C"
+    },
+    {
+      "task": "quay-access-bad-badge",
+      "project": "quay-access",
+      "arm": "A"
+    },
+    {
+      "task": "quay-access-server-create",
+      "project": "quay-access",
+      "arm": "C"
+    },
+    {
+      "task": "quay-access-server-create",
+      "project": "quay-access",
+      "arm": "A"
+    },
+    {
+      "task": "quay-access-server-create",
+      "project": "quay-access",
+      "arm": "B"
+    },
+    {
+      "task": "quay-access-release",
+      "project": "quay-access",
+      "arm": "A"
+    },
+    {
+      "task": "quay-access-release",
+      "project": "quay-access",
+      "arm": "B"
+    },
+    {
+      "task": "quay-access-release",
+      "project": "quay-access",
+      "arm": "C"
+    },
+    {
+      "task": "kiln-cli-built-in-retry",
+      "project": "kiln-cli",
+      "arm": "B"
+    },
+    {
+      "task": "kiln-cli-built-in-retry",
+      "project": "kiln-cli",
+      "arm": "C"
+    },
+    {
+      "task": "kiln-cli-built-in-retry",
+      "project": "kiln-cli",
+      "arm": "A"
+    },
+    {
+      "task": "kiln-cli-color-override",
+      "project": "kiln-cli",
+      "arm": "C"
+    },
+    {
+      "task": "kiln-cli-color-override",
+      "project": "kiln-cli",
+      "arm": "A"
+    },
+    {
+      "task": "kiln-cli-color-override",
+      "project": "kiln-cli",
+      "arm": "B"
+    },
+    {
+      "task": "kiln-cli-override-retries",
+      "project": "kiln-cli",
+      "arm": "A"
+    },
+    {
+      "task": "kiln-cli-override-retries",
+      "project": "kiln-cli",
+      "arm": "B"
+    },
+    {
+      "task": "kiln-cli-override-retries",
+      "project": "kiln-cli",
+      "arm": "C"
+    },
+    {
+      "task": "kiln-cli-stream",
+      "project": "kiln-cli",
+      "arm": "B"
+    },
+    {
+      "task": "kiln-cli-stream",
+      "project": "kiln-cli",
+      "arm": "C"
+    },
+    {
+      "task": "kiln-cli-stream",
+      "project": "kiln-cli",
+      "arm": "A"
+    },
+    {
+      "task": "orchard-dispatch-grading-cap",
+      "project": "orchard-dispatch",
+      "arm": "C"
+    },
+    {
+      "task": "orchard-dispatch-grading-cap",
+      "project": "orchard-dispatch",
+      "arm": "A"
+    },
+    {
+      "task": "orchard-dispatch-grading-cap",
+      "project": "orchard-dispatch",
+      "arm": "B"
+    },
+    {
+      "task": "orchard-dispatch-replay-queue",
+      "project": "orchard-dispatch",
+      "arm": "A"
+    },
+    {
+      "task": "orchard-dispatch-replay-queue",
+      "project": "orchard-dispatch",
+      "arm": "B"
+    },
+    {
+      "task": "orchard-dispatch-replay-queue",
+      "project": "orchard-dispatch",
+      "arm": "C"
+    },
+    {
+      "task": "orchard-dispatch-lane-pair",
+      "project": "orchard-dispatch",
+      "arm": "B"
+    },
+    {
+      "task": "orchard-dispatch-lane-pair",
+      "project": "orchard-dispatch",
+      "arm": "C"
+    },
+    {
+      "task": "orchard-dispatch-lane-pair",
+      "project": "orchard-dispatch",
+      "arm": "A"
+    },
+    {
+      "task": "lumen-library-extension",
+      "project": "lumen-library",
+      "arm": "C"
+    },
+    {
+      "task": "lumen-library-extension",
+      "project": "lumen-library",
+      "arm": "A"
+    },
+    {
+      "task": "lumen-library-extension",
+      "project": "lumen-library",
+      "arm": "B"
+    },
+    {
+      "task": "lumen-library-canvas-version",
+      "project": "lumen-library",
+      "arm": "A"
+    },
+    {
+      "task": "lumen-library-canvas-version",
+      "project": "lumen-library",
+      "arm": "B"
+    },
+    {
+      "task": "lumen-library-canvas-version",
+      "project": "lumen-library",
+      "arm": "C"
+    },
+    {
+      "task": "lumen-library-renderer-wire",
+      "project": "lumen-library",
+      "arm": "B"
+    },
+    {
+      "task": "lumen-library-renderer-wire",
+      "project": "lumen-library",
+      "arm": "C"
+    },
+    {
+      "task": "lumen-library-renderer-wire",
+      "project": "lumen-library",
+      "arm": "A"
+    },
+    {
+      "task": "lumen-library-probe-stability",
+      "project": "lumen-library",
+      "arm": "C"
+    },
+    {
+      "task": "lumen-library-probe-stability",
+      "project": "lumen-library",
+      "arm": "A"
+    },
+    {
+      "task": "lumen-library-probe-stability",
+      "project": "lumen-library",
+      "arm": "B"
+    },
+    {
+      "task": "ferry-handbook-berth-code",
+      "project": "ferry-handbook",
+      "arm": "A"
+    },
+    {
+      "task": "ferry-handbook-berth-code",
+      "project": "ferry-handbook",
+      "arm": "B"
+    },
+    {
+      "task": "ferry-handbook-berth-code",
+      "project": "ferry-handbook",
+      "arm": "C"
+    },
+    {
+      "task": "ferry-handbook-fare-topic",
+      "project": "ferry-handbook",
+      "arm": "B"
+    },
+    {
+      "task": "ferry-handbook-fare-topic",
+      "project": "ferry-handbook",
+      "arm": "C"
+    },
+    {
+      "task": "ferry-handbook-fare-topic",
+      "project": "ferry-handbook",
+      "arm": "A"
+    },
+    {
+      "task": "ferry-handbook-release-notice",
+      "project": "ferry-handbook",
+      "arm": "C"
+    },
+    {
+      "task": "ferry-handbook-release-notice",
+      "project": "ferry-handbook",
+      "arm": "A"
+    },
+    {
+      "task": "ferry-handbook-release-notice",
+      "project": "ferry-handbook",
+      "arm": "B"
+    }
+  ],
+  "identityFitPreflight": {
+    "count": 18,
+    "minBytes": 897,
+    "maxBytes": 2692
+  },
+  "measurements": {
+    "bytes": "complete exact UTF-8 JSON wire; selected UTF-8 source recorded separately",
+    "reads": "admitted source bytes including successful revalidation reads",
+    "timing": "monotonic measured admission, selection, revalidation, serialization, evaluation, and total elapsed milliseconds",
+    "diagnostics": "repeat selection and serialization on the same in-memory snapshot and repeat evaluation on the same delivered envelope; no extra primary delivery",
+    "deadline": "direct supervised selector and evaluator children share one 15000 ms wall-clock budget per primary attempt",
+    "pairing": "all 18 projected pairs required for aggregate reduction; rejected/unknown delivery invalidates primary comparison"
+  }
+}
