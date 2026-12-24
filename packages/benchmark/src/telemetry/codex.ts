@@ -18,7 +18,7 @@ const format = "codex-exec-jsonl-v1";
 export function importCodex(file: string, origin: "real_imported" | "synthetic_fixture" = "real_imported") {
   const lines = readTraceText(file).split(/\r?\n/);
   const events: Event[] = [];
-  const seenItems = new Set<string>();
+  const seenItems = new Map<string, { correlation: string; lifecycle: Set<string> }>();
   let session: string | undefined;
   let openTurn: string | undefined;
   let turnNumber = 0;
@@ -26,11 +26,12 @@ export function importCodex(file: string, origin: "real_imported" | "synthetic_f
   let unsupported = 0;
   let duplicates = 0;
 
-  function emit(type: Event["type"], payload: Event["payload"] = {}, requestId?: string) {
+  function emit(type: Event["type"], payload: Event["payload"] = {}, requestId?: string, parentId?: string) {
     events.push(TelemetryEvent.parse({
       schema_version: "telemetry.event.v1", event_id: `event-${events.length + 1}`, session_id: session,
       type, timestamp: null, sequence: events.length, agent: "codex", adapter: format, origin,
       provenance: "measured", payload, ...(requestId ? { request_id: requestId } : {}),
+      ...(parentId ? { parent_id: parentId } : {}),
     }));
   }
 
@@ -90,15 +91,20 @@ export function importCodex(file: string, origin: "real_imported" | "synthetic_f
           unsupported++;
           continue;
         }
-        const key = JSON.stringify([raw.type, item.id]);
-        if (seenItems.has(key)) {
+        let observed = seenItems.get(item.id);
+        if (!observed) {
+          observed = { correlation: `${openTurn}-tool-${seenItems.size + 1}`, lifecycle: new Set() };
+          seenItems.set(item.id, observed);
+        }
+        if (observed.lifecycle.has(raw.type)) {
           duplicates++;
           continue;
         }
-        seenItems.add(key);
-        if (raw.type === "item.started") emit("tool_started");
-        else if (item.status === "failed" || (typeof item.exit_code === "number" && item.exit_code !== 0)) emit("tool_failed");
-        else if (item.status === "completed") emit("tool_completed");
+        observed.lifecycle.add(raw.type);
+        if (raw.type === "item.started") emit("tool_started", {}, undefined, observed.correlation);
+        else if (item.status === "failed" || (typeof item.exit_code === "number" && item.exit_code !== 0)) {
+          emit("tool_failed", {}, undefined, observed.correlation);
+        } else if (item.status === "completed") emit("tool_completed", {}, undefined, observed.correlation);
         else unsupported++;
       } else if (raw.type === "error") {
         emit("error");

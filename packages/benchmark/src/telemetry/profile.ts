@@ -133,7 +133,19 @@ export function profile(session: z.infer<typeof TelemetrySession>, pricing?: z.i
   const start = byType("session_started")[0];
   const end = byType("session_ended").at(-1);
   const elapsed = start?.timestamp && end?.timestamp ? Date.parse(end.timestamp) - Date.parse(start.timestamp) : -1;
-  const tools = byType("tool_started");
+  const toolStarts = byType("tool_started");
+  const observedTools = new Map<string, Event>();
+  if (native) {
+    for (const event of events) {
+      if (event.parent_id && ["tool_started", "tool_completed", "tool_failed"].includes(event.type)) {
+        if (!observedTools.has(event.parent_id)) observedTools.set(event.parent_id, event);
+      } else if (event.type === "tool_started") {
+        // Older normalized Codex records have starts but no correlation identifiers.
+        observedTools.set(event.event_id, event);
+      }
+    }
+  }
+  const tools = native ? [...observedTools.values()] : toolStarts;
   const failure = [...byType("tool_failed"), ...byType("error")];
   const retries = byType("retry");
   const overhead = byType("overhead").filter(e => e.payload.phase === "instructions" && e.payload.tokens !== undefined);
@@ -152,7 +164,10 @@ export function profile(session: z.infer<typeof TelemetrySession>, pricing?: z.i
     retries: measure(retries.length || null, retries),
     overhead_tokens: overhead.length === 1 ? measure(overhead[0]!.payload.tokens!, overhead, overhead[0]!.provenance) : measure(null, overhead),
     context: byType("context").map(event => ({ event_id: event.event_id, timestamp: event.timestamp!, tokens: event.payload.tokens!, limit: event.payload.limit ?? null })),
-    findings, limitations: [...(native ? ["Codex exec JSONL reports turn summaries. Thread completion, timestamps and individual model requests are unavailable."] : []), "Partial traces may omit requests. Context and tool sizes are separate from provider usage.",
+    findings, limitations: [...(native ? [
+      "Codex exec JSONL reports turn summaries. Thread completion, timestamps and individual model requests are unavailable.",
+      "Codex tool_calls is an inferred lower bound from observed command and MCP lifecycles, including terminal-only events when correlation is available. The exact total is unavailable.",
+    ] : []), "Partial traces may omit requests. Context and tool sizes are separate from provider usage.",
       "Findings are evidence for review. No quantitative savings are attributed."],
   });
 }

@@ -55,6 +55,40 @@ test("Codex partial turns and missing summaries preserve unavailable totals", ()
   } finally { cleanupIsolatedWorkspace(tmp); }
 });
 
+test("Codex counts supported start or terminal evidence once per tool per turn", () => {
+  const tmp = createIsolatedWorkspace();
+  try {
+    const file = path.join(tmp, "tool-lifecycles.jsonl");
+    const command = { type: "item.completed", item: {
+      id: "PRIVATE_TOOL_ONE", type: "command_execution", status: "completed", exit_code: 0,
+    } };
+    const mcp = { type: "item.completed", item: {
+      id: "PRIVATE_TOOL_TWO", type: "mcp_tool_call", status: "failed",
+    } };
+    const paired = { type: "item.started", item: { id: "PRIVATE_TOOL_THREE", type: "command_execution" } };
+    const terminal = { ...command, item: { ...command.item, id: paired.item.id } };
+    const unsupported = { ...command, item: { ...command.item, id: "PRIVATE_OTHER", type: "agent_message" } };
+    fs.writeFileSync(file, [header, start, command, command, mcp, paired, terminal, unsupported, done,
+      start, command, done].map(row => JSON.stringify(row)).join("\n"));
+    const imported = importCodex(file, "synthetic_fixture");
+    const report = profile(reconstruct(imported.events)[0]!);
+    assert.equal(imported.duplicates, 1);
+    assert.equal(imported.unsupported, 1);
+    assert.equal(imported.events.filter(event => event.type === "tool_started").length, 1);
+    assert.equal(report.tool_calls.value, 4);
+    assert.equal(report.tool_calls.provenance, "inferred");
+    assert.equal(report.tool_calls.evidence.length, 4);
+    assert.equal(report.failures.value, 1);
+    assert.equal(report.total_tokens.value, 20);
+    assert.equal(report.model_requests.value, null);
+    assert.equal(report.complete, false);
+    assert.ok(report.limitations.some(message => message.includes("exact total is unavailable")));
+    assert.doesNotMatch(JSON.stringify({ imported, report }), /PRIVATE_TOOL|PRIVATE_OTHER/);
+    const legacy = imported.events.map(({ parent_id, ...event }) => event);
+    assert.equal(profile(reconstruct(legacy)[0]!).tool_calls.value, 1);
+  } finally { cleanupIsolatedWorkspace(tmp); }
+});
+
 test("Codex import rejects malformed, oversized, conflicting and incompatible records without echoing input", () => {
   const tmp = createIsolatedWorkspace();
   try {
