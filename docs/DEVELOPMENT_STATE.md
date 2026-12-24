@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## Host-owned producer evidence check
+
+The [producer assessment](research/optimization/o2/HOST_OWNED_PRODUCER_ASSESSMENT.md) records the approved host-owned, quality-constrained direction and stops at the absence of representative sanitized producer receipts. The earlier registered synthetic filter remains below the 15% screening gate at 14.80%. Optimizer development remains suspended and the frozen phases stay closed.
+
 ## O2 resource waste discovery
 
 The [O2 decision](research/optimization/o2/O2_FINAL_DECISION.md) selects no optimization opportunity. Historical registered filtering yielded 14.80% net eligible complete-byte reduction against a 15% O2 screening threshold. Existing telemetry cannot attribute provider usage to removable content, and repeated source reads provide required freshness assurance. O2 added research evidence only. Phase 7E, Phase 7F and Phases 8–10 remain frozen, and O3 has not started.
