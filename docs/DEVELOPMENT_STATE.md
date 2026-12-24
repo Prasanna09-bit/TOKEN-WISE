@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## Real development baseline preparation
+
+The [frozen task](research/real-world-baseline/BASELINE_TASK.md) targets a reproducible Codex tool-call accounting defect. The prospective one-run capture is prepared. Implementation and measurement await separate launch authorization. No optimization stage has started.
+
 ## Host-owned producer evidence check
 
 The [producer assessment](research/optimization/o2/HOST_OWNED_PRODUCER_ASSESSMENT.md) records the approved host-owned, quality-constrained direction and stops at the absence of representative sanitized producer receipts. The earlier registered synthetic filter remains below the 15% screening gate at 14.80%. Optimizer development remains suspended and the frozen phases stay closed.

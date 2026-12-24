@@ -1,0 +1,30 @@
+{
+  "schema": "tokenwise-real-development-baseline-v1",
+  "startRevision": "09f92bd67bfb4a9c0191eb1eb23c6077df282a23",
+  "task": "codex-terminal-only-tool-accounting",
+  "status": "prepared-awaiting-separate-launch-authorization",
+  "cliVersion": "0.179.0",
+  "launchLimit": 1,
+  "launchesObserved": 0,
+  "implementationOutcome": null,
+  "independentOutcome": null,
+  "baselineUsage": {
+    "inputTokens": null,
+    "outputTokens": null,
+    "cachedInputTokens": null,
+    "reasoningOutputTokens": null,
+    "modelRequests": null,
+    "toolCalls": null,
+    "toolOutputBytes": null,
+    "wallMilliseconds": null,
+    "failures": null,
+    "retries": null,
+    "billedCost": null
+  },
+  "preflightDiagnostic": {
+    "provenance": "synthetic defect reproduction, excluded from baseline",
+    "recognizedTerminalEvents": 1,
+    "reportedToolCalls": null,
+    "fixtureTokenTotal": 25
+  }
+}
