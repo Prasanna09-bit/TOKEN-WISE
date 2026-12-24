@@ -1,0 +1,27 @@
+{
+  "schema": "o1-feasibility-v1",
+  "baselineCommit": "5841a086a126d62bdc247325f5c38517b1fae553",
+  "phase7dCiRun": 51358778628,
+  "practicalReductionThreshold": 0.1,
+  "phase7DevelopmentScreen": {
+    "taskCount": 12,
+    "sourceFingerprintsVerified": 23,
+    "eligibleIdentityDeliveries": 0,
+    "identityEnvelopeBytes": 16972,
+    "rawSourceBytes": 9851,
+    "rawJsonSourceBytes": 3174,
+    "metadataFramingAndEscapingBytes": 7121,
+    "counterfactualRawWhitespaceBytes": 594,
+    "counterfactualWhitespaceEscapeExpansionBytes": 210,
+    "counterfactualEnvelopeSavingsUpperBoundBytes": 804,
+    "counterfactualEnvelopeSavingsUpperBoundRatio": 0.047372142352109355,
+    "permittedEnvelopeSavingsBytes": 0
+  },
+  "controlledReadJson": {
+    "hostRepresentation": "compact JSON.stringify",
+    "removableGrammarWhitespaceBytes": 0
+  },
+  "primaryAttempts": 0,
+  "experimentalGates": "not_evaluated_preimplementation_stop",
+  "disposition": "rejected_at_feasibility"
+}
