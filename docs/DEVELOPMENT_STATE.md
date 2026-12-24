@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## O1 contract-preserving redundancy elimination
+
+The [O1 feasibility decision](research/optimization/o1/O1_FINAL_DECISION.md) rejects whitespace compaction before implementation. Existing parsed-data delivery already compacts JSON. Phase 7 exact-source delivery excludes representation changes, and its twelve development envelopes have a 4.74% counterfactual bound against the 10% O1 threshold. The project retains its quality-aware optimization objective. Phase 7E, Phase 7F and Phases 8–10 remain frozen. O2 has not started.
+
 ## Phase 7D internal exploratory optimization evaluation
 
 The [Phase 7D report](research/phase-7/PHASE_7D_FINAL_REPORT.md) records a valid 54-attempt evaluation with failed primary optimization gates. Arm B reduced complete bytes by 35.03%, retained 30 of 42 critical ranges and lost 16 identity passes. Identity had the lowest measured bytes per verified success. Arm B is rejected as the primary optimizer, and Arm C remains a separate comparator. The exploratory scope and historical limitations carry forward. VD-001 is blocked and VD-007 and VD-008 remain partial. Phase 7E has not started.
