@@ -2,7 +2,7 @@
 
 ## Real development baseline preparation
 
-The [frozen task](research/real-world-baseline/BASELINE_TASK.md) targets a reproducible Codex tool-call accounting defect. The prospective one-run capture is prepared. Implementation and measurement await separate launch authorization. No optimization stage has started.
+The [baseline execution](research/real-world-baseline/BASELINE_RESULTS.md) consumed one authorized Codex launch. Provider-reported turn usage was captured. All three observed command tools failed, no implementation changed, and independent acceptance still fails. The failed baseline is retained without relaunch. No optimization stage has started.
 
 ## Host-owned producer evidence check
 
