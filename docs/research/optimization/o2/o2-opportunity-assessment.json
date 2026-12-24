@@ -1,0 +1,400 @@
+{
+  "schema": "o2-assessment-v1",
+  "baseline": "a09b734437bebb771534ad6be04895d0f59ed16e",
+  "threshold": 0.15,
+  "registry": [
+    {
+      "id": "T",
+      "path": "docs/qualification/ACTUAL_TELEMETRY_RECONCILIATION.md",
+      "workload": "Codex smoke turn",
+      "provenance": "MEASURED",
+      "unit": "provider-reported tokens",
+      "population": 1,
+      "attribution": "Overall input and output only",
+      "limitation": "No component attribution or savings comparator",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "b226a280258e5bcd008e1792cbe67f751f7e2ac9"
+    },
+    {
+      "id": "I",
+      "path": "docs/research/phase-6-6a/INSTRUCTION_OVERHEAD_BASELINE.md",
+      "workload": "Static profile packs",
+      "provenance": "MEASURED and ESTIMATED",
+      "unit": "LF-normalized bytes and heuristic tokens",
+      "population": 3,
+      "attribution": "Artifact footprint",
+      "limitation": "No complete comparable request or matched quality",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "7403e60593f5142ae54c1fbdff657665a12f19c1"
+    },
+    {
+      "id": "R",
+      "path": "docs/qualification/RUNTIME_QUALIFICATION.md",
+      "workload": "Controlled runtime",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "runtime milliseconds and bytes",
+      "population": 6,
+      "attribution": "Cache path rereads and decodes",
+      "limitation": "No reliable incremental latency benefit",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "e45a9544f796dab13e4596327d567076a74ebf93"
+    },
+    {
+      "id": "L",
+      "path": "docs/qualification/CONTEXT_QUALIFICATION.md",
+      "workload": "Context fixture qualification",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "delivered bytes and evidence counts",
+      "population": 12,
+      "attribution": "Evidence retention on the recorded fixture scope",
+      "limitation": "No real-agent outcomes",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "9ee26abcd47edc668bfa3ffdab940c26f932493b"
+    },
+    {
+      "id": "Q",
+      "path": "docs/PHASE_5_QUALITY_VERIFICATION.md",
+      "workload": "Quality and recovery fixtures",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "delivered bytes and verified outcomes",
+      "population": 6,
+      "attribution": "Recovery trade-off",
+      "limitation": "No actual rework or provider usage",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "fbf2f793989a86eb2145448e9815211184b528d9"
+    },
+    {
+      "id": "A",
+      "path": "docs/PHASE_6_ADAPTIVE_LEARNING.md",
+      "workload": "Adaptive versus fixed advisory",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "delivered bytes and verified outcomes",
+      "population": 16,
+      "attribution": "No incremental advisory gain on this workload",
+      "limitation": "No operational activation claim",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "ba327474d1ae9d2bf63481849eef23bccacbcefa"
+    },
+    {
+      "id": "D",
+      "path": "docs/research/phase-6-6e/metric-reconciliation.json",
+      "workload": "Registered structured output",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "complete delivered bytes and local milliseconds",
+      "population": 20,
+      "attribution": "Declared removable records and required metadata",
+      "limitation": "Scoped retrospective estimate only; one producer, eight eligible cases",
+      "savingsUse": "historical offline only",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "e93a9c56472a7d09d7a6ccb9ea0cd97ea5316698"
+    },
+    {
+      "id": "F",
+      "path": "docs/research/phase-6-6f0/PHASE_6_6F0_FINAL_REPORT.md",
+      "workload": "Complete mock request pairs",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "complete serialized request bytes",
+      "population": 4,
+      "attribution": "Required wire notice and bypass",
+      "limitation": "Scoped retrospective estimate only; no transmission",
+      "savingsUse": "historical offline only",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "c1234d2e0eedaf119d10106d0e85aee1d23fd575"
+    },
+    {
+      "id": "P7C",
+      "path": "docs/research/phase-7/phase7c-development-ledger.jsonl",
+      "workload": "Phase 7 development",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "complete wire bytes and deterministic outcomes",
+      "population": 12,
+      "attribution": "Identity and treatment counters",
+      "limitation": "Development only",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "22d43721e98e41c342154b8227402295e8624ff2"
+    },
+    {
+      "id": "P7D",
+      "path": "docs/research/phase-7/phase7d-primary.jsonl",
+      "workload": "Phase 7 exploratory evaluation",
+      "provenance": "DETERMINISTIC OFFLINE and SYNTHETIC",
+      "unit": "wire bytes, source bytes read, outcomes and local milliseconds",
+      "population": 18,
+      "attribution": "Delivery, failed attempts, metadata and revalidation",
+      "limitation": "Small synthetic projects and no provider attribution",
+      "savingsUse": "no qualified savings estimate",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "27f083cfaf5aa20d3cd752e0fd6def0b8ef2cea5"
+    },
+    {
+      "id": "O1",
+      "path": "docs/research/optimization/o1/o1-feasibility.json",
+      "workload": "O1 static screen",
+      "provenance": "INFERRED",
+      "unit": "counterfactual complete envelope bytes",
+      "population": 12,
+      "attribution": "Whitespace ceiling and consumer eligibility",
+      "limitation": "No optimized deliveries or actual savings",
+      "savingsUse": "analytical bound only",
+      "commit": "a09b734437bebb771534ad6be04895d0f59ed16e",
+      "gitBlob": "bfc2529ebd5b2c01c816ecc2552914dacd3ca7d9"
+    }
+  ],
+  "consumption": {
+    "instruction": "partially quantified",
+    "userTask": "not observable",
+    "history": "not observable",
+    "sourceContext": "quantified offline",
+    "structuredResponses": "quantified offline",
+    "unstructuredResponses": "not observable as a separate resource",
+    "repeatedReads": "quantified offline",
+    "repeatedTools": "not observable for real workloads",
+    "metadataEscaping": "partially quantified offline",
+    "generatedOutput": "partially quantified one turn",
+    "reasoning": "partially quantified one turn",
+    "failedAttempts": "quantified offline",
+    "recoveryRework": "partially quantified offline",
+    "contextReconstruction": "not observable",
+    "optimizationVerification": "partially quantified local phases"
+  },
+  "attribution": {
+    "provablyRedundantUnderCurrentContract": "No newly demonstrated remaining block. JSON grammar whitespace is already removed at the controlled parsed-data boundary.",
+    "potentiallyAvoidable": "Registered optional structured records for the original producer, and static instruction footprint. Freshness re-reads require equivalent assurance before any omission.",
+    "necessaryOrQualitySafety": "Required record order and diagnostics, authenticated reads, source integrity, and exact source spans.",
+    "unattributable": "Actual input and cache subsets lack semantic decomposition.",
+    "unknown": "Receiver state, external context management, and verified equivalence of repeated external operations."
+  },
+  "measurements": {
+    "telemetry": {
+      "turns": 1,
+      "input": 12615,
+      "cachedInput": 9600,
+      "uncachedDerived": 3015,
+      "output": 5,
+      "reasoningOutput": 0,
+      "inferredTotal": 12620,
+      "actualCost": null,
+      "requestCount": null,
+      "model": null
+    },
+    "instruction": {
+      "liteBytes": 1580,
+      "coreBytes": 28723,
+      "fullBytes": 54283,
+      "heuristicTokens": [
+        392,
+        7069,
+        13338
+      ]
+    },
+    "structured": {
+      "baseline": 1000,
+      "gross": 282,
+      "overhead": 134,
+      "net": 148,
+      "medianMs": [
+        0.0368,
+        0.1611
+      ]
+    },
+    "mock": {
+      "baseline": 2641,
+      "after": 2595,
+      "net": 0.01741764483150322
+    },
+    "phase7c": {
+      "A": {
+        "tasks": 12,
+        "bytes": 16972,
+        "passes": 12,
+        "critical": 19,
+        "lostIdentity": 0,
+        "sourceRead": 19702,
+        "selectedBytes": 9851,
+        "nonPassBytes": 0,
+        "bytesPerPass": 1414.3333333333333
+      },
+      "B": {
+        "tasks": 12,
+        "bytes": 10442,
+        "passes": 5,
+        "critical": 16,
+        "lostIdentity": 7,
+        "sourceRead": 19702,
+        "selectedBytes": 5575,
+        "nonPassBytes": 3984,
+        "bytesPerPass": 2088.4
+      },
+      "C": {
+        "tasks": 12,
+        "bytes": 12391,
+        "passes": 10,
+        "critical": 16,
+        "lostIdentity": 2,
+        "sourceRead": 19702,
+        "selectedBytes": 7429,
+        "nonPassBytes": 1071,
+        "bytesPerPass": 1239.1
+      }
+    },
+    "phase7d": {
+      "A": {
+        "tasks": 18,
+        "bytes": 23610,
+        "passes": 18,
+        "critical": 42,
+        "lostIdentity": 0,
+        "sourceRead": 24770,
+        "selectedBytes": 12385,
+        "nonPassBytes": 0,
+        "bytesPerPass": 1311.6666666666667
+      },
+      "B": {
+        "tasks": 18,
+        "bytes": 15339,
+        "passes": 2,
+        "critical": 30,
+        "lostIdentity": 16,
+        "sourceRead": 24770,
+        "selectedBytes": 7313,
+        "nonPassBytes": 14508,
+        "bytesPerPass": 7669.5
+      },
+      "C": {
+        "tasks": 18,
+        "bytes": 17369,
+        "passes": 11,
+        "critical": 31,
+        "lostIdentity": 7,
+        "sourceRead": 24770,
+        "selectedBytes": 9258,
+        "nonPassBytes": 5994,
+        "bytesPerPass": 1579
+      }
+    },
+    "o1": {
+      "taskCount": 12,
+      "sourceFingerprintsVerified": 23,
+      "eligibleIdentityDeliveries": 0,
+      "identityEnvelopeBytes": 16972,
+      "rawSourceBytes": 9851,
+      "rawJsonSourceBytes": 3174,
+      "metadataFramingAndEscapingBytes": 7121,
+      "counterfactualRawWhitespaceBytes": 594,
+      "counterfactualWhitespaceEscapeExpansionBytes": 210,
+      "counterfactualEnvelopeSavingsUpperBoundBytes": 804,
+      "counterfactualEnvelopeSavingsUpperBoundRatio": 0.047372142352109355,
+      "permittedEnvelopeSavingsBytes": 0
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "rank": 1,
+      "mechanism": "Extend registered structured result filtering only to another explicitly declared producer contract",
+      "resource": "complete delivered bytes",
+      "boundary": "B",
+      "strength": "strongest scoped offline evidence",
+      "baseline": 1000,
+      "removable": 282,
+      "mandatoryOverhead": 134,
+      "grossCeiling": 0.282,
+      "netCeiling": 0.148,
+      "eligibleCases": 8,
+      "totalCases": 20,
+      "eligibleBaselineBytes": 1000,
+      "allBaselineBytes": 1270,
+      "resourceWeightedCoverage": 0.7874015748031497,
+      "fullScopeReduction": 0.11653543307086614,
+      "newProducerNetEstimate": null,
+      "risk": "required diagnostics and warning ordering",
+      "gates": {
+        "Evidence": "PASS",
+        "Quantification": "PASS",
+        "Practical opportunity": "FAIL",
+        "Control": "PASS",
+        "Quality": "PASS",
+        "Security": "PASS",
+        "Proportionality": "PASS",
+        "Nonredundancy": "UNAVAILABLE",
+        "Testability": "PASS",
+        "Evidence integrity": "PASS"
+      },
+      "disposition": "REJECTED — INSUFFICIENT ADDRESSABLE SAVINGS"
+    },
+    {
+      "id": "H2",
+      "rank": 2,
+      "mechanism": "Choose a smaller pre-existing instruction profile for a declared task class",
+      "resource": "instruction artifact bytes",
+      "boundary": "A controlled harness only; D advisory elsewhere",
+      "strength": "static size evidence only",
+      "baseline": 28723,
+      "removable": 27143,
+      "mandatoryOverhead": null,
+      "grossCeiling": 0.9449918184033701,
+      "netCeiling": null,
+      "eligibleCases": null,
+      "totalCases": null,
+      "resourceWeightedCoverage": null,
+      "risk": "removal of task-specific guardrails",
+      "gates": {
+        "Evidence": "PASS",
+        "Quantification": "FAIL",
+        "Practical opportunity": "UNAVAILABLE",
+        "Control": "PASS",
+        "Quality": "UNAVAILABLE",
+        "Security": "UNAVAILABLE",
+        "Proportionality": "PASS",
+        "Nonredundancy": "UNAVAILABLE",
+        "Testability": "PASS",
+        "Evidence integrity": "PASS"
+      },
+      "disposition": "DEFERRED — INSUFFICIENT EVIDENCE"
+    },
+    {
+      "id": "H3",
+      "rank": 3,
+      "mechanism": "Skip an authenticated second source read only when freshness can be proven equivalently",
+      "resource": "source bytes read",
+      "boundary": "C local read path; no equivalent freshness authority demonstrated",
+      "strength": "direct offline read accounting",
+      "baseline": 24770,
+      "removable": 12385,
+      "mandatoryOverhead": null,
+      "grossCeiling": 0.5,
+      "netCeiling": null,
+      "safelyRemovableWithCurrentContract": 0,
+      "eligibleCases": 0,
+      "totalCases": 18,
+      "resourceWeightedCoverage": 0,
+      "risk": "stale content and revocation",
+      "gates": {
+        "Evidence": "PASS",
+        "Quantification": "FAIL",
+        "Practical opportunity": "FAIL",
+        "Control": "FAIL",
+        "Quality": "FAIL",
+        "Security": "FAIL",
+        "Proportionality": "UNAVAILABLE",
+        "Nonredundancy": "PASS",
+        "Testability": "PASS",
+        "Evidence integrity": "PASS"
+      },
+      "disposition": "REJECTED — QUALITY OR SECURITY RISK"
+    }
+  ],
+  "selected": null,
+  "limitations": [
+    "No attributable input decomposition or actual billing",
+    "No matched real-agent quality-linked resource measurements",
+    "No verified receiver state or equivalent freshness proof"
+  ]
+}

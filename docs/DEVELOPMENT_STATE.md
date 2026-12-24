@@ -1,5 +1,9 @@
 # TokenWise — Development State
 
+## O2 resource waste discovery
+
+The [O2 decision](research/optimization/o2/O2_FINAL_DECISION.md) selects no optimization opportunity. Historical registered filtering yielded 14.80% net eligible complete-byte reduction against a 15% O2 screening threshold. Existing telemetry cannot attribute provider usage to removable content, and repeated source reads provide required freshness assurance. O2 added research evidence only. Phase 7E, Phase 7F and Phases 8–10 remain frozen, and O3 has not started.
+
 ## O1 contract-preserving redundancy elimination
 
 The [O1 feasibility decision](research/optimization/o1/O1_FINAL_DECISION.md) rejects whitespace compaction before implementation. Existing parsed-data delivery already compacts JSON. Phase 7 exact-source delivery excludes representation changes, and its twelve development envelopes have a 4.74% counterfactual bound against the 10% O1 threshold. The project retains its quality-aware optimization objective. Phase 7E, Phase 7F and Phases 8–10 remain frozen. O2 has not started.
