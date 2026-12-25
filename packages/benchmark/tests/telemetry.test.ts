@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
@@ -62,6 +62,31 @@ test("CLI inspects, persists, round-trips and deletes a local trace", () => {
     assert.equal(JSON.parse(cli("stats"))[0].total_tokens.value, 130);
     assert.match(cli("telemetry", "delete", "example"), /Deleted/);
     assert.deepEqual(JSON.parse(cli("telemetry", "sessions")), []);
+  } finally {
+    cleanupIsolatedWorkspace(tmp);
+  }
+});
+
+test("canonical inspect reports malformed JSON and physical JSONL lines without exposing input", () => {
+  const tmp = createIsolatedWorkspace();
+  try {
+    const validLine = fs.readFileSync(sample, "utf8").split(/\r?\n/)[0]!;
+    for (const [extension, input, diagnostic] of [
+      ["json", "SYNTHETIC_PRIVATE_FRAGMENT", "Invalid canonical JSON"],
+      ["jsonl", `${validLine}\r\n \r\nSYNTHETIC_PRIVATE_FRAGMENT`, "Invalid canonical JSONL at line 3"],
+    ] as const) {
+      const file = path.join(tmp, `invalid.${extension}`);
+      fs.writeFileSync(file, input);
+      const result = spawnSync(process.execPath, [path.join(repo, "tools/tokenwise.mjs"), "inspect", file, "--format", "json"],
+        { cwd: tmp, encoding: "utf8" });
+      assert.ifError(result.error);
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, "");
+      assert.equal(result.stderr.trim(), `Telemetry error: ${diagnostic}`);
+    }
+    const json = path.join(tmp, "valid.json");
+    fs.writeFileSync(json, JSON.stringify(loadTrace(sample)));
+    assert.deepEqual(loadTrace(json), loadTrace(sample));
   } finally {
     cleanupIsolatedWorkspace(tmp);
   }

@@ -76,11 +76,21 @@ export function readTraceText(file: string): string {
   }
 }
 
+function parseCanonicalJson(text: string, line?: number): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    // Native parser errors may include fragments of the supplied telemetry.
+    throw new Error(line === undefined ? "Invalid canonical JSON" : `Invalid canonical JSONL at line ${line}`);
+  }
+}
+
 export function loadTrace(file: string): Event[] {
   const input = readTraceText(file);
-  const raw: unknown = file.toLowerCase().endsWith(".jsonl")
-    ? { schema_version: "telemetry.import.v1", events: input.split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line)) }
-    : JSON.parse(input);
+  const raw = file.toLowerCase().endsWith(".jsonl")
+    ? { schema_version: "telemetry.import.v1", events: input.split(/\r?\n/).flatMap((line, index) =>
+      line.trim() ? [parseCanonicalJson(line, index + 1)] : []) }
+    : parseCanonicalJson(input);
   assertNoPrototypePollution(raw);
   return TelemetryImport.parse(Array.isArray(raw) ? { schema_version: "telemetry.import.v1", events: raw } : raw).events;
 }
